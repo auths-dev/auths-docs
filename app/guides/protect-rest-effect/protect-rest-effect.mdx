@@ -1,0 +1,75 @@
+<div className="guide-eyebrow"><span>10 MINUTE GUIDE</span><span>BEGINNER</span></div>
+
+# Protect one exact REST effect
+
+Give one support agent authority to issue one refund—within ten minutes—and prove the outcome without sharing a root credential.
+
+<div className="guide-outcome">
+  <span>YOU WILL BUILD</span>
+  <strong>One-use authority for <code>POST /v1/refunds/:id</code></strong>
+  <small>No shared identity provider · No reusable API key · No policy server</small>
+</div>
+
+<GuideStep number="01" title="Install your SDK">
+  <div id="install" />
+  <p>Choose a language. Your selection follows you through every example on this page.</p>
+  <CodeGroup
+    filename="terminal"
+    snippets={[
+      { label: "Rust", language: "rust", code: "cargo add auths-sdk\n" },
+      { label: "TypeScript", language: "typescript", code: "npm install @auths-dev/sdk\n" },
+      { label: "Python", language: "python", code: "python -m pip install auths\n" }
+    ]}
+  />
+  <GuideCallout title="One semantic core">
+    <p>The SDKs are idiomatic language surfaces over the same Rust-owned meaning. Switching language does not switch authorization models.</p>
+  </GuideCallout>
+</GuideStep>
+
+<GuideStep number="02" title="Describe the exact effect">
+  <div id="describe" />
+  <p>Auths commits to the application bytes that matter: operation, resource, amount, and region. A changed byte is a different action.</p>
+  <CodeGroup
+    filename="refund"
+    snippets={[
+      { label: "Rust", language: "rust", code: "let action = RestAction::post(\"/v1/refunds/rf_82k\")?\n    .json(&Refund { amount: 4_200, currency: \"gbp\" })?\n    .in_region(\"eu-west\")?;\n\nlet authority = auths.create(actor, action)\n    .uses(1)\n    .expires_in(Duration::from_secs(600))\n    .issue()?;\n" },
+      { label: "TypeScript", language: "typescript", code: "const action = rest.post(\"/v1/refunds/rf_82k\", {\n  amount: 4200,\n  currency: \"gbp\",\n}).inRegion(\"eu-west\");\n\nconst authority = await auths.create({\n  actor, action, uses: 1, expiresIn: \"10m\",\n});\n" },
+      { label: "Python", language: "python", code: "action = rest.post(\"/v1/refunds/rf_82k\", json={\n    \"amount\": 4200,\n    \"currency\": \"gbp\",\n}).in_region(\"eu-west\")\n\nauthority = auths.create(\n    actor=actor, action=action, uses=1, expires_in=\"10m\"\n)\n" }
+    ]}
+  />
+  <GuideCallout kind="security" title="Authority is not a bearer API key">
+    <p>The authority is bound to this actor and this exact action. It cannot be reused for another refund, amount, route, or region.</p>
+  </GuideCallout>
+</GuideStep>
+
+<GuideStep number="03" title="Execute once">
+  <div id="execute" />
+  <p>Execution returns a closed outcome. Only <code>completed</code> means the effect is confirmed; <code>recoverable</code> means observe and resume rather than retry.</p>
+  <CodeGroup
+    filename="execute"
+    snippets={[
+      { label: "Rust", language: "rust", code: "match auths.execute(authority, action).await? {\n    Outcome::Completed { receipt } => save(receipt),\n    Outcome::Denied { code } => report(code),\n    Outcome::Recoverable { reference, .. } => queue_resume(reference),\n    Outcome::Indeterminate { code } => investigate(code),\n}\n" },
+      { label: "TypeScript", language: "typescript", code: "const outcome = await auths.execute({ authority, action });\n\nif (outcome.kind === \"completed\") save(outcome.receipt);\nif (outcome.kind === \"denied\") report(outcome.code);\nif (outcome.kind === \"recoverable\") queueResume(outcome.reference);\nif (outcome.kind === \"indeterminate\") investigate(outcome.code);\n" },
+      { label: "Python", language: "python", code: "outcome = await auths.execute(authority=authority, action=action)\n\nmatch outcome.kind:\n    case \"completed\": save(outcome.receipt)\n    case \"denied\": report(outcome.code)\n    case \"recoverable\": queue_resume(outcome.reference)\n    case \"indeterminate\": investigate(outcome.code)\n" }
+    ]}
+  />
+</GuideStep>
+
+<GuideStep number="04" title="Verify what Auths proved">
+  <div id="prove" />
+  <p>The default receipt view answers the operational question without exposing action bodies, credentials, or raw proof bytes.</p>
+  <ProofSummary />
+  <GuideCallout kind="success" title="The authority is spent">
+    <p>Replaying the same request returns <code>replay-detected</code>. Changing the amount or resource returns <code>commitment-mismatch</code>.</p>
+  </GuideCallout>
+</GuideStep>
+
+<section className="failure-section" id="failure-paths">
+  <p className="kicker">Failure paths</p>
+  <h2>Failures stay meaningfully different.</h2>
+  <div className="failure-grid">
+    <div><span>DENIED</span><strong>Replay detected</strong><p>The authority was already consumed. Do not execute again.</p></div>
+    <div><span>REJECTED</span><strong>Bytes changed</strong><p>The requested effect no longer matches the signed commitment.</p></div>
+    <div><span>RECOVERABLE</span><strong>Outcome unknown</strong><p>The provider may have acted. Observe, then resume—never retry blindly.</p></div>
+  </div>
+</section>
