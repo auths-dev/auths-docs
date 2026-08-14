@@ -1,7 +1,14 @@
-# Delegate without widening
+# Delegate to an agent
 
-Give an agent a smaller, shorter-lived piece of authority. Describe the parent
-boundary, choose a narrower child boundary, then execute with the child proof.
+Pass on narrower authority without widening.
 
-Delegation is attenuation. A child cannot add an action, audience, use, expiry,
-budget, or delegation depth its parent did not possess.
+## Delegation only gets narrower
+
+An agent receives less authority than its parent, never more.
+
+## Run the scenario
+
+Tested scenario: `auths.scenario.delegation/1`.
+
+_Page identity: auths.page.start.delegate-agent/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+

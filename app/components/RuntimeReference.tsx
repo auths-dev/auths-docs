@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { runtimeEndpoints } from "../lib/runtime-reference";
 import { PageActions } from "./PageActions";
 import { ReferenceShell, type ReferenceNavGroup } from "./ReferenceShell";
@@ -29,7 +30,7 @@ export function RuntimeReference() {
           <p className="sdk-version">HTTPS RUNTIME · V1</p>
           <h1>Runtime API Reference</h1>
           <p className="sdk-lede">
-            The wire-level service contract. For in-process Rust, TypeScript, and Python libraries, use the <a href="/reference/sdk">SDK reference</a>.
+            The wire-level service contract. For in-process Rust, TypeScript, and Python libraries, use the <Link href="/reference/sdk">SDK reference</Link>.
           </p>
           <PageActions source="/reference/runtime-api.md" />
           <div className="sdk-note">

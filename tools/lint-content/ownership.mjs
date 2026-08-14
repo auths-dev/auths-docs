@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildVerifiedPageGraph } from "../../app/lib/content-graph.ts";
+import { authoredPageInputs, buildVerifiedPageGraph } from "../../app/lib/content-graph.ts";
 import { primaryNavigation, utilityNavigation } from "../../app/lib/navigation.ts";
 import { topicLandings } from "../../app/lib/topic-landings.ts";
 import { tours } from "../../app/lib/tours.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const pages = JSON.parse(await readFile(path.join(root, "content/pages.json"), "utf8"));
+const pages = structuredClone(authoredPageInputs);
 const contract = JSON.parse(await readFile(path.join(root, "contracts/product-contract.fixture.json"), "utf8"));
 const graph = buildVerifiedPageGraph(pages, contract);
 assert.equal(graph.pages.length, pages.length);

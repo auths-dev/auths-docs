@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { verifiedPageGraph } from "../../app/lib/content-graph.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const pages = verifiedPageGraph.pages.filter((page) => page.path.startsWith("/get-started/") && page.owner === "editorial");
+const pages = verifiedPageGraph.pages.filter((page) => page.owner === "editorial" && page.path !== "/");
 
 for (const page of pages) {
   const lines = [`# ${page.title}`, "", page.description, ""];
