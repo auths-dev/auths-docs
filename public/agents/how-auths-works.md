@@ -2,11 +2,21 @@
 
 Separate proposing, approving, authorizing, executing, observing, and verifying.
 
-## An agent is a bounded actor, not a trusted process
+## Model
 
-An agent can propose an action and present delegated authority. Native verification decides whether the exact action is allowed; an application-owned closed gateway alone can reach provider credentials.
+The agent proposes an application action. A trusted issuer creates or delegates bounded authority. Optional approvers sign the exact plan. A closed gateway executes only a native-authorized command. Observers and verifiers receive bounded evidence rather than trusting the agent's account.
 
-Identity, transport, authority, approval, state, custody, and the provider adapter remain independent components.
+## What remains true
+
+Prompts do not create authority. Every handoff narrows or preserves exact commitments. Identity, MCP, HTTPS, Iroh, approval, and provider authentication each remain independent inputs rather than authorization shortcuts.
+
+## Where it fails closed
+
+Widening, prompt or plan substitution, ambient credentials, transport-only success, replay, exhausted state, and provider uncertainty fail with distinct outcomes that the agent cannot override.
+
+## Continue
+
+Run Delegate one tool, then add plans, multiple agents, or MCP only when the workflow calls for them.
 
 _Page identity: auths.page.agents.how-it-works/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

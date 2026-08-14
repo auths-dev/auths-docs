@@ -3,14 +3,21 @@
 > Canonical, release-pinned documentation for people and agents.
 
 - [Auths documentation](/index.md) — Precise, portable authority for people and agents.
-- [Agents](/agents.md) — Give an agent narrow, inspectable authority instead of ambient credentials.
-- [Require approval for an agent plan](/agents/approved-plans.md) — Bind human or organizational approval to exact ordered plan bytes.
+- [Agents](/agents.md) — Give agents precise tools, approved plans, and verifiable outcomes without ambient credentials.
+- [Approved plans](/agents/approved-plans.md) — Require human or organizational approval for the exact ordered work an agent proposes.
+- [Agent delegation](/agents/delegation.md) — Delegate an exact tool action without giving the agent a broad credential.
 - [How Auths works for agents](/agents/how-auths-works.md) — Separate proposing, approving, authorizing, executing, observing, and verifying.
-- [Use Auths from an MCP client](/agents/mcp/client.md) — Let an agent harness propose bounded tool calls without receiving provider credentials.
-- [Protect an MCP server](/agents/mcp/protect-server.md) — Place provider access behind an opaque verified-command boundary.
-- [Handoff across agents](/agents/multi-agent.md) — Attenuate authority at every agent boundary.
-- [Delegate one tool](/agents/quickstart.md) — Give an agent exactly one tool and one bounded use.
-- [Agent skills and plugins](/agents/skills-and-plugins.md) — Use versioned Auths tooling without putting credentials or policy meaning in prompts.
+- [Agent identity](/agents/identity.md) — Compose agent, workload, user, or application identity without choosing a mandatory identity provider.
+- [MCP](/agents/mcp.md) — Use MCP as a tool discovery and delivery layer while Auths remains the authority boundary.
+- [MCP client](/agents/mcp/client.md) — Attach bounded authority to an MCP tool call from an agent client.
+- [Protect an MCP server](/agents/mcp/protect-server.md) — Protect an MCP server tool with native verification, durable reservation, and a closed provider gateway.
+- [Tool profiles](/agents/mcp/tool-profiles.md) — Define canonical action, resource, argument, budget, and receipt mappings for MCP tools.
+- [Transport boundary](/agents/mcp/transport-boundary.md) — Keep MCP, HTTPS, Iroh, queues, and local calls independent from authorization.
+- [Multi-agent handoffs](/agents/multi-agent.md) — Pass work across multiple agents while narrowing authority at every boundary.
+- [Production patterns](/agents/production-patterns.md) — Operate agent authority with explicit owners for identity, issuance, approval, state, custody, gateways, and reconciliation.
+- [Delegate one tool](/agents/quickstart.md) — Delegate exactly one tool use to an agent and prove a second tool remains prohibited.
+- [Skills and plugins](/agents/skills-and-plugins.md) — Package Auths-aware skills and plugins without embedding semantic meaning or secrets in prompts.
+- [Test agent authority](/agents/testing.md) — Test agents against widening, substitution, replay, ambient credentials, and uncertain providers.
 - [Assurance](/assurance.md) — Claims linked to bounded evidence and limitations.
 - [Authority](/authority.md) — Create, delegate, execute, resume, and verify exact authority with progressively deeper controls.
 - [Constraints](/authority/constraints.md) — Control action, resource, time, use, budget, depth, audience, and critical extensions.

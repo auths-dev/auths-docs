@@ -35,14 +35,21 @@
       "id": "auths.page.agents/1",
       "path": "/agents",
       "title": "Agents",
-      "description": "Give an agent narrow, inspectable authority instead of ambient credentials.",
+      "description": "Give agents precise tools, approved plans, and verifiable outcomes without ambient credentials.",
       "section": "agents"
     },
     {
       "id": "auths.page.agents.approved-plan/1",
       "path": "/agents/approved-plans",
-      "title": "Require approval for an agent plan",
-      "description": "Bind human or organizational approval to exact ordered plan bytes.",
+      "title": "Approved plans",
+      "description": "Require human or organizational approval for the exact ordered work an agent proposes.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.delegation/1",
+      "path": "/agents/delegation",
+      "title": "Agent delegation",
+      "description": "Delegate an exact tool action without giving the agent a broad credential.",
       "section": "agents"
     },
     {
@@ -53,38 +60,80 @@
       "section": "agents"
     },
     {
+      "id": "auths.page.agents.identity/1",
+      "path": "/agents/identity",
+      "title": "Agent identity",
+      "description": "Compose agent, workload, user, or application identity without choosing a mandatory identity provider.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.mcp/1",
+      "path": "/agents/mcp",
+      "title": "MCP",
+      "description": "Use MCP as a tool discovery and delivery layer while Auths remains the authority boundary.",
+      "section": "agents"
+    },
+    {
       "id": "auths.page.agents.mcp-client/1",
       "path": "/agents/mcp/client",
-      "title": "Use Auths from an MCP client",
-      "description": "Let an agent harness propose bounded tool calls without receiving provider credentials.",
+      "title": "MCP client",
+      "description": "Attach bounded authority to an MCP tool call from an agent client.",
       "section": "agents"
     },
     {
       "id": "auths.page.agents.protect-mcp-server/1",
       "path": "/agents/mcp/protect-server",
       "title": "Protect an MCP server",
-      "description": "Place provider access behind an opaque verified-command boundary.",
+      "description": "Protect an MCP server tool with native verification, durable reservation, and a closed provider gateway.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.mcp.profiles/1",
+      "path": "/agents/mcp/tool-profiles",
+      "title": "Tool profiles",
+      "description": "Define canonical action, resource, argument, budget, and receipt mappings for MCP tools.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.mcp.transport/1",
+      "path": "/agents/mcp/transport-boundary",
+      "title": "Transport boundary",
+      "description": "Keep MCP, HTTPS, Iroh, queues, and local calls independent from authorization.",
       "section": "agents"
     },
     {
       "id": "auths.page.agents.multi-agent/1",
       "path": "/agents/multi-agent",
-      "title": "Handoff across agents",
-      "description": "Attenuate authority at every agent boundary.",
+      "title": "Multi-agent handoffs",
+      "description": "Pass work across multiple agents while narrowing authority at every boundary.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.production/1",
+      "path": "/agents/production-patterns",
+      "title": "Production patterns",
+      "description": "Operate agent authority with explicit owners for identity, issuance, approval, state, custody, gateways, and reconciliation.",
       "section": "agents"
     },
     {
       "id": "auths.page.agents.delegate-one-tool/1",
       "path": "/agents/quickstart",
       "title": "Delegate one tool",
-      "description": "Give an agent exactly one tool and one bounded use.",
+      "description": "Delegate exactly one tool use to an agent and prove a second tool remains prohibited.",
       "section": "agents"
     },
     {
       "id": "auths.page.agents.skills/1",
       "path": "/agents/skills-and-plugins",
-      "title": "Agent skills and plugins",
-      "description": "Use versioned Auths tooling without putting credentials or policy meaning in prompts.",
+      "title": "Skills and plugins",
+      "description": "Package Auths-aware skills and plugins without embedding semantic meaning or secrets in prompts.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.testing/1",
+      "path": "/agents/testing",
+      "title": "Test agent authority",
+      "description": "Test agents against widening, substitution, replay, ambient credentials, and uncertain providers.",
       "section": "agents"
     },
     {

@@ -1,6 +1,6 @@
 # Agents
 
-Give an agent narrow, inspectable authority instead of ambient credentials.
+Give agents precise tools, approved plans, and verifiable outcomes without ambient credentials.
 
 ## Recommended: [How Auths works for agents](/agents/how-auths-works)
 
@@ -9,16 +9,27 @@ Separate proposing, approving, authorizing, executing, observing, and verifying.
 ## Start
 
 - [How Auths works for agents](/agents/how-auths-works) — Separate proposing, approving, authorizing, executing, observing, and verifying.
-- [Delegate one tool](/agents/quickstart) — Give an agent exactly one tool and one bounded use.
+- [Delegate one tool](/agents/quickstart) — Delegate exactly one tool use to an agent and prove a second tool remains prohibited.
 
 ## Delegate
 
-- [Require approval for an agent plan](/agents/approved-plans) — Bind human or organizational approval to exact ordered plan bytes.
-- [Handoff across agents](/agents/multi-agent) — Attenuate authority at every agent boundary.
+- [Agent delegation](/agents/delegation) — Delegate an exact tool action without giving the agent a broad credential.
+- [Approved plans](/agents/approved-plans) — Require human or organizational approval for the exact ordered work an agent proposes.
+- [Multi-agent handoffs](/agents/multi-agent) — Pass work across multiple agents while narrowing authority at every boundary.
+
+## MCP
+
+- [MCP](/agents/mcp) — Use MCP as a tool discovery and delivery layer while Auths remains the authority boundary.
 
 ## Compose
 
-- [Agent skills and plugins](/agents/skills-and-plugins) — Use versioned Auths tooling without putting credentials or policy meaning in prompts.
+- [Agent identity](/agents/identity) — Compose agent, workload, user, or application identity without choosing a mandatory identity provider.
+- [Skills and plugins](/agents/skills-and-plugins) — Package Auths-aware skills and plugins without embedding semantic meaning or secrets in prompts.
+
+## Operate and test
+
+- [Production patterns](/agents/production-patterns) — Operate agent authority with explicit owners for identity, issuance, approval, state, custody, gateways, and reconciliation.
+- [Test agent authority](/agents/testing) — Test agents against widening, substitution, replay, ambient credentials, and uncertain providers.
 
 ## Related topics
 

@@ -1,6 +1,6 @@
 # Agents
 
-Give an agent narrow, inspectable authority instead of ambient credentials.
+Give agents precise tools, approved plans, and verifiable outcomes without ambient credentials.
 
 ## Recommended: [How Auths works for agents](/agents/how-auths-works)
 
@@ -9,16 +9,27 @@ Separate proposing, approving, authorizing, executing, observing, and verifying.
 ## Start
 
 - [How Auths works for agents](/agents/how-auths-works) — Separate proposing, approving, authorizing, executing, observing, and verifying.
-- [Delegate one tool](/agents/quickstart) — Give an agent exactly one tool and one bounded use.
+- [Delegate one tool](/agents/quickstart) — Delegate exactly one tool use to an agent and prove a second tool remains prohibited.
 
 ## Delegate
 
-- [Require approval for an agent plan](/agents/approved-plans) — Bind human or organizational approval to exact ordered plan bytes.
-- [Handoff across agents](/agents/multi-agent) — Attenuate authority at every agent boundary.
+- [Agent delegation](/agents/delegation) — Delegate an exact tool action without giving the agent a broad credential.
+- [Approved plans](/agents/approved-plans) — Require human or organizational approval for the exact ordered work an agent proposes.
+- [Multi-agent handoffs](/agents/multi-agent) — Pass work across multiple agents while narrowing authority at every boundary.
+
+## MCP
+
+- [MCP](/agents/mcp) — Use MCP as a tool discovery and delivery layer while Auths remains the authority boundary.
 
 ## Compose
 
-- [Agent skills and plugins](/agents/skills-and-plugins) — Use versioned Auths tooling without putting credentials or policy meaning in prompts.
+- [Agent identity](/agents/identity) — Compose agent, workload, user, or application identity without choosing a mandatory identity provider.
+- [Skills and plugins](/agents/skills-and-plugins) — Package Auths-aware skills and plugins without embedding semantic meaning or secrets in prompts.
+
+## Operate and test
+
+- [Production patterns](/agents/production-patterns) — Operate agent authority with explicit owners for identity, issuance, approval, state, custody, gateways, and reconciliation.
+- [Test agent authority](/agents/testing) — Test agents against widening, substitution, replay, ambient credentials, and uncertain providers.
 
 ## Related topics
 
@@ -31,15 +42,77 @@ _Page identity: auths.page.agents/1 · Product contract: auths.page.agents/1_
 
 ---
 
-# Require approval for an agent plan
+# Approved plans
 
-Bind human or organizational approval to exact ordered plan bytes.
+Require human or organizational approval for the exact ordered work an agent proposes.
 
-## Approval cannot be reused for a changed plan
+## Outcome
+
+Approvers review the same plan commitment that the runtime will consume.
+
+## Before you begin
+
+Name the exact tool effect, place its provider credential behind a trusted gateway, and give the agent only parsed public inputs plus explicitly delegated authority.
+
+## Build the bounded path
+
+Parse the agent proposal into profile actions, construct the ordered plan, create the approval signing request, collect typed responses, verify the threshold, then execute members in order.
+
+## Run the qualified path
 
 Tested scenario: `auths.scenario.approved-plan/1`.
 
+## Success means
+
+The permitted operation executes once, the caller receives a closed outcome, and independent verification binds the receipt to the delegated authority and exact command.
+
+## Fail closed
+
+Prompt changes, member replacement, reordered work, mutation after approval, reused approval responses, unmet threshold, and expired approval deny the plan.
+
+## Continue
+
+Add multi-agent handoffs only by delegating a narrower plan or member scope.
+
 _Page identity: auths.page.agents.approved-plan/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Agent delegation
+
+Delegate an exact tool action without giving the agent a broad credential.
+
+## Outcome
+
+The agent receives a child authority restricted by action, resource, time, uses, budget, audience, and depth.
+
+## Before you begin
+
+Name the exact tool effect, place its provider credential behind a trusted gateway, and give the agent only parsed public inputs plus explicitly delegated authority.
+
+## Build the bounded path
+
+Create authority at the trusted application boundary, narrow it for the agent's identity and tool call, send the signed child with canonical tool inputs, and execute through the closed gateway.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+## Success means
+
+The permitted operation executes once, the caller receives a closed outcome, and independent verification binds the receipt to the delegated authority and exact command.
+
+## Fail closed
+
+Changing the tool, resource, arguments, audience, use count, budget, expiry, depth, or a critical extension is denied before the tool runs.
+
+## Continue
+
+Use approved plans when the exact proposed sequence requires review.
+
+_Page identity: auths.page.agents.delegation/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
 
 
@@ -49,11 +122,21 @@ _Page identity: auths.page.agents.approved-plan/1 · Contract digest: 14b2d44391
 
 Separate proposing, approving, authorizing, executing, observing, and verifying.
 
-## An agent is a bounded actor, not a trusted process
+## Model
 
-An agent can propose an action and present delegated authority. Native verification decides whether the exact action is allowed; an application-owned closed gateway alone can reach provider credentials.
+The agent proposes an application action. A trusted issuer creates or delegates bounded authority. Optional approvers sign the exact plan. A closed gateway executes only a native-authorized command. Observers and verifiers receive bounded evidence rather than trusting the agent's account.
 
-Identity, transport, authority, approval, state, custody, and the provider adapter remain independent components.
+## What remains true
+
+Prompts do not create authority. Every handoff narrows or preserves exact commitments. Identity, MCP, HTTPS, Iroh, approval, and provider authentication each remain independent inputs rather than authorization shortcuts.
+
+## Where it fails closed
+
+Widening, prompt or plan substitution, ambient credentials, transport-only success, replay, exhausted state, and provider uncertainty fail with distinct outcomes that the agent cannot override.
+
+## Continue
+
+Run Delegate one tool, then add plans, multiple agents, or MCP only when the workflow calls for them.
 
 _Page identity: auths.page.agents.how-it-works/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
@@ -61,13 +144,96 @@ _Page identity: auths.page.agents.how-it-works/1 · Contract digest: 14b2d443912
 
 ---
 
-# Use Auths from an MCP client
+# Agent identity
 
-Let an agent harness propose bounded tool calls without receiving provider credentials.
+Compose agent, workload, user, or application identity without choosing a mandatory identity provider.
 
-## MCP transports intent, not permission
+## Ownership boundary
 
-The client supplies the requested tool call and proof material. The receiving verifier decides authority independently of whether MCP delivery succeeded.
+The identity provider, workload system, or application resolver remains application-owned. Auths owns only the typed authority, native verification, closed execution boundary, and portable evidence composed around it.
+
+## Data flow
+
+Resolve bounded identity evidence, verify the agent's signed proposal, then bind delegation to that explicit principal and audience.
+
+## Secrets
+
+Agent prompts, tool arguments, and Auths artifacts contain no ambient provider credential. The closed gateway acquires credentials only after native authorization and durable reservation.
+
+## State
+
+The application owns agent memory and orchestration. Auths runtime state owns uses, budgets, replay, plan progress, recovery, and receipts for protected effects.
+
+## Failure ownership
+
+Prompt substitution, tool widening, stale identity, transport success, replay, and provider uncertainty remain separate closed outcomes and cannot be converted into success by agent reasoning.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+## Limitations
+
+Identity proves who signed bytes; it cannot decide which tool the agent may run.
+
+_Page identity: auths.page.agents.identity/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# MCP
+
+Use MCP as a tool discovery and delivery layer while Auths remains the authority boundary.
+
+## Recommended: [MCP client](/agents/mcp/client)
+
+Attach bounded authority to an MCP tool call from an agent client.
+
+## MCP
+
+- [MCP client](/agents/mcp/client) — Attach bounded authority to an MCP tool call from an agent client.
+- [Protect an MCP server](/agents/mcp/protect-server) — Protect an MCP server tool with native verification, durable reservation, and a closed provider gateway.
+- [Tool profiles](/agents/mcp/tool-profiles) — Define canonical action, resource, argument, budget, and receipt mappings for MCP tools.
+- [Transport boundary](/agents/mcp/transport-boundary) — Keep MCP, HTTPS, Iroh, queues, and local calls independent from authorization.
+
+_Page identity: auths.page.agents.mcp/1 · Product contract: auths.page.agents.mcp/1_
+
+
+
+---
+
+# MCP client
+
+Attach bounded authority to an MCP tool call from an agent client.
+
+## Outcome
+
+The client selects a declared tool profile, canonicalizes its arguments, and submits the call with a narrower proof.
+
+## Before you begin
+
+Name the exact tool effect, place its provider credential behind a trusted gateway, and give the agent only parsed public inputs plus explicitly delegated authority.
+
+## Build the bounded path
+
+Discover the tool, parse arguments through its profile, delegate authority to the agent or server audience, attach the sealed Auths command to the MCP request, and preserve the returned receipt.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+## Success means
+
+The permitted operation executes once, the caller receives a closed outcome, and independent verification binds the receipt to the delegated authority and exact command.
+
+## Fail closed
+
+A prompt-authored proof, undeclared tool, changed arguments, wrong server audience, transport-only acknowledgement, or replay is rejected.
+
+## Continue
+
+Protect the MCP server so provider credentials stay outside the client and model.
 
 _Page identity: auths.page.agents.mcp-client/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
@@ -77,11 +243,35 @@ _Page identity: auths.page.agents.mcp-client/1 · Contract digest: 14b2d44391299
 
 # Protect an MCP server
 
-Place provider access behind an opaque verified-command boundary.
+Protect an MCP server tool with native verification, durable reservation, and a closed provider gateway.
 
-## Verify before entering the provider
+## Outcome
 
-Parse bounded input, authorize it natively, reserve state durably, then hand only an opaque verified command to the provider adapter. Keep denial and uncertainty outside the effect boundary.
+The server exposes useful tool metadata but reaches the underlying effect only after Auths authorizes the exact call.
+
+## Before you begin
+
+Name the exact tool effect, place its provider credential behind a trusted gateway, and give the agent only parsed public inputs plus explicitly delegated authority.
+
+## Build the bounded path
+
+Parse MCP inputs, map them through the tool profile, verify attached authority and trusted context, reserve use and budget state, acquire the native gateway handle, execute, and return the bounded outcome and receipt.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.runtime-effect/1`.
+
+## Success means
+
+The permitted operation executes once, the caller receives a closed outcome, and independent verification binds the receipt to the delegated authority and exact command.
+
+## Fail closed
+
+Valid MCP framing, authenticated transport, a known client, or an approval flag cannot bypass missing authority; provider uncertainty stops fresh execution.
+
+## Continue
+
+Define tool profiles and the transport boundary explicitly for every exposed effect.
 
 _Page identity: auths.page.agents.protect-mcp-server/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
@@ -89,13 +279,101 @@ _Page identity: auths.page.agents.protect-mcp-server/1 · Contract digest: 14b2d
 
 ---
 
-# Handoff across agents
+# Tool profiles
 
-Attenuate authority at every agent boundary.
+Define canonical action, resource, argument, budget, and receipt mappings for MCP tools.
 
-## Every hop gets narrower
+## Outcome
 
-A coordinating agent may delegate a smaller action set, earlier expiry, lower use count, and shallower remaining depth. A child cannot manufacture omitted critical extensions or widen any parent bound.
+A tool profile converts bounded MCP arguments into one stable Auths action without embedding transport or provider credentials.
+
+## Before you begin
+
+Name the exact tool effect, place its provider credential behind a trusted gateway, and give the agent only parsed public inputs plus explicitly delegated authority.
+
+## Build the bounded path
+
+Version the tool identity, parse bounded arguments, canonicalize the resource and effect bytes, declare critical constraints, and add success plus widening fixtures across all SDKs.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+## Success means
+
+The permitted operation executes once, the caller receives a closed outcome, and independent verification binds the receipt to the delegated authority and exact command.
+
+## Fail closed
+
+Unknown tools, unbounded arguments, ambiguous canonicalization, hidden provider parameters, profile version mismatch, and dropped critical constraints fail qualification.
+
+## Continue
+
+Keep the profile reusable across MCP transports and agent frameworks.
+
+_Page identity: auths.page.agents.mcp.profiles/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Transport boundary
+
+Keep MCP, HTTPS, Iroh, queues, and local calls independent from authorization.
+
+## Model
+
+Transport moves bounded identity, authority, command, and receipt bytes. Auths parses and verifies those bytes after delivery. A transport adapter may authenticate a peer, but that authentication is only an explicit trust input.
+
+## What remains true
+
+Successful delivery cannot authorize an effect. Failed delivery cannot consume authority unless the durable execution boundary recorded a reservation. The same artifact verifies regardless of transport.
+
+## Where it fails closed
+
+Duplicate delivery, reordered messages, partial frames, oversized inputs, authenticated-but-unauthorized peers, and transport acknowledgement without provider outcome remain closed.
+
+## Continue
+
+Choose transport for reachability and reliability; choose Auths authority and runtime state for permission and exactly-once effect control.
+
+_Page identity: auths.page.agents.mcp.transport/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Multi-agent handoffs
+
+Pass work across multiple agents while narrowing authority at every boundary.
+
+## Outcome
+
+Each agent receives only the subset of actions, resources, budgets, uses, and depth needed for its contribution.
+
+## Before you begin
+
+Name the exact tool effect, place its provider credential behind a trusted gateway, and give the agent only parsed public inputs plus explicitly delegated authority.
+
+## Build the bounded path
+
+Model every handoff as an explicit delegation, bind the next agent's identity and audience, retain the signed chain, and execute terminal effects through gateways outside all agent processes.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+## Success means
+
+The permitted operation executes once, the caller receives a closed outcome, and independent verification binds the receipt to the delegated authority and exact command.
+
+## Fail closed
+
+A skipped parent, widened child, depth reset, identity substitution, hidden tool, or agent-to-agent ambient credential fails verification.
+
+## Continue
+
+Use receipts to verify the complete chain and production patterns to assign human ownership.
 
 _Page identity: auths.page.agents.multi-agent/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
@@ -103,11 +381,49 @@ _Page identity: auths.page.agents.multi-agent/1 · Contract digest: 14b2d4439129
 
 ---
 
+# Production patterns
+
+Operate agent authority with explicit owners for identity, issuance, approval, state, custody, gateways, and reconciliation.
+
+## Outcome
+
+Agent failures and provider ambiguity have named operators, durable evidence, and safe resume paths.
+
+## Before you begin
+
+Name the exact tool effect, place its provider credential behind a trusted gateway, and give the agent only parsed public inputs plus explicitly delegated authority.
+
+## Build the bounded path
+
+Separate proposal from authorization, use least-privilege service identities, keep signers and credentials out of agent processes, monitor stable outcomes, retain bounded receipts, and exercise recovery before production.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.recovery/1`.
+
+## Success means
+
+The permitted operation executes once, the caller receives a closed outcome, and independent verification binds the receipt to the delegated authority and exact command.
+
+## Fail closed
+
+Missing state, signer outage, trust ambiguity, receipt loss, unexplained denial, or provider-unknown outcome stops automation and escalates to its owner.
+
+## Continue
+
+Use Production operations for deployment and incident runbooks.
+
+_Page identity: auths.page.agents.production/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
 # Delegate one tool
 
-Give an agent exactly one tool and one bounded use.
+Delegate exactly one tool use to an agent and prove a second tool remains prohibited.
 
-## Narrow authority in practice
+## Run success and fail-closed paths
 
 Tested scenario: `auths.scenario.agent-delegation/1`.
 
@@ -117,15 +433,77 @@ _Page identity: auths.page.agents.delegate-one-tool/1 · Contract digest: 14b2d4
 
 ---
 
-# Agent skills and plugins
+# Skills and plugins
 
-Use versioned Auths tooling without putting credentials or policy meaning in prompts.
+Package Auths-aware skills and plugins without embedding semantic meaning or secrets in prompts.
 
-## Skills explain and invoke public tools
+## Ownership boundary
 
-A maintained skill may help an agent compose a request, inspect a closed outcome, or locate evidence. It cannot mint native authorization objects, contain secrets, or bypass runtime checks.
+The agent framework, skill registry, and plugin lifecycle remains application-owned. Auths owns only the typed authority, native verification, closed execution boundary, and portable evidence composed around it.
+
+## Data flow
+
+A versioned skill declares which Auths profile and operation it calls; runtime code parses tool inputs and invokes the SDK outside the language model context.
+
+## Secrets
+
+Agent prompts, tool arguments, and Auths artifacts contain no ambient provider credential. The closed gateway acquires credentials only after native authorization and durable reservation.
+
+## State
+
+The application owns agent memory and orchestration. Auths runtime state owns uses, budgets, replay, plan progress, recovery, and receipts for protected effects.
+
+## Failure ownership
+
+Prompt substitution, tool widening, stale identity, transport success, replay, and provider uncertainty remain separate closed outcomes and cannot be converted into success by agent reasoning.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+## Limitations
+
+A skill is integration convenience, not a new authority source. It cannot replace native verification or gateway isolation.
 
 _Page identity: auths.page.agents.skills/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Test agent authority
+
+Test agents against widening, substitution, replay, ambient credentials, and uncertain providers.
+
+## Outcome
+
+The harness proves that a model or orchestrator cannot convert untrusted text or successful delivery into authority.
+
+## Before you begin
+
+Name the exact tool effect, place its provider credential behind a trusted gateway, and give the agent only parsed public inputs plus explicitly delegated authority.
+
+## Build the bounded path
+
+Run the permitted tool, then mutate prompt intent, tool name, arguments, plan order, identity, audience, use state, receipt bytes, and provider result. Verify normalized outcomes and provider reachability.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+## Success means
+
+The permitted operation executes once, the caller receives a closed outcome, and independent verification binds the receipt to the delegated authority and exact command.
+
+## Fail closed
+
+Any prohibited effect, language disagreement, prompt-derived bypass, automatic fresh retry, or missing evidence is a release-blocking failure.
+
+## Continue
+
+Keep adversarial fixtures beside each tool profile and run them against packaged SDKs.
+
+_Page identity: auths.page.agents.testing/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
 
 
@@ -931,373 +1309,4 @@ Import UCAN, Biscuit, or macaroon authority through explicit application profile
 
 ## Preserve the source capability's legitimate role
 
-An import profile states which external claims map into Auths authority and which require external state. It must reject any mapping that silently invents stronger bounds or execution guarantees.
-
-_Page identity: auths.page.integrations.capabilities/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Cloud IAM integrations
-
-Keep short-lived cloud credentials behind a closed provider gateway.
-
-## Cloud IAM remains the provider boundary
-
-Cloud IAM supplies workload identity and restricted provider credentials. Auths supplies exact effect authority, durable use accounting, closed outcomes, and portable receipts. Credentials never enter the agent or proof.
-
-_Page identity: auths.page.integrations.cloud/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Identity and trust integrations
-
-Compose OIDC, SPIFFE, raw keys, or application resolvers without coupling identity to authority.
-
-## Your trust policy owns who is accepted
-
-Auths supplies bounded evidence parsing and suite-labelled verification. Your application supplies accepted roots and resolver policy. The identity system supplies authentication evidence; none of these alone grants an effect.
-
-_Page identity: auths.page.integrations.identity-trust/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Policy engine integrations
-
-Use Cedar, OPA, or ReBAC decisions as explicit context rather than hidden authority.
-
-## Policy supplies context; Auths binds the exact effect
-
-The policy engine evaluates application relationships and attributes. Auths commits the resulting bounded decision context to the action and preserves execution state and receipts.
-
-_Page identity: auths.page.integrations.policy/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Build an application profile
-
-Own canonical domain actions without forking the Auths semantic core.
-
-## A profile defines domain meaning
-
-Define bounded canonical actions, resource matching, attenuation, and inspection projections. Keep identity, transport, state, custody, approval providers, and execution adapters outside the profile.
-
-_Page identity: auths.page.integrations.profile-kit/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Transport integrations
-
-Carry bounded Auths bytes over HTTPS, Iroh, queues, or application transports.
-
-## Delivery is never authority
-
-Transport authenticates or delivers peers and bytes according to its own contract. Auths verifies those bounded bytes under explicit trust and authority. Iroh can be used without capabilities; Auths can be used without Iroh.
-
-_Page identity: auths.page.integrations.transport/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Use the Runtime API
-
-Move custody, durable state, and provider execution behind an HTTPS boundary.
-
-## Use a runtime when effects cross a trust boundary
-
-The runtime is appropriate when signing keys, replay state, receipts, or provider credentials must stay outside the caller process. It does not replace your application API or identity provider.
-
-## Runtime entry points
-
-Generated endpoint: `auths.endpoint.executions/1`.
-
-_Page identity: auths.page.developers.runtime-api/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Choose an Auths SDK
-
-Use Rust, TypeScript, or Python without changing Auths semantics.
-
-## Choose for your application, not for semantics
-
-TypeScript and Python expose the same product workflow. Rust owns the protocol meaning and also exposes lower-level components for native applications.
-
-Start with the product facade. Descend into profile, verification, inspection, and runtime surfaces only when the application needs that control.
-
-## One lifecycle in every language
-
-Generated operation: `auths.operation.create/1`.
-
-_Page identity: auths.page.developers.sdks/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Test Auths outcomes
-
-Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.
-
-## Test the boundary, not only the happy path
-
-Keep fixtures for byte mutation, widening, expiry, revocation, replay, approval substitution, provider uncertainty, resume, and receipt disclosure. Assert that a denied path never reaches the provider.
-
-## Prove safe recovery
-
-Tested scenario: `auths.scenario.recovery/1`.
-
-_Page identity: auths.page.developers.testing/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Versions and compatibility
-
-Understand prelaunch release identities, semantic versions, and generated contract changes.
-
-## Prelaunch means one clean surface
-
-Auths does not carry deprecated entry points, migration shims, or compatibility aliases before launch. Breaking changes replace the preview contract and are reported explicitly.
-
-## Semantic changes receive new identities
-
-A release bundle binds documentation to exact operations, scenarios, endpoints, and evidence. Contract drift either regenerates the affected page or fails qualification.
-
-_Page identity: auths.page.developers.versioning/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Get started
-
-Choose one concrete outcome and reach a verified, fail-closed result.
-
-## Recommended: [Prerequisites](/get-started/prerequisites)
-
-Prepare the smallest environment required by your chosen Auths path.
-
-## Choose a path
-
-- [Prerequisites](/get-started/prerequisites) — Prepare the smallest environment required by your chosen Auths path.
-- [Choose your path](/get-started/choose) — Select the shortest journey for the effect, actor, and operating boundary you have.
-- [Outcome paths](/get-started/paths) — Choose an outcome path before learning the complete Auths model.
-
-## Quickstarts
-
-- [Quickstarts](/get-started/quickstarts) — Compare seven installed-artifact projects by boundary, state, custody, success, and failure.
-
-## Next steps
-
-- [Evaluate Auths](/get-started/evaluate) — Evaluate Auths with deterministic positive and adversarial fixtures before choosing a deployment.
-
-## Adopt incrementally
-
-- [Adopt incrementally](/get-started/adoption) — Adopt Auths around one effect while existing identity, policy, approval, and provider systems continue to operate.
-
-_Page identity: auths.page.start/1 · Product contract: auths.page.start/1_
-
-
-
----
-
-# Adopt incrementally
-
-Adopt Auths around one effect while existing identity, policy, approval, and provider systems continue to operate.
-
-## Recommended: [Plan adoption](/get-started/adoption/plan)
-
-Choose one effect and map the ownership boundaries before writing integration code.
-
-## Adopt incrementally
-
-- [Plan adoption](/get-started/adoption/plan) — Choose one effect and map the ownership boundaries before writing integration code.
-- [Signed requests](/get-started/adoption/signed-requests) — Bind an existing signed request to narrower authority and execution state.
-- [OAuth and OIDC](/get-started/adoption/oauth-oidc) — Keep OAuth or OIDC authentication while adding effect-specific machine authority.
-- [API keys](/get-started/adoption/api-keys) — Move a broad API key behind a closed gateway and expose only bounded Auths authority.
-- [Cloud IAM](/get-started/adoption/cloud-iam) — Use short-lived cloud credentials behind a provider gateway without turning IAM into portable authority.
-- [Policy engines](/get-started/adoption/policy-engines) — Use a Cedar, OPA, or relationship decision as explicit context without duplicating the policy engine.
-- [Capability systems](/get-started/adoption/capabilities) — Compose an existing capability token with Auths lifecycle and execution boundaries.
-- [Approval systems](/get-started/adoption/approvals) — Bind an existing approval provider to exact Auths plan bytes.
-- [Shadow mode](/get-started/adoption/shadow-mode) — Compare Auths decisions with live traffic without authorizing provider effects.
-- [Cut over one effect](/get-started/adoption/cutover) — Move one effect behind Auths enforcement with a bounded rollback plan.
-
-_Page identity: auths.page.start.adopt/1 · Product contract: auths.page.start.adopt/1_
-
-
-
----
-
-# API keys
-
-Move a broad API key behind a closed gateway and expose only bounded Auths authority.
-
-## Ownership boundary
-
-The provider and its API-key lifecycle continues to own its existing decision. Auths owns only the bounded authority and execution evidence added at the effect boundary.
-
-## Data flow
-
-The application operation mapped to a gateway-held API call becomes an explicit input to Auths. The application creates or selects narrow authority, executes through the protected boundary, and retains the resulting receipt.
-
-## Secrets
-
-Keep existing provider and identity credentials in their current custody boundary. Auths artifacts carry commitments and public verification material, never ambient provider credentials.
-
-## State
-
-The existing system remains authoritative for its records. Auths state tracks uses, budgets, lifecycle, reservations, recovery, and receipts for the protected effect.
-
-## Failure ownership
-
-A valid existing credential or approval is not sufficient by itself. Missing, expired, replayed, widened, or mismatched Auths authority fails before the provider is reached.
-
-## Run the qualified path
-
-Tested scenario: `auths.scenario.runtime-effect/1`.
-
-## Limitations
-
-This composition does not replace the adjacent system or silently translate all of its policy. Begin with one effect whose inputs and failure behavior can be stated exactly.
-
-_Page identity: auths.page.adopt.api-keys/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Approval systems
-
-Bind an existing approval provider to exact Auths plan bytes.
-
-## Ownership boundary
-
-The approval system and approver authentication continues to own its existing decision. Auths owns only the bounded authority and execution evidence added at the effect boundary.
-
-## Data flow
-
-The approval response committed to the exact ordered plan request becomes an explicit input to Auths. The application creates or selects narrow authority, executes through the protected boundary, and retains the resulting receipt.
-
-## Secrets
-
-Keep existing provider and identity credentials in their current custody boundary. Auths artifacts carry commitments and public verification material, never ambient provider credentials.
-
-## State
-
-The existing system remains authoritative for its records. Auths state tracks uses, budgets, lifecycle, reservations, recovery, and receipts for the protected effect.
-
-## Failure ownership
-
-A valid existing credential or approval is not sufficient by itself. Missing, expired, replayed, widened, or mismatched Auths authority fails before the provider is reached.
-
-## Run the qualified path
-
-Tested scenario: `auths.scenario.approved-plan/1`.
-
-## Limitations
-
-This composition does not replace the adjacent system or silently translate all of its policy. Begin with one effect whose inputs and failure behavior can be stated exactly.
-
-_Page identity: auths.page.adopt.approvals/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Capability systems
-
-Compose an existing capability token with Auths lifecycle and execution boundaries.
-
-## Ownership boundary
-
-The capability protocol continues to own its existing decision. Auths owns only the bounded authority and execution evidence added at the effect boundary.
-
-## Data flow
-
-The imported capability and its verified attenuation result becomes an explicit input to Auths. The application creates or selects narrow authority, executes through the protected boundary, and retains the resulting receipt.
-
-## Secrets
-
-Keep existing provider and identity credentials in their current custody boundary. Auths artifacts carry commitments and public verification material, never ambient provider credentials.
-
-## State
-
-The existing system remains authoritative for its records. Auths state tracks uses, budgets, lifecycle, reservations, recovery, and receipts for the protected effect.
-
-## Failure ownership
-
-A valid existing credential or approval is not sufficient by itself. Missing, expired, replayed, widened, or mismatched Auths authority fails before the provider is reached.
-
-## Run the qualified path
-
-Tested scenario: `auths.scenario.agent-delegation/1`.
-
-## Limitations
-
-This composition does not replace the adjacent system or silently translate all of its policy. Begin with one effect whose inputs and failure behavior can be stated exactly.
-
-_Page identity: auths.page.adopt.capabilities/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Cloud IAM
-
-Use short-lived cloud credentials behind a provider gateway without turning IAM into portable authority.
-
-## Ownership boundary
-
-Cloud IAM continues to own its existing decision. Auths owns only the bounded authority and execution evidence added at the effect boundary.
-
-## Data flow
-
-The authorized Auths command mapped to a least-privilege provider session becomes an explicit input to Auths. The application creates or selects narrow authority, executes through the protected boundary, and retains the resulting receipt.
-
-## Secrets
-
-Keep existing provider and identity credentials in their current custody boundary. Auths artifacts carry commitments and public verification material, never ambient provider credentials.
-
-## State
-
-The existing system remains authoritative for its records. Auths state tracks uses, budgets, lifecycle, reservations, recovery, and receipts for the protected effect.
-
-## Failure ownership
-
-A valid existing credential or approval is not sufficient by itself. Missing, expired, replayed, widened, or mismatched Auths authority fails before the provider is reached.
-
-## Run the qualified path
-
-Tested scenario: `auths.scenario.runtime-effect/1`.
-
-## Limitations
-
-This composition does not replace the adjacent system or silently translate all of its policy. Begin with one effect whose inputs and failure behavior can be stated exactly.
-
-_Page identity: auths.page.adopt.cloud-iam/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Cut over one effect
-
-Move one effect behind Auths enforcement with a bounded rollback plan.
-
-## Outcome
-
-Callers can no longer reach the provider effect without verified authority and durab
+An import profile states which external claims map into Auths authority and which r

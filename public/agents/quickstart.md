@@ -1,8 +1,8 @@
 # Delegate one tool
 
-Give an agent exactly one tool and one bounded use.
+Delegate exactly one tool use to an agent and prove a second tool remains prohibited.
 
-## Narrow authority in practice
+## Run success and fail-closed paths
 
 Tested scenario: `auths.scenario.agent-delegation/1`.
 

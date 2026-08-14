@@ -3,12 +3,19 @@
   <url><loc>https://docs.auths.dev/</loc></url>
   <url><loc>https://docs.auths.dev/agents</loc></url>
   <url><loc>https://docs.auths.dev/agents/approved-plans</loc></url>
+  <url><loc>https://docs.auths.dev/agents/delegation</loc></url>
   <url><loc>https://docs.auths.dev/agents/how-auths-works</loc></url>
+  <url><loc>https://docs.auths.dev/agents/identity</loc></url>
+  <url><loc>https://docs.auths.dev/agents/mcp</loc></url>
   <url><loc>https://docs.auths.dev/agents/mcp/client</loc></url>
   <url><loc>https://docs.auths.dev/agents/mcp/protect-server</loc></url>
+  <url><loc>https://docs.auths.dev/agents/mcp/tool-profiles</loc></url>
+  <url><loc>https://docs.auths.dev/agents/mcp/transport-boundary</loc></url>
   <url><loc>https://docs.auths.dev/agents/multi-agent</loc></url>
+  <url><loc>https://docs.auths.dev/agents/production-patterns</loc></url>
   <url><loc>https://docs.auths.dev/agents/quickstart</loc></url>
   <url><loc>https://docs.auths.dev/agents/skills-and-plugins</loc></url>
+  <url><loc>https://docs.auths.dev/agents/testing</loc></url>
   <url><loc>https://docs.auths.dev/assurance</loc></url>
   <url><loc>https://docs.auths.dev/authority</loc></url>
   <url><loc>https://docs.auths.dev/authority/constraints</loc></url>
