@@ -20,5 +20,10 @@ Separate proposing, approving, authorizing, executing, observing, and verifying.
 
 - [Agent skills and plugins](/agents/skills-and-plugins) — Use versioned Auths tooling without putting credentials or policy meaning in prompts.
 
+## Related topics
+
+- [Identity & trust](/identity-trust) — Use keys, identity providers, workload identities, or application resolvers without coupling them to authority.
+- [Production operations](/operations) — Durable state, custody, observability, and recovery.
+
 _Page identity: auths.page.agents/1 · Product contract: auths.page.agents/1_
 

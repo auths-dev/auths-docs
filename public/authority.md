@@ -18,5 +18,9 @@ Authorization before provider entry.
 
 - [Authority lifecycle](/authority/lifecycle) — Follow authority through authoring, attenuation, use, expiry, revocation, and exhaustion.
 
+## Related topics
+
+- [Production operations](/operations) — Durable state, custody, observability, and recovery.
+
 _Page identity: auths.page.authority/1 · Product contract: auths.page.authority/1_
 

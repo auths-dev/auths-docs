@@ -20,6 +20,11 @@ Separate proposing, approving, authorizing, executing, observing, and verifying.
 
 - [Agent skills and plugins](/agents/skills-and-plugins) — Use versioned Auths tooling without putting credentials or policy meaning in prompts.
 
+## Related topics
+
+- [Identity & trust](/identity-trust) — Use keys, identity providers, workload identities, or application resolvers without coupling them to authority.
+- [Production operations](/operations) — Durable state, custody, observability, and recovery.
+
 _Page identity: auths.page.agents/1 · Product contract: auths.page.agents/1_
 
 
@@ -160,6 +165,10 @@ Authorization before provider entry.
 
 - [Authority lifecycle](/authority/lifecycle) — Follow authority through authoring, attenuation, use, expiry, revocation, and exhaustion.
 
+## Related topics
+
+- [Production operations](/operations) — Durable state, custody, observability, and recovery.
+
 _Page identity: auths.page.authority/1 · Product contract: auths.page.authority/1_
 
 
@@ -184,42 +193,9 @@ _Page identity: auths.page.architecture.trust-boundaries/1 · Contract digest: 1
 
 Follow authority through authoring, attenuation, use, expiry, revocation, and exhaustion.
 
-## The path at a glance
+## Authority can only get narrower
 
-1. Author exact authority
-2. Commit canonical bytes
-3. Attenuate child
-4. Consume use or budget
-5. Expire, revoke, or exhaust
-
-Text equivalent: Authority is authored for exact canonical bytes, committed, optionally attenuated into a child, consumed under durable state, and eventually expires, is revoked, or becomes exhausted.
-
-## What remains true
-
-- A child is a subset of its parent under every critical extension.
-- Use and budget state are durable and atomic with reservation.
-- Expired, revoked, or exhausted authority cannot be revived by transport or approval.
-
-## Failure branches
-
-| Trigger | Result | Safe response |
-|---|---|---|
-| A child adds an action or use | Widening rejected | Create the child from a valid subset of the parent. |
-| Authority expires before reservation | Denied | Request fresh authority for current intent. |
-| Revocation state cannot be checked | Indeterminate | Restore lifecycle state; do not assume the grant remains valid. |
-
-## Use this when
-
-You need delegation, one-time use, budget, expiry, revocation, or critical-extension behavior.
-
-## Do not use this when
-
-You only need to authenticate a signer or send public identity material.
-
-## Continue from here
-
-- [Delegate to an agent](/get-started/paths/agent) — Give an agent one narrow tool without placing a broad credential in its process.
-- [Authority](/authority) — Create, narrow, execute, recover, and verify exact permission for an application effect.
+Each child commits to a subset of its parent and consumes explicit time, use, budget, and delegation bounds.
 
 _Page identity: auths.page.authority.lifecycle/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
@@ -231,42 +207,9 @@ _Page identity: auths.page.authority.lifecycle/1 · Contract digest: 14b2d443912
 
 Understand five nouns, five verbs, and one complete bounded-effect lifecycle.
 
-## The path at a glance
+## One operation from intent to evidence
 
-1. Actor + exact action
-2. Create authority
-3. Delegate narrower
-4. Execute through gateway
-5. Verify receipt
-
-Text equivalent: An actor describes an exact action, creates bounded authority, optionally delegates a narrower child, executes through a closed gateway, and verifies the resulting receipt.
-
-## What remains true
-
-- Authority names the exact action and actor bounds.
-- Delegation cannot add actions, time, uses, budget, or depth.
-- Verification returns inert evidence and cannot perform the effect.
-
-## Failure branches
-
-| Trigger | Result | Safe response |
-|---|---|---|
-| Action bytes change | Commitment mismatch | Create authority for the intended bytes; do not reinterpret the old grant. |
-| The same use is replayed | Denied | Create a new authorized operation only if the business intent is genuinely new. |
-| Required trust evidence is unavailable | Indeterminate | Restore the missing evidence before making a decision. |
-
-## Use this when
-
-You need the complete product model before choosing an SDK or deployment.
-
-## Do not use this when
-
-You only need an exact signature or endpoint field; open the generated reference instead.
-
-## Continue from here
-
-- [Protect an application effect](/get-started/paths/application) — Protect a REST handler, job, or application function with one-use authority.
-- [SDK reference](/reference/sdk) — The five Auths verbs across Rust, TypeScript, and Python.
+A support service grants one actor authority to issue one refund, executes it behind a closed gateway, and verifies the resulting receipt.
 
 _Page identity: auths.page.concepts.tour/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
@@ -278,42 +221,9 @@ _Page identity: auths.page.concepts.tour/1 · Contract digest: 14b2d443912991528
 
 Bind threshold or ordered approval to the exact operations, bytes, and order under review.
 
-## The path at a glance
+## Approval is bound context, not authority
 
-1. Construct exact plan
-2. Commit members + order
-3. Collect bound approvals
-4. Authorize each sealed command
-5. Record partial or terminal outcome
-
-Text equivalent: An exact ordered plan is committed, approvers sign that commitment, each member still passes authorization, and execution records partial, uncertain, cancelled, or terminal outcomes without treating approval as reusable permission.
-
-## What remains true
-
-- Approval is evidence about one exact plan commitment.
-- Substituting a member, byte sequence, order, threshold, or approver set invalidates approval.
-- Approval never bypasses authority verification or durable execution state.
-
-## Failure branches
-
-| Trigger | Result | Safe response |
-|---|---|---|
-| A plan member changes after approval | Substitution rejected | Build and approve a new plan commitment. |
-| Threshold is not met | Denied | Collect the missing valid approval or cancel. |
-| A provider outcome becomes unknown mid-plan | Plan is recoverable with explicit completed and uncertain members | Reconcile before any continuation. |
-
-## Use this when
-
-Several exact operations require threshold, ordered, or cross-organization review.
-
-## Do not use this when
-
-A reusable human-approved flag or broad role is sufficient for the actual risk model.
-
-## Continue from here
-
-- [Cross-company authority](/get-started/paths/cross-company) — Authorize one cross-company operation without a shared identity provider, root key, or cloud account.
-- [Authority](/authority) — Create, narrow, execute, recover, and verify exact permission for an application effect.
+Changing a member, byte, order, or threshold changes the plan commitment and invalidates the collected approval evidence.
 
 _Page identity: auths.page.authority.approval-plans/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
@@ -325,50 +235,9 @@ _Page identity: auths.page.authority.approval-plans/1 · Contract digest: 14b2d4
 
 Verify outcome evidence while revealing only what the viewer is authorized to inspect.
 
-## The path at a glance
+## Evidence has disclosure levels
 
-1. Decision receipt
-2. Execution receipt
-3. Verify integrity
-4. Opaque or summary view
-5. Authorized full disclosure
-
-Text equivalent: Decision and execution receipts bind evidence, local verification confirms integrity, every viewer can receive only the permitted opaque or summary projection, and sensitive full detail requires explicit disclosure authority.
-
-## What remains true
-
-- A receipt records a decision or outcome; it does not retroactively authorize it.
-- Verification is local and effect free.
-- Sensitive application details are absent from unauthorized and bounded-summary views.
-
-## Closed runtime outcomes
-
-- `completed`
-- `denied`
-- `indeterminate`
-- `not-found`
-- `recoverable`
-
-## Failure branches
-
-| Trigger | Result | Safe response |
-|---|---|---|
-| Receipt bytes are changed | Verification rejected | Retrieve the original signed receipt from a trusted source. |
-| A viewer lacks disclosure authority | Opaque view | Request explicit disclosure authority rather than leaking fields. |
-| Signer trust cannot be resolved | Indeterminate | Restore trust evidence before relying on the receipt. |
-
-## Use this when
-
-You need audit evidence, cross-company proof, recovery state, or privacy-preserving inspection.
-
-## Do not use this when
-
-You need to perform an effect; receipt verification is intentionally inert.
-
-## Continue from here
-
-- [Verify without executing](/get-started/paths/verification) — Verify a receipt or signed identity without performing an effect.
-- [Assurance](/assurance) — Claims linked to bounded evidence and limitations.
+Opaque, summary, and authorized full views let applications prove integrity without publishing sensitive business detail by default.
 
 _Page identity: auths.page.authority.receipts-disclosure/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
@@ -405,6 +274,10 @@ Compose Auths with identity, policy, cloud, and capability systems.
 ## Releases
 
 - [Versions and compatibility](/developers/versioning) — Understand prelaunch release identities, semantic versions, and generated contract changes.
+
+## Related topics
+
+- [APIs & SDKs](/reference) — Inspect exact installed SDK operations and production Runtime API contracts.
 
 _Page identity: auths.page.developers/1 · Product contract: auths.page.developers/1_
 
@@ -1338,4 +1211,148 @@ Parse the bounded artifact through the SDK, provide trusted context, verify loca
 
 Tested scenario: `auths.scenario.offline-verification/1`.
 
-## 
+## Success means
+
+Rust, TypeScript, and Python return the same verification outcome for the same bytes and context.
+
+## Fail closed
+
+Mutation, unknown suite, mismatched verification method, wrong root, stale evidence, or unauthorized disclosure remains inert and fails closed.
+
+## Continue
+
+Use Authority receipts for integrity semantics and Assurance for the exact evidence behind public claims.
+
+_Page identity: auths.page.start.verify/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Prerequisites
+
+Prepare the smallest environment required by your chosen Auths path.
+
+## Outcome
+
+You will have one maintained SDK, a supported runtime for that SDK, and an application effect that can be isolated behind a function or service boundary.
+
+## Before you begin
+
+Choose Rust, TypeScript, or Python. A local quickstart needs no hosted Auths runtime; production execution additionally needs an HTTPS runtime endpoint and its explicit trust configuration.
+
+## Build the bounded path
+
+Install one SDK, identify the exact effect to protect, and keep provider credentials outside the caller. Use the tested local scenario to confirm the toolchain before adding identity providers, approvals, or remote transport.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.local-rest-effect/1`.
+
+## Success means
+
+The installed consumer can create, execute, and verify the qualified local fixture, including its stable denial path.
+
+## Fail closed
+
+Stop if the SDK version, fixture release, or runtime contract does not match. Do not compensate by reconstructing Auths semantics in application code.
+
+## Continue
+
+Choose the shortest outcome path for your system, then move to production operations only when the local boundary is clear.
+
+_Page identity: auths.page.start.prerequisites/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Quickstarts
+
+Compare seven installed-artifact projects by boundary, state, custody, success, and failure.
+
+## Recommended: [Local REST effect](/get-started/quickstarts/local-rest-effect)
+
+Protect one local application effect and receive verifiable evidence without deploying a runtime.
+
+## Quickstarts
+
+- [Local REST effect](/get-started/quickstarts/local-rest-effect) — Protect one local application effect and receive verifiable evidence without deploying a runtime.
+- [Runtime effect](/get-started/quickstarts/runtime-effect) — Execute one bounded effect through the production HTTPS runtime and durable state boundary.
+- [Agent delegation](/get-started/quickstarts/agent-delegation) — Delegate one narrower tool action and prove that a broader action is denied.
+- [Approved plan](/get-started/quickstarts/approved-plan) — Bind approval to the exact bytes and order of a multi-step plan.
+- [Offline verification](/get-started/quickstarts/offline-verification) — Verify portable evidence without executing an effect or contacting a provider.
+- [Recovery](/get-started/quickstarts/recovery) — Resume or reconcile an interrupted execution without blindly repeating the provider effect.
+- [Identity swap](/get-started/quickstarts/identity-swap) — Exchange and verify identity material while keeping the authority workflow unchanged.
+
+_Page identity: auths.page.get-started.quickstarts/1 · Product contract: auths.page.get-started.quickstarts/1_
+
+
+
+---
+
+# Agent delegation
+
+Delegate one narrower tool action and prove that a broader action is denied.
+
+## Run success and fail-closed paths
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+_Page identity: auths.page.quickstart.agent-delegation/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Approved plan
+
+Bind approval to the exact bytes and order of a multi-step plan.
+
+## Run success and fail-closed paths
+
+Tested scenario: `auths.scenario.approved-plan/1`.
+
+_Page identity: auths.page.quickstart.approved-plan/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Identity swap
+
+Exchange and verify identity material while keeping the authority workflow unchanged.
+
+## Run success and fail-closed paths
+
+Tested scenario: `auths.scenario.identity-swap/1`.
+
+_Page identity: auths.page.quickstart.identity-swap/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Local REST effect
+
+Protect one local application effect and receive verifiable evidence without deploying a runtime.
+
+## Run success and fail-closed paths
+
+Tested scenario: `auths.scenario.local-rest-effect/1`.
+
+_Page identity: auths.page.quickstart.local-rest-effect/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Offline verification
+
+Verify portable evidence without executing an effect or contacting a provider.
+
+## Run success and fail-closed paths
+
+Tested scenario: `auths.scenario.offline-verification/1`.
+
+_Page identity:

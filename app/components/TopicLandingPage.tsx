@@ -28,7 +28,7 @@ export function TopicLandingPage({ pageId }: { pageId: string }) {
         </Link>
         {page.id === "auths.page.get-started.quickstarts/1" && <QuickstartComparison />}
         <div className="topic-groups">
-          {landing.groups.map((group) => (
+          {landing.groups.filter((group) => group.cards.some((card) => siteNodeById(card.target).section === section)).map((group) => (
             <section key={group.title}>
               <h2>{group.title}</h2>
               <div className="topic-card-grid">

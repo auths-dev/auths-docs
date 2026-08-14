@@ -60,7 +60,21 @@
   <url><loc>https://docs.auths.dev/get-started/quickstarts/recovery</loc></url>
   <url><loc>https://docs.auths.dev/get-started/quickstarts/runtime-effect</loc></url>
   <url><loc>https://docs.auths.dev/identity-trust</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/cryptographic-suites</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/cryptographic-suites/custom-and-post-quantum</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/cryptographic-suites/ed25519</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/cryptographic-suites/p256</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/exchange-public-identity</loc></url>
   <url><loc>https://docs.auths.dev/identity-trust/how-it-works</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/identity-sources</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/identity-sources/application-resolvers</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/identity-sources/oauth-oidc</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/identity-sources/raw-public-keys</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/identity-sources/spiffe</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/key-and-root-rotation</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/testing</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/trust-policy</loc></url>
+  <url><loc>https://docs.auths.dev/identity-trust/verification-context</loc></url>
   <url><loc>https://docs.auths.dev/operations</loc></url>
   <url><loc>https://docs.auths.dev/operations/backup-and-restore</loc></url>
   <url><loc>https://docs.auths.dev/operations/configure/custody</loc></url>

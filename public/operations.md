@@ -30,5 +30,9 @@ Separate parsing, authorization, durable reservation, provider observation, reco
 
 - [Incident response runbooks](/operations/incidents) — Stop, preserve evidence, reconcile, recover, and escalate without widening authority.
 
+## Related topics
+
+- [Assurance](/assurance) — Claims linked to bounded evidence and limitations.
+
 _Page identity: auths.page.operations.runtime/1 · Product contract: auths.page.operations.runtime/1_
 

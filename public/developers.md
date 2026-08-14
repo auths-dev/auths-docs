@@ -28,5 +28,9 @@ Compose Auths with identity, policy, cloud, and capability systems.
 
 - [Versions and compatibility](/developers/versioning) — Understand prelaunch release identities, semantic versions, and generated contract changes.
 
+## Related topics
+
+- [APIs & SDKs](/reference) — Inspect exact installed SDK operations and production Runtime API contracts.
+
 _Page identity: auths.page.developers/1 · Product contract: auths.page.developers/1_
 

@@ -441,14 +441,112 @@
       "id": "auths.page.identity-trust/1",
       "path": "/identity-trust",
       "title": "Identity & trust",
-      "description": "Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.",
+      "description": "Use keys, identity providers, workload identities, or application resolvers without coupling them to authority.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.suites/1",
+      "path": "/identity-trust/cryptographic-suites",
+      "title": "Cryptographic suites",
+      "description": "Select cryptographic verification independently from identity source and authority semantics.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.suites.custom/1",
+      "path": "/identity-trust/cryptographic-suites/custom-and-post-quantum",
+      "title": "Custom and post-quantum suites",
+      "description": "Implement a custom or post-quantum suite adapter without changing Auths identity meaning.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.suites.ed25519/1",
+      "path": "/identity-trust/cryptographic-suites/ed25519",
+      "title": "Ed25519",
+      "description": "Use the maintained Ed25519 suite for compact deterministic signatures.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.suites.p256/1",
+      "path": "/identity-trust/cryptographic-suites/p256",
+      "title": "P-256",
+      "description": "Use the maintained P-256 suite through the same identity and verification interfaces.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.exchange/1",
+      "path": "/identity-trust/exchange-public-identity",
+      "title": "Exchange public identity",
+      "description": "Send and receive a public identity as bounded, transport-neutral data.",
       "section": "identity-trust"
     },
     {
       "id": "auths.page.identity-trust.tour/1",
       "path": "/identity-trust/how-it-works",
       "title": "How identity and trust fit",
-      "description": "Authenticate a signer without turning identity, cryptography, or transport into authority.",
+      "description": "See the independent boundaries between identity evidence, cryptographic suites, trust policy, transport, and authority.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.sources/1",
+      "path": "/identity-trust/identity-sources",
+      "title": "Identity sources",
+      "description": "Choose the system that supplies bounded public verification evidence.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.sources.resolvers/1",
+      "path": "/identity-trust/identity-sources/application-resolvers",
+      "title": "Application resolvers",
+      "description": "Adapt an application directory or key registry through a narrow resolver port.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.sources.oauth-oidc/1",
+      "path": "/identity-trust/identity-sources/oauth-oidc",
+      "title": "OAuth and OIDC",
+      "description": "Resolve OIDC identity into explicit Auths verification evidence without turning a bearer token into authority.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.sources.raw-keys/1",
+      "path": "/identity-trust/identity-sources/raw-public-keys",
+      "title": "Raw public keys",
+      "description": "Exchange method- and suite-labelled public keys as ordinary bounded data.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.sources.spiffe/1",
+      "path": "/identity-trust/identity-sources/spiffe",
+      "title": "SPIFFE",
+      "description": "Use SPIFFE workload identity as a replaceable trust input for Auths verification.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.rotation/1",
+      "path": "/identity-trust/key-and-root-rotation",
+      "title": "Key and root rotation",
+      "description": "Rotate keys or trust roots with explicit overlap, rollback, and negative tests.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.testing/1",
+      "path": "/identity-trust/testing",
+      "title": "Test identity and trust",
+      "description": "Test identity sources, suites, and trust policy with positive and adversarial fixtures.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.policy/1",
+      "path": "/identity-trust/trust-policy",
+      "title": "Trust policy",
+      "description": "Define which issuers, roots, resolvers, suites, audiences, and freshness windows are acceptable.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.context/1",
+      "path": "/identity-trust/verification-context",
+      "title": "Verification context",
+      "description": "Build the exact trusted context used for one deterministic verification.",
       "section": "identity-trust"
     },
     {

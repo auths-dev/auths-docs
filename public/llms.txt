@@ -61,8 +61,22 @@
 - [Offline verification](/get-started/quickstarts/offline-verification.md) — Verify portable evidence without executing an effect or contacting a provider.
 - [Recovery](/get-started/quickstarts/recovery.md) — Resume or reconcile an interrupted execution without blindly repeating the provider effect.
 - [Runtime effect](/get-started/quickstarts/runtime-effect.md) — Execute one bounded effect through the production HTTPS runtime and durable state boundary.
-- [Identity & trust](/identity-trust.md) — Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.
-- [How identity and trust fit](/identity-trust/how-it-works.md) — Authenticate a signer without turning identity, cryptography, or transport into authority.
+- [Identity & trust](/identity-trust.md) — Use keys, identity providers, workload identities, or application resolvers without coupling them to authority.
+- [Cryptographic suites](/identity-trust/cryptographic-suites.md) — Select cryptographic verification independently from identity source and authority semantics.
+- [Custom and post-quantum suites](/identity-trust/cryptographic-suites/custom-and-post-quantum.md) — Implement a custom or post-quantum suite adapter without changing Auths identity meaning.
+- [Ed25519](/identity-trust/cryptographic-suites/ed25519.md) — Use the maintained Ed25519 suite for compact deterministic signatures.
+- [P-256](/identity-trust/cryptographic-suites/p256.md) — Use the maintained P-256 suite through the same identity and verification interfaces.
+- [Exchange public identity](/identity-trust/exchange-public-identity.md) — Send and receive a public identity as bounded, transport-neutral data.
+- [How identity and trust fit](/identity-trust/how-it-works.md) — See the independent boundaries between identity evidence, cryptographic suites, trust policy, transport, and authority.
+- [Identity sources](/identity-trust/identity-sources.md) — Choose the system that supplies bounded public verification evidence.
+- [Application resolvers](/identity-trust/identity-sources/application-resolvers.md) — Adapt an application directory or key registry through a narrow resolver port.
+- [OAuth and OIDC](/identity-trust/identity-sources/oauth-oidc.md) — Resolve OIDC identity into explicit Auths verification evidence without turning a bearer token into authority.
+- [Raw public keys](/identity-trust/identity-sources/raw-public-keys.md) — Exchange method- and suite-labelled public keys as ordinary bounded data.
+- [SPIFFE](/identity-trust/identity-sources/spiffe.md) — Use SPIFFE workload identity as a replaceable trust input for Auths verification.
+- [Key and root rotation](/identity-trust/key-and-root-rotation.md) — Rotate keys or trust roots with explicit overlap, rollback, and negative tests.
+- [Test identity and trust](/identity-trust/testing.md) — Test identity sources, suites, and trust policy with positive and adversarial fixtures.
+- [Trust policy](/identity-trust/trust-policy.md) — Define which issuers, roots, resolvers, suites, audiences, and freshness windows are acceptable.
+- [Verification context](/identity-trust/verification-context.md) — Build the exact trusted context used for one deterministic verification.
 - [Production operations](/operations.md) — Durable state, custody, observability, and recovery.
 - [Back up and restore](/operations/backup-and-restore.md) — Restore state without reopening replay, budget, use, or recovery windows.
 - [Configure key custody](/operations/configure/custody.md) — Keep signing material non-exportable and observable without logging secrets.

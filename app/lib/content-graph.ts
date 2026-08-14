@@ -4,6 +4,7 @@ import rawAgentIntegrationPages from "../../content/agent-integration-pages.json
 import rawAdoptionPages from "../../content/adoption-pages.json" with { type: "json" };
 import rawOperationsPages from "../../content/operations-pages.json" with { type: "json" };
 import { getStartedPages } from "../../content/get-started-pages.ts";
+import { identityTrustPages } from "../../content/identity-trust-pages.ts";
 import rawContract from "../../contracts/product-contract.fixture.json" with { type: "json" };
 import { parseAuthoredPageContent, type AuthoredPageSource } from "../../schemas/content.ts";
 import { assertPageContract } from "../../schemas/page-contract.ts";
@@ -91,7 +92,7 @@ function replacePages(base: readonly unknown[], replacements: readonly unknown[]
 }
 
 const legacyPageInputs: readonly unknown[] = [...rawPages, ...rawDeveloperPages, ...rawAgentIntegrationPages, ...rawAdoptionPages, ...rawOperationsPages];
-export const authoredPageInputs: readonly unknown[] = Object.freeze(replacePages(legacyPageInputs, getStartedPages));
+export const authoredPageInputs: readonly unknown[] = Object.freeze(replacePages(replacePages(legacyPageInputs, getStartedPages), identityTrustPages));
 export const verifiedPageGraph = buildVerifiedPageGraph(authoredPageInputs, rawContract);
 
 export function contentPageByPath(path: string): AuthoredPageSource {

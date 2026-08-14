@@ -22,5 +22,9 @@ The five Auths verbs across Rust, TypeScript, and Python.
 - [Schemas](/reference/schemas) — Canonical inputs, bounded wire forms, receipts, and disclosure views.
 - [Evidence manifest](/reference/evidence) — Resolve public claims to exact release evidence and limitations.
 
+## Related topics
+
+- [Assurance](/assurance) — Claims linked to bounded evidence and limitations.
+
 _Page identity: auths.page.reference/1 · Product contract: auths.page.reference/1_
 
