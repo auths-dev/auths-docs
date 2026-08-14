@@ -21,7 +21,7 @@ type Parameter = {
   description: string;
 };
 
-type ReferenceSection = {
+export type ReferenceSection = {
   id: string;
   navLabel: string;
   operation: string;
@@ -34,7 +34,7 @@ type ReferenceSection = {
   scenario: `auths.scenario.${string}/${number}`;
 };
 
-const sections: ReferenceSection[] = [
+export const sdkReferenceSections: readonly ReferenceSection[] = [
   {
     id: "create",
     navLabel: "Open a session",
@@ -248,7 +248,7 @@ result = verify(proof, action, context)`,
   },
 ];
 
-const installExamples: Record<SdkLanguage, string> = sdkInstallCommands;
+export const sdkInstallExamples: Record<SdkLanguage, string> = sdkInstallCommands;
 
 const navigationGroups: readonly ReferenceNavGroup[] = [
   {
@@ -261,15 +261,15 @@ const navigationGroups: readonly ReferenceNavGroup[] = [
   },
   {
     label: "AUTHORITY",
-    items: sections.slice(0, 2).map((section) => ({ id: section.id, label: section.navLabel })),
+    items: sdkReferenceSections.slice(0, 2).map((section) => ({ id: section.id, label: section.navLabel })),
   },
   {
     label: "EXECUTION",
-    items: sections.slice(2, 4).map((section) => ({ id: section.id, label: section.navLabel })),
+    items: sdkReferenceSections.slice(2, 4).map((section) => ({ id: section.id, label: section.navLabel })),
   },
   {
     label: "VERIFICATION",
-    items: sections.slice(4).map((section) => ({ id: section.id, label: section.navLabel })),
+    items: sdkReferenceSections.slice(4).map((section) => ({ id: section.id, label: section.navLabel })),
   },
 ];
 
@@ -304,7 +304,7 @@ export function SdkReference() {
             <p className="sdk-lede">
               Create, delegate, execute, resume, and verify precise authority. Each language panel names the actual installed symbol for that SDK surface.
             </p>
-            <PageActions source="/sdk/sections/introduction.md" />
+            <PageActions source="/reference/sdk/sections/introduction.md" />
             <div className="sdk-note">
               <strong>One semantic core</strong>
               <p>The language changes. The meaning of authority does not.</p>
@@ -314,7 +314,7 @@ export function SdkReference() {
             <div className="sdk-code-sticky">
               <p className="sdk-code-eyebrow">INSTALL THE SDK</p>
               <SdkCodeExample
-                examples={installExamples}
+                examples={sdkInstallExamples}
                 isBash
                 label="Install"
                 language={language}
@@ -324,13 +324,13 @@ export function SdkReference() {
           </div>
         </section>
 
-        {sections.map((section) => (
+        {sdkReferenceSections.map((section) => (
           <section className="sdk-reference-section" id={section.id} data-reference-section key={section.id}>
             <div className="sdk-copy-column">
               <div className="sdk-operation"><span>{section.operation}</span><code>{section.symbols[language]}</code></div>
               <h2>{section.title}</h2>
               <p>{section.description}</p>
-              <SectionActions source={`/sdk/sections/${section.id}.md`} title={section.title} />
+              <SectionActions source={`/reference/sdk/sections/${section.id}.md`} title={section.title} />
               <TestedExample scenario={section.scenario}>
                 <span className="visually-hidden">Executable scenario {section.scenario}</span>
               </TestedExample>

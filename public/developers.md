@@ -10,11 +10,11 @@ Use the same five operations from Rust, TypeScript, or Python.
 
 - [SDKs](/reference/sdk) — Language-aware operations, parameters, outcomes, and examples.
 - [Runtime API](/reference/runtime-api) — Integrate through the production HTTPS boundary.
-- [Quickstarts](/guides/protect-rest-effect) — Begin with a tested end-to-end outcome.
+- [Quickstarts](/get-started/quickstarts/local-rest-effect) — Begin with a tested end-to-end outcome.
 
 ## Extend and evaluate
 
-- [Integrations](/integrations) — Compose identity, policy, transport, custody, and providers.
+- [Integrations](/developers/integrations) — Compose identity, policy, transport, custody, and providers.
 - [Agents and MCP](/agents) — Propose, authorize, execute, observe, and verify separately.
 - [Testing and evidence](/assurance) — Use deterministic fixtures and inspect assurance scope.
 

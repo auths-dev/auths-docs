@@ -1,75 +1,349 @@
 [
   {
-    "id": "auths.page.developers.sdks/1", "path": "/developers/sdks", "kind": "guide", "title": "Choose an Auths SDK", "description": "Use Rust, TypeScript, or Python without changing Auths semantics.", "depth": "build", "status": "preview", "owner": "editorial",
-    "uses": { "operations": ["auths.operation.create/1", "auths.operation.delegate/1", "auths.operation.execute/1", "auths.operation.resume/1", "auths.operation.verify/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "id": "auths.page.developers.sdks/1",
+    "title": "Choose an Auths SDK",
+    "description": "Use Rust, TypeScript, or Python without changing Auths semantics.",
+    "depth": "build",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [
+        "auths.operation.create/1",
+        "auths.operation.delegate/1",
+        "auths.operation.execute/1",
+        "auths.operation.resume/1",
+        "auths.operation.verify/1"
+      ],
+      "scenarios": [],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
     "sections": [
-      { "id": "choose", "title": "Choose for your application, not for semantics", "provenance": "editorial-narrative", "body": ["TypeScript and Python expose the same product workflow. Rust owns the protocol meaning and also exposes lower-level components for native applications.", "Start with the product facade. Descend into profile, verification, inspection, and runtime surfaces only when the application needs that control."] },
-      { "id": "lifecycle", "title": "One lifecycle in every language", "provenance": "generated-fact", "factKind": "operation", "fact": "auths.operation.create/1" }
+      {
+        "id": "choose",
+        "title": "Choose for your application, not for semantics",
+        "provenance": "editorial-narrative",
+        "body": [
+          "TypeScript and Python expose the same product workflow. Rust owns the protocol meaning and also exposes lower-level components for native applications.",
+          "Start with the product facade. Descend into profile, verification, inspection, and runtime surfaces only when the application needs that control."
+        ]
+      },
+      {
+        "id": "lifecycle",
+        "title": "One lifecycle in every language",
+        "provenance": "generated-fact",
+        "factKind": "operation",
+        "fact": "auths.operation.create/1"
+      }
     ]
   },
   {
-    "id": "auths.page.developers.runtime-api/1", "path": "/developers/runtime-api", "kind": "guide", "title": "Use the Runtime API", "description": "Move custody, durable state, and provider execution behind an HTTPS boundary.", "depth": "build", "status": "preview", "owner": "editorial",
-    "uses": { "operations": [], "scenarios": [], "endpoints": ["auths.endpoint.health/1", "auths.endpoint.authorities/1", "auths.endpoint.executions/1", "auths.endpoint.execution-resume/1", "auths.endpoint.receipt-summary/1"], "profiles": [], "claims": [] },
+    "id": "auths.page.developers.runtime-api/1",
+    "title": "Use the Runtime API",
+    "description": "Move custody, durable state, and provider execution behind an HTTPS boundary.",
+    "depth": "build",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [],
+      "scenarios": [],
+      "endpoints": [
+        "auths.endpoint.health/1",
+        "auths.endpoint.authorities/1",
+        "auths.endpoint.executions/1",
+        "auths.endpoint.execution-resume/1",
+        "auths.endpoint.receipt-summary/1"
+      ],
+      "profiles": [],
+      "claims": []
+    },
     "sections": [
-      { "id": "when", "title": "Use a runtime when effects cross a trust boundary", "provenance": "editorial-narrative", "body": ["The runtime is appropriate when signing keys, replay state, receipts, or provider credentials must stay outside the caller process. It does not replace your application API or identity provider."] },
-      { "id": "entry", "title": "Runtime entry points", "provenance": "generated-fact", "factKind": "endpoint", "fact": "auths.endpoint.executions/1" }
+      {
+        "id": "when",
+        "title": "Use a runtime when effects cross a trust boundary",
+        "provenance": "editorial-narrative",
+        "body": [
+          "The runtime is appropriate when signing keys, replay state, receipts, or provider credentials must stay outside the caller process. It does not replace your application API or identity provider."
+        ]
+      },
+      {
+        "id": "entry",
+        "title": "Runtime entry points",
+        "provenance": "generated-fact",
+        "factKind": "endpoint",
+        "fact": "auths.endpoint.executions/1"
+      }
     ]
   },
   {
-    "id": "auths.page.developers.cli/1", "path": "/developers/cli", "kind": "guide", "title": "Auths CLI", "description": "Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.", "depth": "build", "status": "preview", "owner": "editorial",
-    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "id": "auths.page.developers.cli/1",
+    "title": "Auths CLI",
+    "description": "Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.",
+    "depth": "build",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [
+        "auths.operation.verify/1"
+      ],
+      "scenarios": [],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
     "sections": [
-      { "id": "role", "title": "The CLI is an interface, not ambient permission", "provenance": "editorial-narrative", "body": ["CLI commands parse explicit inputs and use the same native semantic owners as the SDKs. A successful command invocation does not bypass trust, authority, state, or gateway checks."] },
-      { "id": "verify", "title": "Verification remains effect-free", "provenance": "generated-fact", "factKind": "operation", "fact": "auths.operation.verify/1" }
+      {
+        "id": "role",
+        "title": "The CLI is an interface, not ambient permission",
+        "provenance": "editorial-narrative",
+        "body": [
+          "CLI commands parse explicit inputs and use the same native semantic owners as the SDKs. A successful command invocation does not bypass trust, authority, state, or gateway checks."
+        ]
+      },
+      {
+        "id": "verify",
+        "title": "Verification remains effect-free",
+        "provenance": "generated-fact",
+        "factKind": "operation",
+        "fact": "auths.operation.verify/1"
+      }
     ]
   },
   {
-    "id": "auths.page.developers.testing/1", "path": "/developers/testing", "kind": "guide", "title": "Test Auths outcomes", "description": "Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.", "depth": "build", "status": "preview", "owner": "editorial",
-    "uses": { "operations": ["auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": ["auths.scenario.local-rest-effect/1", "auths.scenario.recovery/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "id": "auths.page.developers.testing/1",
+    "title": "Test Auths outcomes",
+    "description": "Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.",
+    "depth": "build",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [
+        "auths.operation.execute/1",
+        "auths.operation.resume/1"
+      ],
+      "scenarios": [
+        "auths.scenario.local-rest-effect/1",
+        "auths.scenario.recovery/1"
+      ],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
     "sections": [
-      { "id": "matrix", "title": "Test the boundary, not only the happy path", "provenance": "editorial-narrative", "body": ["Keep fixtures for byte mutation, widening, expiry, revocation, replay, approval substitution, provider uncertainty, resume, and receipt disclosure. Assert that a denied path never reaches the provider."] },
-      { "id": "recovery", "title": "Prove safe recovery", "provenance": "tested-scenario", "scenario": "auths.scenario.recovery/1" }
+      {
+        "id": "matrix",
+        "title": "Test the boundary, not only the happy path",
+        "provenance": "editorial-narrative",
+        "body": [
+          "Keep fixtures for byte mutation, widening, expiry, revocation, replay, approval substitution, provider uncertainty, resume, and receipt disclosure. Assert that a denied path never reaches the provider."
+        ]
+      },
+      {
+        "id": "recovery",
+        "title": "Prove safe recovery",
+        "provenance": "tested-scenario",
+        "scenario": "auths.scenario.recovery/1"
+      }
     ]
   },
   {
-    "id": "auths.page.developers.errors/1", "path": "/developers/errors", "kind": "guide", "title": "Outcomes and errors", "description": "Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.", "depth": "inspect", "status": "preview", "owner": "editorial",
-    "uses": { "operations": ["auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": ["auths.scenario.recovery/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "id": "auths.page.developers.errors/1",
+    "title": "Outcomes and errors",
+    "description": "Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [
+        "auths.operation.execute/1",
+        "auths.operation.resume/1"
+      ],
+      "scenarios": [
+        "auths.scenario.recovery/1"
+      ],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
     "sections": [
-      { "id": "closed", "title": "Closed outcomes preserve what is known", "provenance": "editorial-narrative", "body": ["Denied means the request must change. Indeterminate means a required decision input was unavailable. Recoverable means resume the same opaque reference. Provider-unknown means reconcile before retrying."] },
-      { "id": "unsafe", "title": "Never flatten uncertainty into an exception retry", "provenance": "editorial-narrative", "body": ["Blind retry can repeat a real-world effect. Keep outcome class, correlation evidence, and the permitted next action together."] }
+      {
+        "id": "closed",
+        "title": "Closed outcomes preserve what is known",
+        "provenance": "editorial-narrative",
+        "body": [
+          "Denied means the request must change. Indeterminate means a required decision input was unavailable. Recoverable means resume the same opaque reference. Provider-unknown means reconcile before retrying."
+        ]
+      },
+      {
+        "id": "unsafe",
+        "title": "Never flatten uncertainty into an exception retry",
+        "provenance": "editorial-narrative",
+        "body": [
+          "Blind retry can repeat a real-world effect. Keep outcome class, correlation evidence, and the permitted next action together."
+        ]
+      }
     ]
   },
   {
-    "id": "auths.page.developers.versioning/1", "path": "/developers/versioning", "kind": "guide", "title": "Versions and compatibility", "description": "Understand prelaunch release identities, semantic versions, and generated contract changes.", "depth": "inspect", "status": "preview", "owner": "editorial",
-    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "id": "auths.page.developers.versioning/1",
+    "title": "Versions and compatibility",
+    "description": "Understand prelaunch release identities, semantic versions, and generated contract changes.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [],
+      "scenarios": [],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
     "sections": [
-      { "id": "prelaunch", "title": "Prelaunch means one clean surface", "provenance": "editorial-narrative", "body": ["Auths does not carry deprecated entry points, migration shims, or compatibility aliases before launch. Breaking changes replace the preview contract and are reported explicitly."] },
-      { "id": "identity", "title": "Semantic changes receive new identities", "provenance": "editorial-narrative", "body": ["A release bundle binds documentation to exact operations, scenarios, endpoints, and evidence. Contract drift either regenerates the affected page or fails qualification."] }
+      {
+        "id": "prelaunch",
+        "title": "Prelaunch means one clean surface",
+        "provenance": "editorial-narrative",
+        "body": [
+          "Auths does not carry deprecated entry points, migration shims, or compatibility aliases before launch. Breaking changes replace the preview contract and are reported explicitly."
+        ]
+      },
+      {
+        "id": "identity",
+        "title": "Semantic changes receive new identities",
+        "provenance": "editorial-narrative",
+        "body": [
+          "A release bundle binds documentation to exact operations, scenarios, endpoints, and evidence. Contract drift either regenerates the affected page or fails qualification."
+        ]
+      }
     ]
   },
   {
-    "id": "auths.page.reference.cli/1", "path": "/reference/cli", "kind": "guide", "title": "CLI reference", "description": "Command contracts generated from the compiled Auths command graph.", "depth": "inspect", "status": "preview", "owner": "generated",
-    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
-    "sections": [{ "id": "contract", "title": "Effect-free verification", "provenance": "generated-fact", "factKind": "operation", "fact": "auths.operation.verify/1" }]
+    "id": "auths.page.reference.cli/1",
+    "title": "CLI reference",
+    "description": "Command contracts generated from the compiled Auths command graph.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "generated",
+    "uses": {
+      "operations": [
+        "auths.operation.verify/1"
+      ],
+      "scenarios": [],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
+    "sections": [
+      {
+        "id": "contract",
+        "title": "Effect-free verification",
+        "provenance": "generated-fact",
+        "factKind": "operation",
+        "fact": "auths.operation.verify/1"
+      }
+    ]
   },
   {
-    "id": "auths.page.reference.profiles/1", "path": "/reference/profiles", "kind": "guide", "title": "Profiles", "description": "Closed and application-owned profiles that map domain actions into Auths semantics.", "depth": "inspect", "status": "preview", "owner": "editorial",
-    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
-    "sections": [{ "id": "boundary", "title": "Profiles own domain meaning", "provenance": "editorial-narrative", "body": ["A profile defines canonical application actions and resource matching. It does not choose identity, transport, custody, or provider credentials."] }]
+    "id": "auths.page.reference.profiles/1",
+    "title": "Profiles",
+    "description": "Closed and application-owned profiles that map domain actions into Auths semantics.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [],
+      "scenarios": [],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
+    "sections": [
+      {
+        "id": "boundary",
+        "title": "Profiles own domain meaning",
+        "provenance": "editorial-narrative",
+        "body": [
+          "A profile defines canonical application actions and resource matching. It does not choose identity, transport, custody, or provider credentials."
+        ]
+      }
+    ]
   },
   {
-    "id": "auths.page.reference.errors/1", "path": "/reference/errors", "kind": "guide", "title": "Stable error reference", "description": "Machine-stable error identities grouped by the caller's safe response.", "depth": "inspect", "status": "preview", "owner": "editorial",
-    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
-    "sections": [{ "id": "contract", "title": "Error codes are behavior contracts", "provenance": "editorial-narrative", "body": ["Use stable codes for program flow and bounded diagnostics for people. Never infer that an effect failed merely because the caller received an error."] }]
+    "id": "auths.page.reference.errors/1",
+    "title": "Stable error reference",
+    "description": "Machine-stable error identities grouped by the caller's safe response.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [],
+      "scenarios": [],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
+    "sections": [
+      {
+        "id": "contract",
+        "title": "Error codes are behavior contracts",
+        "provenance": "editorial-narrative",
+        "body": [
+          "Use stable codes for program flow and bounded diagnostics for people. Never infer that an effect failed merely because the caller received an error."
+        ]
+      }
+    ]
   },
   {
-    "id": "auths.page.reference.schemas/1", "path": "/reference/schemas", "kind": "guide", "title": "Schemas", "description": "Canonical inputs, bounded wire forms, receipts, and disclosure views.", "depth": "inspect", "status": "preview", "owner": "editorial",
-    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
-    "sections": [{ "id": "parse", "title": "Parse into bounded types", "provenance": "editorial-narrative", "body": ["Public inputs are parsed once into closed native types. Unknown fields, oversized bytes, unsupported versions, and invalid combinations are rejected before semantic evaluation."] }]
+    "id": "auths.page.reference.schemas/1",
+    "title": "Schemas",
+    "description": "Canonical inputs, bounded wire forms, receipts, and disclosure views.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [
+        "auths.operation.verify/1"
+      ],
+      "scenarios": [],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
+    "sections": [
+      {
+        "id": "parse",
+        "title": "Parse into bounded types",
+        "provenance": "editorial-narrative",
+        "body": [
+          "Public inputs are parsed once into closed native types. Unknown fields, oversized bytes, unsupported versions, and invalid combinations are rejected before semantic evaluation."
+        ]
+      }
+    ]
   },
   {
-    "id": "auths.page.reference.evidence/1", "path": "/reference/evidence", "kind": "guide", "title": "Evidence manifest", "description": "Resolve public claims to exact release evidence and limitations.", "depth": "verify", "status": "preview", "owner": "editorial",
-    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
-    "sections": [{ "id": "scope", "title": "Evidence is bounded", "provenance": "editorial-narrative", "body": ["Each assessment states which release bytes it covers, what the check proves, what it does not prove, and how to reproduce it."] }]
+    "id": "auths.page.reference.evidence/1",
+    "title": "Evidence manifest",
+    "description": "Resolve public claims to exact release evidence and limitations.",
+    "depth": "verify",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": {
+      "operations": [],
+      "scenarios": [],
+      "endpoints": [],
+      "profiles": [],
+      "claims": []
+    },
+    "sections": [
+      {
+        "id": "scope",
+        "title": "Evidence is bounded",
+        "provenance": "editorial-narrative",
+        "body": [
+          "Each assessment states which release bytes it covers, what the check proves, what it does not prove, and how to reproduce it."
+        ]
+      }
+    ]
   }
 ]

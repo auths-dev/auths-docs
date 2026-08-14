@@ -4,7 +4,8 @@ import rawAgentIntegrationPages from "../../content/agent-integration-pages.json
 import rawAdoptionPages from "../../content/adoption-pages.json" with { type: "json" };
 import rawOperationsPages from "../../content/operations-pages.json" with { type: "json" };
 import rawContract from "../../contracts/product-contract.fixture.json" with { type: "json" };
-import { parseAuthoredPageSource, type AuthoredPageSource } from "../../schemas/content.ts";
+import { parseAuthoredPageContent, type AuthoredPageSource } from "../../schemas/content.ts";
+import { siteNodeById, siteTree } from "./site-tree.ts";
 
 type ProductContract = Readonly<{
   schema: string;
@@ -29,7 +30,19 @@ export function buildVerifiedPageGraph(pagesInput: unknown, contractInput: unkno
   if (contract?.schema !== "auths.docs.contract/1" || !/^[a-f0-9]{64}$/.test(contract.digest)) {
     throw new TypeError("product contract is invalid");
   }
-  const pages = pagesInput.map(parseAuthoredPageSource);
+  const pages = pagesInput.map((input) => {
+    const content = parseAuthoredPageContent(input);
+    const route = siteNodeById(content.id);
+    return Object.freeze({
+      ...content,
+      path: route.path,
+      pageType: route.pageType,
+      section: route.section,
+      parent: route.parent,
+      navGroup: route.navGroup,
+      order: route.order,
+    });
+  });
   const pageIds = new Set<string>();
   const paths = new Set<string>();
   const operations = identitySet(contract.operations);
@@ -58,6 +71,12 @@ export function buildVerifiedPageGraph(pagesInput: unknown, contractInput: unkno
               : page.uses.claims;
         if (!declared.includes(section.fact)) throw new TypeError(`${page.id} does not declare fact ${section.fact}`);
       }
+    }
+  }
+  const published = new Set(pages.map((page) => page.id));
+  for (const page of pages) {
+    if (page.parent !== null && !published.has(page.parent) && siteTree.every((candidate) => candidate.id !== page.parent)) {
+      throw new TypeError(`${page.id} has missing parent ${page.parent}`);
     }
   }
   return Object.freeze({ contractDigest: contract.digest, pages: Object.freeze(pages) });

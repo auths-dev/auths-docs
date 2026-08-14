@@ -30,7 +30,7 @@ test("renders the Auths documentation landing page", async () => {
 });
 
 test("renders the MDX technical guide with all language sources", async () => {
-  const response = await render("/guides/protect-rest-effect");
+  const response = await render("/get-started/quickstarts/local-rest-effect");
   assert.equal(response.status, 200);
 
   const html = await response.text();
@@ -46,7 +46,7 @@ test("renders the MDX technical guide with all language sources", async () => {
 });
 
 test("renders the SDK reference with synchronized client examples", async () => {
-  const response = await render("/sdk");
+  const response = await render("/reference/sdk");
   assert.equal(response.status, 200);
 
   const html = await response.text();
@@ -60,14 +60,14 @@ test("renders the SDK reference with synchronized client examples", async () => 
 
   assert.equal((html.match(/Copy for LLM/g) ?? []).length, 1);
   assert.equal((html.match(/Copy section for LLM/g) ?? []).length, 5);
-  assert.match(html, /\/sdk\/sections\/introduction\.md/);
-  assert.match(html, /\/sdk\/sections\/create\.md/);
-  assert.match(html, /\/sdk\/sections\/delegate\.md/);
-  assert.match(html, /\/sdk\/sections\/execute\.md/);
-  assert.match(html, /\/sdk\/sections\/resume\.md/);
-  assert.match(html, /\/sdk\/sections\/verify\.md/);
+  assert.match(html, /\/reference\/sdk\/sections\/introduction\.md/);
+  assert.match(html, /\/reference\/sdk\/sections\/create\.md/);
+  assert.match(html, /\/reference\/sdk\/sections\/delegate\.md/);
+  assert.match(html, /\/reference\/sdk\/sections\/execute\.md/);
+  assert.match(html, /\/reference\/sdk\/sections\/resume\.md/);
+  assert.match(html, /\/reference\/sdk\/sections\/verify\.md/);
 
-  const markdown = await readFile(new URL("../public/sdk/sections/introduction.md", import.meta.url), "utf8");
+  const markdown = await readFile(new URL("../public/reference/sdk/sections/introduction.md", import.meta.url), "utf8");
   assert.match(markdown, /cargo add auths-sdk/);
   assert.match(markdown, /npm install @auths-dev\/sdk/);
   assert.match(markdown, /python -m pip install auths/);

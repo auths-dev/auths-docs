@@ -1,6 +1,6 @@
-import rawNavigation from "../../content/navigation.json" with { type: "json" };
 import type { AuthoredPageSource } from "../../schemas/content.ts";
 import { verifiedPageGraph } from "./content-graph.ts";
+import { siteSections, siteTree } from "./site-tree.ts";
 
 function resolve(ids: readonly string[]): readonly AuthoredPageSource[] {
   if (new Set(ids).size !== ids.length) throw new TypeError("navigation contains duplicate pages");
@@ -11,5 +11,11 @@ function resolve(ids: readonly string[]): readonly AuthoredPageSource[] {
   }));
 }
 
-export const primaryNavigation = resolve(rawNavigation.primary);
-export const utilityNavigation = resolve(rawNavigation.utilities);
+const root = (section: (typeof siteSections)[number]) => {
+  const item = siteTree.find((candidate) => candidate.section === section && candidate.parent === null);
+  if (!item) throw new TypeError(`missing navigation root ${section}`);
+  return item.id;
+};
+
+export const primaryNavigation = resolve(["get-started", "identity-trust", "authority", "agents", "operations", "developers"].map((section) => root(section as (typeof siteSections)[number])));
+export const utilityNavigation = resolve([root("reference")]);

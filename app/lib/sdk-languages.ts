@@ -1,4 +1,4 @@
-import { parseBashSnippet, type BashSnippet } from "./bash-snippets";
+import { parseBashSnippet, type BashSnippet } from "./bash-snippets.ts";
 
 export type SdkLanguage = "rust" | "typescript" | "python";
 

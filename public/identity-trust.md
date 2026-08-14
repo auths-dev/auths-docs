@@ -8,13 +8,13 @@ Understand what identity proves—and what it never authorizes by itself.
 
 ## Bring what you already use
 
-- [Compose existing identity](/integrations) — Use OIDC, SPIFFE, raw keys, or an application resolver.
-- [Keep adapters replaceable](/architecture) — Separate identity, cryptography, transport, and authority.
+- [Compose existing identity](/developers/integrations) — Use OIDC, SPIFFE, raw keys, or an application resolver.
+- [Keep adapters replaceable](/identity-trust/how-it-works) — Separate identity, cryptography, transport, and authority.
 - [Turn identity into bounded action](/authority) — Attach exact authority without replacing authentication.
 
 ## Inspect and verify
 
-- [Verify offline](/start/verify-receipt) — Check portable evidence without executing anything.
+- [Verify offline](/get-started/quickstarts/offline-verification) — Check portable evidence without executing anything.
 - [Review agility claims](/assurance) — Trace cryptographic and identity boundaries to evidence.
 - [Open exact contracts](/reference) — Find identity and verification surfaces by stable identity.
 

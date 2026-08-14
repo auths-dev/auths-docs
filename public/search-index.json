@@ -1,22 +1,595 @@
 {
   "schema": "auths.docs.search-index/1",
   "synonyms": {
-    "permission": ["authority", "authorization"],
-    "agent": ["delegate", "actor"],
-    "audit": ["receipt", "evidence"],
-    "api": ["runtime", "endpoint"],
-    "sdk": ["rust", "typescript", "python"]
+    "permission": [
+      "authority",
+      "authorization"
+    ],
+    "agent": [
+      "delegate",
+      "actor"
+    ],
+    "audit": [
+      "receipt",
+      "evidence"
+    ],
+    "api": [
+      "runtime",
+      "endpoint"
+    ],
+    "sdk": [
+      "rust",
+      "typescript",
+      "python"
+    ]
   },
   "pages": [
-    { "id": "auths.page.home/1", "path": "/", "title": "Auths documentation" },
-    { "id": "auths.page.start.rest-effect/1", "path": "/guides/protect-rest-effect", "title": "Protect a REST effect" },
-    { "id": "auths.page.start.delegate-agent/1", "path": "/start/delegate-agent", "title": "Delegate to an agent" },
-    { "id": "auths.page.start.verify-receipt/1", "path": "/start/verify-receipt", "title": "Verify a receipt" },
-    { "id": "auths.page.reference.sdk/1", "path": "/reference/sdk", "title": "SDK reference" },
-    { "id": "auths.page.reference.runtime-api/1", "path": "/reference/runtime-api", "title": "Runtime API reference" },
-    { "id": "auths.page.architecture.system-map/1", "path": "/architecture", "title": "Architecture" },
-    { "id": "auths.page.operations.runtime/1", "path": "/operations", "title": "Operations" },
-    { "id": "auths.page.integrations.composition/1", "path": "/integrations", "title": "Integrations" },
-    { "id": "auths.page.assurance.evidence/1", "path": "/assurance", "title": "Assurance" }
+    {
+      "id": "auths.page.home/1",
+      "path": "/",
+      "title": "Auths documentation",
+      "description": "Precise, portable authority for people and agents.",
+      "section": "home"
+    },
+    {
+      "id": "auths.page.agents/1",
+      "path": "/agents",
+      "title": "Agents",
+      "description": "Give an agent narrow, inspectable authority instead of ambient credentials.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.approved-plan/1",
+      "path": "/agents/approved-plans",
+      "title": "Require approval for an agent plan",
+      "description": "Bind human or organizational approval to exact ordered plan bytes.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.how-it-works/1",
+      "path": "/agents/how-auths-works",
+      "title": "How Auths works for agents",
+      "description": "Separate proposing, approving, authorizing, executing, observing, and verifying.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.mcp-client/1",
+      "path": "/agents/mcp/client",
+      "title": "Use Auths from an MCP client",
+      "description": "Let an agent harness propose bounded tool calls without receiving provider credentials.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.protect-mcp-server/1",
+      "path": "/agents/mcp/protect-server",
+      "title": "Protect an MCP server",
+      "description": "Place provider access behind an opaque verified-command boundary.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.multi-agent/1",
+      "path": "/agents/multi-agent",
+      "title": "Handoff across agents",
+      "description": "Attenuate authority at every agent boundary.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.delegate-one-tool/1",
+      "path": "/agents/quickstart",
+      "title": "Delegate one tool",
+      "description": "Give an agent exactly one tool and one bounded use.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.agents.skills/1",
+      "path": "/agents/skills-and-plugins",
+      "title": "Agent skills and plugins",
+      "description": "Use versioned Auths tooling without putting credentials or policy meaning in prompts.",
+      "section": "agents"
+    },
+    {
+      "id": "auths.page.assurance.evidence/1",
+      "path": "/assurance",
+      "title": "Assurance",
+      "description": "Claims linked to bounded evidence and limitations.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.authority/1",
+      "path": "/authority",
+      "title": "Authority",
+      "description": "Create, narrow, execute, recover, and verify exact permission for an application effect.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.architecture.trust-boundaries/1",
+      "path": "/authority/execute",
+      "title": "Trust boundaries",
+      "description": "Authorization before provider entry.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.lifecycle/1",
+      "path": "/authority/lifecycle",
+      "title": "Authority lifecycle",
+      "description": "Follow authority through authoring, attenuation, use, expiry, revocation, and exhaustion.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.concepts.tour/1",
+      "path": "/authority/model",
+      "title": "Auths in fifteen minutes",
+      "description": "Understand five nouns, five verbs, and one complete bounded-effect lifecycle.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.approval-plans/1",
+      "path": "/authority/plans/approvals",
+      "title": "Approval-bound plans",
+      "description": "Bind threshold or ordered approval to the exact operations, bytes, and order under review.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.receipts-disclosure/1",
+      "path": "/authority/receipts/disclosure",
+      "title": "Receipts and disclosure",
+      "description": "Verify outcome evidence while revealing only what the viewer is authorized to inspect.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.developers/1",
+      "path": "/developers",
+      "title": "Developers",
+      "description": "Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.cli/1",
+      "path": "/developers/cli",
+      "title": "Auths CLI",
+      "description": "Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.errors/1",
+      "path": "/developers/errors",
+      "title": "Outcomes and errors",
+      "description": "Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.integrations.composition/1",
+      "path": "/developers/integrations",
+      "title": "Integrations",
+      "description": "Compose Auths with identity, policy, cloud, and capability systems.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.integrations.capabilities/1",
+      "path": "/developers/integrations/capabilities",
+      "title": "Capability integrations",
+      "description": "Import UCAN, Biscuit, or macaroon authority through explicit application profiles.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.integrations.cloud/1",
+      "path": "/developers/integrations/cloud-iam",
+      "title": "Cloud IAM integrations",
+      "description": "Keep short-lived cloud credentials behind a closed provider gateway.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.integrations.identity-trust/1",
+      "path": "/developers/integrations/identity-and-trust",
+      "title": "Identity and trust integrations",
+      "description": "Compose OIDC, SPIFFE, raw keys, or application resolvers without coupling identity to authority.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.integrations.policy/1",
+      "path": "/developers/integrations/policy",
+      "title": "Policy engine integrations",
+      "description": "Use Cedar, OPA, or ReBAC decisions as explicit context rather than hidden authority.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.integrations.profile-kit/1",
+      "path": "/developers/integrations/profile-kit",
+      "title": "Build an application profile",
+      "description": "Own canonical domain actions without forking the Auths semantic core.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.integrations.transport/1",
+      "path": "/developers/integrations/transport",
+      "title": "Transport integrations",
+      "description": "Carry bounded Auths bytes over HTTPS, Iroh, queues, or application transports.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.runtime-api/1",
+      "path": "/developers/runtime-api",
+      "title": "Use the Runtime API",
+      "description": "Move custody, durable state, and provider execution behind an HTTPS boundary.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.sdks/1",
+      "path": "/developers/sdks",
+      "title": "Choose an Auths SDK",
+      "description": "Use Rust, TypeScript, or Python without changing Auths semantics.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.testing/1",
+      "path": "/developers/testing",
+      "title": "Test Auths outcomes",
+      "description": "Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.versioning/1",
+      "path": "/developers/versioning",
+      "title": "Versions and compatibility",
+      "description": "Understand prelaunch release identities, semantic versions, and generated contract changes.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.start/1",
+      "path": "/get-started",
+      "title": "Get started",
+      "description": "Choose the shortest safe path from an outcome to working Auths authority.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.start.adopt/1",
+      "path": "/get-started/adoption",
+      "title": "Adopt Auths incrementally",
+      "description": "Protect one high-value effect beside the systems you already operate.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.api-keys/1",
+      "path": "/get-started/adoption/api-keys",
+      "title": "Move beyond ambient API keys",
+      "description": "Keep provider keys inside the gateway and give callers exact authority instead.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.approvals/1",
+      "path": "/get-started/adoption/approvals",
+      "title": "Bind existing approvals",
+      "description": "Turn approval evidence into exact transaction context, never reusable ambient permission.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.capabilities/1",
+      "path": "/get-started/adoption/capabilities",
+      "title": "Bridge existing capabilities",
+      "description": "Import UCAN, Biscuit, or macaroon authority without inventing properties they do not provide.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.cloud-iam/1",
+      "path": "/get-started/adoption/cloud-iam",
+      "title": "Compose with cloud IAM",
+      "description": "Use workload identity and short-lived credentials without making IAM the application-effect model.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.cutover/1",
+      "path": "/get-started/adoption/cutover",
+      "title": "Cut over one protected effect",
+      "description": "Enforce, observe, reconcile, and roll back through one existing gateway.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.oauth-oidc/1",
+      "path": "/get-started/adoption/oauth-oidc",
+      "title": "Keep OAuth and OIDC",
+      "description": "Retain login and session identity while adding bounded effect authority.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.plan/1",
+      "path": "/get-started/adoption/plan",
+      "title": "Plan an Auths adoption",
+      "description": "Inventory effects and boundaries without collecting credentials or unnecessary business data.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.policy-engines/1",
+      "path": "/get-started/adoption/policy-engines",
+      "title": "Compose with policy engines",
+      "description": "Use Cedar, OPA, or ReBAC decisions as explicit bounded context.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.shadow-mode/1",
+      "path": "/get-started/adoption/shadow-mode",
+      "title": "Verify in shadow mode",
+      "description": "Compare Auths decisions with current enforcement without authorizing or executing effects.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.adopt.signed-requests/1",
+      "path": "/get-started/adoption/signed-requests",
+      "title": "Add Auths to signed requests",
+      "description": "Keep request authentication while binding authority to exact application bytes.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.start.choose/1",
+      "path": "/get-started/choose",
+      "title": "Choose your Auths path",
+      "description": "Describe the boundary you need and get one deterministic starting recommendation.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.start.evaluate/1",
+      "path": "/get-started/evaluate",
+      "title": "Evaluate Auths",
+      "description": "Run deterministic success and failure fixtures before choosing an integration.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.start.agent/1",
+      "path": "/get-started/paths/agent",
+      "title": "Delegate one action to an agent",
+      "description": "Give an agent exact authority for one tool without exposing ambient credentials.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.start.local/1",
+      "path": "/get-started/paths/application",
+      "title": "Protect one local effect",
+      "description": "Create, execute, and verify one bounded application action in process.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.start.cross-company/1",
+      "path": "/get-started/paths/cross-company",
+      "title": "Authorize across companies",
+      "description": "Delegate one bounded operation across independent identity and cloud boundaries.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.start.runtime/1",
+      "path": "/get-started/paths/runtime",
+      "title": "Protect a service effect",
+      "description": "Submit exact authority to the open production Runtime API and preserve recovery state.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.start.verify/1",
+      "path": "/get-started/paths/verification",
+      "title": "Verify without executing",
+      "description": "Check authority or a receipt locally without provider access or lifecycle mutation.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.start.prerequisites/1",
+      "path": "/get-started/prerequisites",
+      "title": "Before you begin",
+      "description": "Prepare only the runtime, trust, state, and custody inputs your chosen path actually needs.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.quickstart.agent-delegation/1",
+      "path": "/get-started/quickstarts/agent-delegation",
+      "title": "Delegate one tool to an agent",
+      "description": "Give an agent one narrow tool and reject widening.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.quickstart.approved-plan/1",
+      "path": "/get-started/quickstarts/approved-plan",
+      "title": "Run one approved plan",
+      "description": "Bind approval to an exact ordered plan and reject substitution.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.quickstart.identity-swap/1",
+      "path": "/get-started/quickstarts/identity-swap",
+      "title": "Swap identity suites",
+      "description": "Keep authority semantics stable across identity suites.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.quickstart.local-rest-effect/1",
+      "path": "/get-started/quickstarts/local-rest-effect",
+      "title": "Protect one REST effect locally",
+      "description": "Complete one exact REST-shaped effect and prove changed bytes fail closed.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.quickstart.offline-verification/1",
+      "path": "/get-started/quickstarts/offline-verification",
+      "title": "Verify authority offline",
+      "description": "Verify proof and receipt bytes without a network dependency.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.quickstart.recovery/1",
+      "path": "/get-started/quickstarts/recovery",
+      "title": "Resume uncertain execution safely",
+      "description": "Resume an opaque execution reference and prohibit a fresh retry.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.quickstart.runtime-effect/1",
+      "path": "/get-started/quickstarts/runtime-effect",
+      "title": "Execute through the open runtime",
+      "description": "Complete one runtime effect and prove exact replay is denied.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.identity-trust/1",
+      "path": "/identity-trust",
+      "title": "Identity & trust",
+      "description": "Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.identity-trust.tour/1",
+      "path": "/identity-trust/how-it-works",
+      "title": "How identity and trust fit",
+      "description": "Authenticate a signer without turning identity, cryptography, or transport into authority.",
+      "section": "identity-trust"
+    },
+    {
+      "id": "auths.page.operations.runtime/1",
+      "path": "/operations",
+      "title": "Production operations",
+      "description": "Durable state, custody, observability, and recovery.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.backup/1",
+      "path": "/operations/backup-and-restore",
+      "title": "Back up and restore",
+      "description": "Restore state without reopening replay, budget, use, or recovery windows.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.custody/1",
+      "path": "/operations/configure/custody",
+      "title": "Configure key custody",
+      "description": "Keep signing material non-exportable and observable without logging secrets.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.state/1",
+      "path": "/operations/configure/durable-state",
+      "title": "Configure durable state",
+      "description": "Preserve replay, use, budget, recovery, and receipt invariants across restarts.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.gateways/1",
+      "path": "/operations/configure/provider-gateways",
+      "title": "Configure provider gateways",
+      "description": "Acquire provider credentials only after authorization and durable reservation.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.trust/1",
+      "path": "/operations/configure/trust-and-profiles",
+      "title": "Configure trust and profiles",
+      "description": "Version accepted roots, resolvers, suites, and domain semantics independently.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.deploy/1",
+      "path": "/operations/deploy-runtime",
+      "title": "Deploy the open runtime",
+      "description": "Place the Auths runtime behind TLS with explicit dependency ownership.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.evaluate/1",
+      "path": "/operations/evaluate-locally",
+      "title": "Evaluate the runtime locally",
+      "description": "Exercise the production boundary with development custody and state before deployment.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.execution-lifecycle/1",
+      "path": "/operations/execution-lifecycle",
+      "title": "Execution lifecycle",
+      "description": "Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.incidents/1",
+      "path": "/operations/incidents",
+      "title": "Incident response runbooks",
+      "description": "Stop, preserve evidence, reconcile, recover, and escalate without widening authority.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.observability/1",
+      "path": "/operations/observability",
+      "title": "Observe Auths safely",
+      "description": "Measure liveness, readiness, dependencies, outcomes, and latency without leaking authority.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.receipts/1",
+      "path": "/operations/receipt-retention",
+      "title": "Retain and disclose receipts",
+      "description": "Preserve evidence while minimizing sensitive operational detail.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.recovery/1",
+      "path": "/operations/recovery-and-reconciliation",
+      "title": "Recover and reconcile",
+      "description": "Resume the same execution identity after uncertain provider outcomes.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.upgrade/1",
+      "path": "/operations/upgrade-and-rollback",
+      "title": "Upgrade and roll back",
+      "description": "Change runtime bytes without splitting semantic, state, or documentation identities.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.reference/1",
+      "path": "/reference",
+      "title": "APIs & SDKs",
+      "description": "Inspect exact installed SDK operations and production Runtime API contracts.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.cli/1",
+      "path": "/reference/cli",
+      "title": "CLI reference",
+      "description": "Command contracts generated from the compiled Auths command graph.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.errors/1",
+      "path": "/reference/errors",
+      "title": "Stable error reference",
+      "description": "Machine-stable error identities grouped by the caller's safe response.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.evidence/1",
+      "path": "/reference/evidence",
+      "title": "Evidence manifest",
+      "description": "Resolve public claims to exact release evidence and limitations.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.profiles/1",
+      "path": "/reference/profiles",
+      "title": "Profiles",
+      "description": "Closed and application-owned profiles that map domain actions into Auths semantics.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.runtime-api/1",
+      "path": "/reference/runtime-api",
+      "title": "Runtime API reference",
+      "description": "The HTTPS production runtime contract.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.schemas/1",
+      "path": "/reference/schemas",
+      "title": "Schemas",
+      "description": "Canonical inputs, bounded wire forms, receipts, and disclosure views.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.sdk/1",
+      "path": "/reference/sdk",
+      "title": "SDK reference",
+      "description": "The five Auths verbs across Rust, TypeScript, and Python.",
+      "section": "reference"
+    }
   ]
 }

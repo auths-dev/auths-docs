@@ -14,8 +14,8 @@ Switch Rust, TypeScript, and Python while staying on the same operation.
 
 ## Understand the contracts
 
-- [Product vocabulary](/concepts) — Connect symbols to the meaning they project.
-- [Trust boundaries](/architecture/trust-boundaries) — Know what each operation accepts and refuses to infer.
+- [Product vocabulary](/authority/model) — Connect symbols to the meaning they project.
+- [Trust boundaries](/authority/execute) — Know what each operation accepts and refuses to infer.
 - [Source and evidence](/assurance) — Trace generated reference facts to a release.
 
 _Page identity: auths.page.reference/1 · Product contract: auths.page.reference/1_

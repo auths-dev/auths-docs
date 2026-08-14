@@ -1,17 +1,85 @@
 # Auths documentation
 
-> Auths is a proof-carrying authority and execution-evidence layer for people,
-> workloads, and agents. Prefer canonical Markdown sources below.
+> Canonical, release-pinned documentation for people and agents.
 
-- [Start: protect one REST effect](/guides/protect-rest-effect.md)
-- [Start: delegate to an agent](/start/delegate-agent.md)
-- [Start: verify a receipt](/start/verify-receipt.md)
-- [Concepts](/concepts/index.md)
-- [Architecture](/architecture/index.md)
-- [Trust boundaries](/architecture/trust-boundaries/index.md)
-- [SDK reference](/sdk.md)
-- [Runtime API reference](/reference/runtime-api.md)
-- [Operations](/operations/index.md)
-- [Integrations](/integrations/index.md)
-- [Assurance](/assurance/index.md)
-- [Machine-readable reference manifest](/reference-manifest.json)
+- [Auths documentation](/index.md) — Precise, portable authority for people and agents.
+- [Agents](/agents.md) — Give an agent narrow, inspectable authority instead of ambient credentials.
+- [Require approval for an agent plan](/agents/approved-plans.md) — Bind human or organizational approval to exact ordered plan bytes.
+- [How Auths works for agents](/agents/how-auths-works.md) — Separate proposing, approving, authorizing, executing, observing, and verifying.
+- [Use Auths from an MCP client](/agents/mcp/client.md) — Let an agent harness propose bounded tool calls without receiving provider credentials.
+- [Protect an MCP server](/agents/mcp/protect-server.md) — Place provider access behind an opaque verified-command boundary.
+- [Handoff across agents](/agents/multi-agent.md) — Attenuate authority at every agent boundary.
+- [Delegate one tool](/agents/quickstart.md) — Give an agent exactly one tool and one bounded use.
+- [Agent skills and plugins](/agents/skills-and-plugins.md) — Use versioned Auths tooling without putting credentials or policy meaning in prompts.
+- [Assurance](/assurance.md) — Claims linked to bounded evidence and limitations.
+- [Authority](/authority.md) — Create, narrow, execute, recover, and verify exact permission for an application effect.
+- [Trust boundaries](/authority/execute.md) — Authorization before provider entry.
+- [Authority lifecycle](/authority/lifecycle.md) — Follow authority through authoring, attenuation, use, expiry, revocation, and exhaustion.
+- [Auths in fifteen minutes](/authority/model.md) — Understand five nouns, five verbs, and one complete bounded-effect lifecycle.
+- [Approval-bound plans](/authority/plans/approvals.md) — Bind threshold or ordered approval to the exact operations, bytes, and order under review.
+- [Receipts and disclosure](/authority/receipts/disclosure.md) — Verify outcome evidence while revealing only what the viewer is authorized to inspect.
+- [Developers](/developers.md) — Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.
+- [Auths CLI](/developers/cli.md) — Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.
+- [Outcomes and errors](/developers/errors.md) — Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.
+- [Integrations](/developers/integrations.md) — Compose Auths with identity, policy, cloud, and capability systems.
+- [Capability integrations](/developers/integrations/capabilities.md) — Import UCAN, Biscuit, or macaroon authority through explicit application profiles.
+- [Cloud IAM integrations](/developers/integrations/cloud-iam.md) — Keep short-lived cloud credentials behind a closed provider gateway.
+- [Identity and trust integrations](/developers/integrations/identity-and-trust.md) — Compose OIDC, SPIFFE, raw keys, or application resolvers without coupling identity to authority.
+- [Policy engine integrations](/developers/integrations/policy.md) — Use Cedar, OPA, or ReBAC decisions as explicit context rather than hidden authority.
+- [Build an application profile](/developers/integrations/profile-kit.md) — Own canonical domain actions without forking the Auths semantic core.
+- [Transport integrations](/developers/integrations/transport.md) — Carry bounded Auths bytes over HTTPS, Iroh, queues, or application transports.
+- [Use the Runtime API](/developers/runtime-api.md) — Move custody, durable state, and provider execution behind an HTTPS boundary.
+- [Choose an Auths SDK](/developers/sdks.md) — Use Rust, TypeScript, or Python without changing Auths semantics.
+- [Test Auths outcomes](/developers/testing.md) — Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.
+- [Versions and compatibility](/developers/versioning.md) — Understand prelaunch release identities, semantic versions, and generated contract changes.
+- [Get started](/get-started.md) — Choose the shortest safe path from an outcome to working Auths authority.
+- [Adopt Auths incrementally](/get-started/adoption.md) — Protect one high-value effect beside the systems you already operate.
+- [Move beyond ambient API keys](/get-started/adoption/api-keys.md) — Keep provider keys inside the gateway and give callers exact authority instead.
+- [Bind existing approvals](/get-started/adoption/approvals.md) — Turn approval evidence into exact transaction context, never reusable ambient permission.
+- [Bridge existing capabilities](/get-started/adoption/capabilities.md) — Import UCAN, Biscuit, or macaroon authority without inventing properties they do not provide.
+- [Compose with cloud IAM](/get-started/adoption/cloud-iam.md) — Use workload identity and short-lived credentials without making IAM the application-effect model.
+- [Cut over one protected effect](/get-started/adoption/cutover.md) — Enforce, observe, reconcile, and roll back through one existing gateway.
+- [Keep OAuth and OIDC](/get-started/adoption/oauth-oidc.md) — Retain login and session identity while adding bounded effect authority.
+- [Plan an Auths adoption](/get-started/adoption/plan.md) — Inventory effects and boundaries without collecting credentials or unnecessary business data.
+- [Compose with policy engines](/get-started/adoption/policy-engines.md) — Use Cedar, OPA, or ReBAC decisions as explicit bounded context.
+- [Verify in shadow mode](/get-started/adoption/shadow-mode.md) — Compare Auths decisions with current enforcement without authorizing or executing effects.
+- [Add Auths to signed requests](/get-started/adoption/signed-requests.md) — Keep request authentication while binding authority to exact application bytes.
+- [Choose your Auths path](/get-started/choose.md) — Describe the boundary you need and get one deterministic starting recommendation.
+- [Evaluate Auths](/get-started/evaluate.md) — Run deterministic success and failure fixtures before choosing an integration.
+- [Delegate one action to an agent](/get-started/paths/agent.md) — Give an agent exact authority for one tool without exposing ambient credentials.
+- [Protect one local effect](/get-started/paths/application.md) — Create, execute, and verify one bounded application action in process.
+- [Authorize across companies](/get-started/paths/cross-company.md) — Delegate one bounded operation across independent identity and cloud boundaries.
+- [Protect a service effect](/get-started/paths/runtime.md) — Submit exact authority to the open production Runtime API and preserve recovery state.
+- [Verify without executing](/get-started/paths/verification.md) — Check authority or a receipt locally without provider access or lifecycle mutation.
+- [Before you begin](/get-started/prerequisites.md) — Prepare only the runtime, trust, state, and custody inputs your chosen path actually needs.
+- [Delegate one tool to an agent](/get-started/quickstarts/agent-delegation.md) — Give an agent one narrow tool and reject widening.
+- [Run one approved plan](/get-started/quickstarts/approved-plan.md) — Bind approval to an exact ordered plan and reject substitution.
+- [Swap identity suites](/get-started/quickstarts/identity-swap.md) — Keep authority semantics stable across identity suites.
+- [Protect one REST effect locally](/get-started/quickstarts/local-rest-effect.md) — Complete one exact REST-shaped effect and prove changed bytes fail closed.
+- [Verify authority offline](/get-started/quickstarts/offline-verification.md) — Verify proof and receipt bytes without a network dependency.
+- [Resume uncertain execution safely](/get-started/quickstarts/recovery.md) — Resume an opaque execution reference and prohibit a fresh retry.
+- [Execute through the open runtime](/get-started/quickstarts/runtime-effect.md) — Complete one runtime effect and prove exact replay is denied.
+- [Identity & trust](/identity-trust.md) — Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.
+- [How identity and trust fit](/identity-trust/how-it-works.md) — Authenticate a signer without turning identity, cryptography, or transport into authority.
+- [Production operations](/operations.md) — Durable state, custody, observability, and recovery.
+- [Back up and restore](/operations/backup-and-restore.md) — Restore state without reopening replay, budget, use, or recovery windows.
+- [Configure key custody](/operations/configure/custody.md) — Keep signing material non-exportable and observable without logging secrets.
+- [Configure durable state](/operations/configure/durable-state.md) — Preserve replay, use, budget, recovery, and receipt invariants across restarts.
+- [Configure provider gateways](/operations/configure/provider-gateways.md) — Acquire provider credentials only after authorization and durable reservation.
+- [Configure trust and profiles](/operations/configure/trust-and-profiles.md) — Version accepted roots, resolvers, suites, and domain semantics independently.
+- [Deploy the open runtime](/operations/deploy-runtime.md) — Place the Auths runtime behind TLS with explicit dependency ownership.
+- [Evaluate the runtime locally](/operations/evaluate-locally.md) — Exercise the production boundary with development custody and state before deployment.
+- [Execution lifecycle](/operations/execution-lifecycle.md) — Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.
+- [Incident response runbooks](/operations/incidents.md) — Stop, preserve evidence, reconcile, recover, and escalate without widening authority.
+- [Observe Auths safely](/operations/observability.md) — Measure liveness, readiness, dependencies, outcomes, and latency without leaking authority.
+- [Retain and disclose receipts](/operations/receipt-retention.md) — Preserve evidence while minimizing sensitive operational detail.
+- [Recover and reconcile](/operations/recovery-and-reconciliation.md) — Resume the same execution identity after uncertain provider outcomes.
+- [Upgrade and roll back](/operations/upgrade-and-rollback.md) — Change runtime bytes without splitting semantic, state, or documentation identities.
+- [APIs & SDKs](/reference.md) — Inspect exact installed SDK operations and production Runtime API contracts.
+- [CLI reference](/reference/cli.md) — Command contracts generated from the compiled Auths command graph.
+- [Stable error reference](/reference/errors.md) — Machine-stable error identities grouped by the caller's safe response.
+- [Evidence manifest](/reference/evidence.md) — Resolve public claims to exact release evidence and limitations.
+- [Profiles](/reference/profiles.md) — Closed and application-owned profiles that map domain actions into Auths semantics.
+- [Runtime API reference](/reference/runtime-api.md) — The HTTPS production runtime contract.
+- [Schemas](/reference/schemas.md) — Canonical inputs, bounded wire forms, receipts, and disclosure views.
+- [SDK reference](/reference/sdk.md) — The five Auths verbs across Rust, TypeScript, and Python.

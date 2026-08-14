@@ -9,8 +9,8 @@ See the exact HTTPS boundary, outcomes, and recovery operations.
 ## Run the open runtime
 
 - [Runtime contract](/reference/runtime-api) — Endpoints, limits, trust boundaries, and closed outcomes.
-- [Deployment architecture](/architecture) — Separate durable state, custody, trust, and provider gateways.
-- [Receipts and disclosure](/start/verify-receipt) — Preserve evidence while minimizing exposed detail.
+- [Deployment architecture](/identity-trust/how-it-works) — Separate durable state, custody, trust, and provider gateways.
+- [Receipts and disclosure](/get-started/quickstarts/offline-verification) — Preserve evidence while minimizing exposed detail.
 
 ## Respond safely
 

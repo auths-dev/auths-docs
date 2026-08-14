@@ -37,7 +37,7 @@ You are looking for permission scope; identity alone cannot express the complete
 ## Continue from here
 
 - [Identity & trust](/identity-trust) — Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.
-- [Trust boundaries](/architecture/trust-boundaries) — Authorization before provider entry.
+- [Trust boundaries](/authority/execute) — Authorization before provider entry.
 
 _Page identity: auths.page.identity-trust.tour/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

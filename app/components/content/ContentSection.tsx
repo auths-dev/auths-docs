@@ -10,9 +10,9 @@ const labels = {
 
 export function ContentSection({ section }: { section: ContentSectionModel }) {
   const scenarioRoutes: Record<string, string> = {
-    "auths.scenario.rest-effect/1": "/guides/protect-rest-effect",
-    "auths.scenario.delegation/1": "/start/delegate-agent",
-    "auths.scenario.receipt-verification/1": "/start/verify-receipt",
+    "auths.scenario.rest-effect/1": "/get-started/quickstarts/local-rest-effect",
+    "auths.scenario.delegation/1": "/get-started/quickstarts/agent-delegation",
+    "auths.scenario.receipt-verification/1": "/get-started/quickstarts/offline-verification",
   };
   return (
     <section className="editorial-section" data-provenance={section.provenance} id={section.id}>

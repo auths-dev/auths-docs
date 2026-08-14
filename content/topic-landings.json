@@ -2,137 +2,409 @@
   {
     "page": "auths.page.start/1",
     "eyebrow": "Get started",
-    "recommendation": { "target": "auths.page.start.choose/1", "label": "Choose your Auths path", "description": "Describe the effect and operating boundary, then follow one deterministic recommendation." },
+    "recommendation": {
+      "target": "auths.page.start.choose/1",
+      "label": "Choose your Auths path",
+      "description": "Describe the effect and operating boundary, then follow one deterministic recommendation."
+    },
     "groups": [
-      { "title": "Choose a first outcome", "cards": [
-        { "target": "auths.page.start.local/1", "title": "Protect an application effect", "description": "The shortest path from installation to a verified receipt." },
-        { "target": "auths.page.start.agent/1", "title": "Delegate to an agent", "description": "Pass on narrower authority without ambient credentials." },
-        { "target": "auths.page.start.verify/1", "title": "Verify evidence", "description": "Inspect a bounded receipt without performing an effect." }
-      ] },
-      { "title": "Understand your options", "cards": [
-        { "target": "auths.page.start.prerequisites/1", "title": "Check prerequisites", "description": "Prepare only what your integration path needs." },
-        { "target": "auths.page.start.cross-company/1", "title": "Cross company boundaries", "description": "Keep independent identity and cloud systems." },
-        { "target": "auths.page.start.evaluate/1", "title": "Evaluate with fixtures", "description": "Compare deterministic success and failure outcomes." }
-      ] }
+      {
+        "title": "Choose a first outcome",
+        "cards": [
+          {
+            "target": "auths.page.start.local/1",
+            "title": "Protect an application effect",
+            "description": "The shortest path from installation to a verified receipt."
+          },
+          {
+            "target": "auths.page.start.agent/1",
+            "title": "Delegate to an agent",
+            "description": "Pass on narrower authority without ambient credentials."
+          },
+          {
+            "target": "auths.page.start.verify/1",
+            "title": "Verify evidence",
+            "description": "Inspect a bounded receipt without performing an effect."
+          }
+        ]
+      },
+      {
+        "title": "Understand your options",
+        "cards": [
+          {
+            "target": "auths.page.start.prerequisites/1",
+            "title": "Check prerequisites",
+            "description": "Prepare only what your integration path needs."
+          },
+          {
+            "target": "auths.page.start.cross-company/1",
+            "title": "Cross company boundaries",
+            "description": "Keep independent identity and cloud systems."
+          },
+          {
+            "target": "auths.page.start.evaluate/1",
+            "title": "Evaluate with fixtures",
+            "description": "Compare deterministic success and failure outcomes."
+          }
+        ]
+      }
     ]
   },
   {
     "page": "auths.page.identity-trust/1",
     "eyebrow": "Identity & trust",
-    "recommendation": { "target": "auths.page.identity-trust.tour/1", "label": "See how identity and trust fit", "description": "Understand what identity proves—and what it never authorizes by itself." },
+    "recommendation": {
+      "target": "auths.page.identity-trust.tour/1",
+      "label": "See how identity and trust fit",
+      "description": "Understand what identity proves—and what it never authorizes by itself."
+    },
     "groups": [
-      { "title": "Bring what you already use", "cards": [
-        { "target": "auths.page.integrations.composition/1", "title": "Compose existing identity", "description": "Use OIDC, SPIFFE, raw keys, or an application resolver." },
-        { "target": "auths.page.architecture.system-map/1", "title": "Keep adapters replaceable", "description": "Separate identity, cryptography, transport, and authority." },
-        { "target": "auths.page.authority/1", "title": "Turn identity into bounded action", "description": "Attach exact authority without replacing authentication." }
-      ] },
-      { "title": "Inspect and verify", "cards": [
-        { "target": "auths.page.start.verify-receipt/1", "title": "Verify offline", "description": "Check portable evidence without executing anything." },
-        { "target": "auths.page.assurance.evidence/1", "title": "Review agility claims", "description": "Trace cryptographic and identity boundaries to evidence." },
-        { "target": "auths.page.reference/1", "title": "Open exact contracts", "description": "Find identity and verification surfaces by stable identity." }
-      ] }
+      {
+        "title": "Bring what you already use",
+        "cards": [
+          {
+            "target": "auths.page.integrations.composition/1",
+            "title": "Compose existing identity",
+            "description": "Use OIDC, SPIFFE, raw keys, or an application resolver."
+          },
+          {
+            "target": "auths.page.identity-trust.tour/1",
+            "title": "Keep adapters replaceable",
+            "description": "Separate identity, cryptography, transport, and authority."
+          },
+          {
+            "target": "auths.page.authority/1",
+            "title": "Turn identity into bounded action",
+            "description": "Attach exact authority without replacing authentication."
+          }
+        ]
+      },
+      {
+        "title": "Inspect and verify",
+        "cards": [
+          {
+            "target": "auths.page.quickstart.offline-verification/1",
+            "title": "Verify offline",
+            "description": "Check portable evidence without executing anything."
+          },
+          {
+            "target": "auths.page.assurance.evidence/1",
+            "title": "Review agility claims",
+            "description": "Trace cryptographic and identity boundaries to evidence."
+          },
+          {
+            "target": "auths.page.reference/1",
+            "title": "Open exact contracts",
+            "description": "Find identity and verification surfaces by stable identity."
+          }
+        ]
+      }
     ]
   },
   {
     "page": "auths.page.authority/1",
     "eyebrow": "Authority",
-    "recommendation": { "target": "auths.page.start.rest-effect/1", "label": "Create and execute exact authority", "description": "Start with one effect, one use, and evidence of the outcome." },
+    "recommendation": {
+      "target": "auths.page.quickstart.local-rest-effect/1",
+      "label": "Create and execute exact authority",
+      "description": "Start with one effect, one use, and evidence of the outcome."
+    },
     "groups": [
-      { "title": "Work with authority", "cards": [
-        { "target": "auths.page.start.rest-effect/1", "title": "Create", "description": "Describe one bounded action and who may perform it." },
-        { "target": "auths.page.start.delegate-agent/1", "title": "Delegate", "description": "Narrow action, time, uses, budget, and delegation depth." },
-        { "target": "auths.page.operations.runtime/1", "title": "Execute and recover", "description": "Reserve durably, perform behind a closed gateway, and resume safely." }
-      ] },
-      { "title": "Understand the model", "cards": [
-        { "target": "auths.page.authority.lifecycle/1", "title": "Authority lifecycle", "description": "Follow attenuation, use, budget, expiry, revocation, and exhaustion." },
-        { "target": "auths.page.authority.approval-plans/1", "title": "Approval-bound plans", "description": "Bind review to exact members, bytes, order, and threshold." },
-        { "target": "auths.page.authority.receipts-disclosure/1", "title": "Receipts and disclosure", "description": "Verify evidence without revealing sensitive detail by default." }
-      ] }
+      {
+        "title": "Work with authority",
+        "cards": [
+          {
+            "target": "auths.page.quickstart.local-rest-effect/1",
+            "title": "Create",
+            "description": "Describe one bounded action and who may perform it."
+          },
+          {
+            "target": "auths.page.quickstart.agent-delegation/1",
+            "title": "Delegate",
+            "description": "Narrow action, time, uses, budget, and delegation depth."
+          },
+          {
+            "target": "auths.page.operations.runtime/1",
+            "title": "Execute and recover",
+            "description": "Reserve durably, perform behind a closed gateway, and resume safely."
+          }
+        ]
+      },
+      {
+        "title": "Understand the model",
+        "cards": [
+          {
+            "target": "auths.page.authority.lifecycle/1",
+            "title": "Authority lifecycle",
+            "description": "Follow attenuation, use, budget, expiry, revocation, and exhaustion."
+          },
+          {
+            "target": "auths.page.authority.approval-plans/1",
+            "title": "Approval-bound plans",
+            "description": "Bind review to exact members, bytes, order, and threshold."
+          },
+          {
+            "target": "auths.page.authority.receipts-disclosure/1",
+            "title": "Receipts and disclosure",
+            "description": "Verify evidence without revealing sensitive detail by default."
+          }
+        ]
+      }
     ]
   },
   {
     "page": "auths.page.agents/1",
     "eyebrow": "Agents",
-    "recommendation": { "target": "auths.page.start.delegate-agent/1", "label": "Delegate one tool", "description": "Give an agent one narrow ability without a broad API key." },
+    "recommendation": {
+      "target": "auths.page.quickstart.agent-delegation/1",
+      "label": "Delegate one tool",
+      "description": "Give an agent one narrow ability without a broad API key."
+    },
     "groups": [
-      { "title": "Build agent authority", "cards": [
-        { "target": "auths.page.start.delegate-agent/1", "title": "Delegate without widening", "description": "Make each handoff narrower and independently verifiable." },
-        { "target": "auths.page.start.rest-effect/1", "title": "Protect an effect", "description": "Place the provider behind an authorization boundary." },
-        { "target": "auths.page.start.verify-receipt/1", "title": "Verify what happened", "description": "Return portable evidence rather than trusting an agent report." }
-      ] },
-      { "title": "Compose the stack", "cards": [
-        { "target": "auths.page.integrations.composition/1", "title": "MCP and transports", "description": "Delivery remains independent from authorization." },
-        { "target": "auths.page.identity-trust/1", "title": "Agent identity", "description": "Bring workload, user, or application trust evidence." },
-        { "target": "auths.page.operations.runtime/1", "title": "Closed execution", "description": "Keep real credentials outside the agent process." }
-      ] }
+      {
+        "title": "Build agent authority",
+        "cards": [
+          {
+            "target": "auths.page.quickstart.agent-delegation/1",
+            "title": "Delegate without widening",
+            "description": "Make each handoff narrower and independently verifiable."
+          },
+          {
+            "target": "auths.page.quickstart.local-rest-effect/1",
+            "title": "Protect an effect",
+            "description": "Place the provider behind an authorization boundary."
+          },
+          {
+            "target": "auths.page.quickstart.offline-verification/1",
+            "title": "Verify what happened",
+            "description": "Return portable evidence rather than trusting an agent report."
+          }
+        ]
+      },
+      {
+        "title": "Compose the stack",
+        "cards": [
+          {
+            "target": "auths.page.integrations.composition/1",
+            "title": "MCP and transports",
+            "description": "Delivery remains independent from authorization."
+          },
+          {
+            "target": "auths.page.identity-trust/1",
+            "title": "Agent identity",
+            "description": "Bring workload, user, or application trust evidence."
+          },
+          {
+            "target": "auths.page.operations.runtime/1",
+            "title": "Closed execution",
+            "description": "Keep real credentials outside the agent process."
+          }
+        ]
+      }
     ]
   },
   {
     "page": "auths.page.operations.runtime/1",
     "eyebrow": "Operations",
-    "recommendation": { "target": "auths.page.reference.runtime-api/1", "label": "Inspect the Runtime API", "description": "See the exact HTTPS boundary, outcomes, and recovery operations." },
+    "recommendation": {
+      "target": "auths.page.reference.runtime-api/1",
+      "label": "Inspect the Runtime API",
+      "description": "See the exact HTTPS boundary, outcomes, and recovery operations."
+    },
     "groups": [
-      { "title": "Run the open runtime", "cards": [
-        { "target": "auths.page.reference.runtime-api/1", "title": "Runtime contract", "description": "Endpoints, limits, trust boundaries, and closed outcomes." },
-        { "target": "auths.page.architecture.system-map/1", "title": "Deployment architecture", "description": "Separate durable state, custody, trust, and provider gateways." },
-        { "target": "auths.page.start.verify-receipt/1", "title": "Receipts and disclosure", "description": "Preserve evidence while minimizing exposed detail." }
-      ] },
-      { "title": "Respond safely", "cards": [
-        { "target": "auths.page.operations.execution-lifecycle/1", "title": "Lifecycle and recovery", "description": "Know when to retry, resume, reconcile, or stop." },
-        { "target": "auths.page.assurance.evidence/1", "title": "Operational evidence", "description": "Trace procedures and claims to a qualified release." },
-        { "target": "auths.page.developers/1", "title": "Testing tools", "description": "Exercise denial, replay, mutation, and provider uncertainty." }
-      ] }
+      {
+        "title": "Run the open runtime",
+        "cards": [
+          {
+            "target": "auths.page.reference.runtime-api/1",
+            "title": "Runtime contract",
+            "description": "Endpoints, limits, trust boundaries, and closed outcomes."
+          },
+          {
+            "target": "auths.page.identity-trust.tour/1",
+            "title": "Deployment architecture",
+            "description": "Separate durable state, custody, trust, and provider gateways."
+          },
+          {
+            "target": "auths.page.quickstart.offline-verification/1",
+            "title": "Receipts and disclosure",
+            "description": "Preserve evidence while minimizing exposed detail."
+          }
+        ]
+      },
+      {
+        "title": "Respond safely",
+        "cards": [
+          {
+            "target": "auths.page.operations.execution-lifecycle/1",
+            "title": "Lifecycle and recovery",
+            "description": "Know when to retry, resume, reconcile, or stop."
+          },
+          {
+            "target": "auths.page.assurance.evidence/1",
+            "title": "Operational evidence",
+            "description": "Trace procedures and claims to a qualified release."
+          },
+          {
+            "target": "auths.page.developers/1",
+            "title": "Testing tools",
+            "description": "Exercise denial, replay, mutation, and provider uncertainty."
+          }
+        ]
+      }
     ]
   },
   {
     "page": "auths.page.developers/1",
     "eyebrow": "Developers",
-    "recommendation": { "target": "auths.page.reference.sdk/1", "label": "Choose an SDK", "description": "Use the same five operations from Rust, TypeScript, or Python." },
+    "recommendation": {
+      "target": "auths.page.reference.sdk/1",
+      "label": "Choose an SDK",
+      "description": "Use the same five operations from Rust, TypeScript, or Python."
+    },
     "groups": [
-      { "title": "Build", "cards": [
-        { "target": "auths.page.reference.sdk/1", "title": "SDKs", "description": "Language-aware operations, parameters, outcomes, and examples." },
-        { "target": "auths.page.reference.runtime-api/1", "title": "Runtime API", "description": "Integrate through the production HTTPS boundary." },
-        { "target": "auths.page.start.rest-effect/1", "title": "Quickstarts", "description": "Begin with a tested end-to-end outcome." }
-      ] },
-      { "title": "Extend and evaluate", "cards": [
-        { "target": "auths.page.integrations.composition/1", "title": "Integrations", "description": "Compose identity, policy, transport, custody, and providers." },
-        { "target": "auths.page.agents/1", "title": "Agents and MCP", "description": "Propose, authorize, execute, observe, and verify separately." },
-        { "target": "auths.page.assurance.evidence/1", "title": "Testing and evidence", "description": "Use deterministic fixtures and inspect assurance scope." }
-      ] }
+      {
+        "title": "Build",
+        "cards": [
+          {
+            "target": "auths.page.reference.sdk/1",
+            "title": "SDKs",
+            "description": "Language-aware operations, parameters, outcomes, and examples."
+          },
+          {
+            "target": "auths.page.reference.runtime-api/1",
+            "title": "Runtime API",
+            "description": "Integrate through the production HTTPS boundary."
+          },
+          {
+            "target": "auths.page.quickstart.local-rest-effect/1",
+            "title": "Quickstarts",
+            "description": "Begin with a tested end-to-end outcome."
+          }
+        ]
+      },
+      {
+        "title": "Extend and evaluate",
+        "cards": [
+          {
+            "target": "auths.page.integrations.composition/1",
+            "title": "Integrations",
+            "description": "Compose identity, policy, transport, custody, and providers."
+          },
+          {
+            "target": "auths.page.agents/1",
+            "title": "Agents and MCP",
+            "description": "Propose, authorize, execute, observe, and verify separately."
+          },
+          {
+            "target": "auths.page.assurance.evidence/1",
+            "title": "Testing and evidence",
+            "description": "Use deterministic fixtures and inspect assurance scope."
+          }
+        ]
+      }
     ]
   },
   {
     "page": "auths.page.reference/1",
     "eyebrow": "APIs & SDKs",
-    "recommendation": { "target": "auths.page.reference.sdk/1", "label": "Open the SDK reference", "description": "Switch Rust, TypeScript, and Python while staying on the same operation." },
+    "recommendation": {
+      "target": "auths.page.reference.sdk/1",
+      "label": "Open the SDK reference",
+      "description": "Switch Rust, TypeScript, and Python while staying on the same operation."
+    },
     "groups": [
-      { "title": "Reference by surface", "cards": [
-        { "target": "auths.page.reference.sdk/1", "title": "SDK reference", "description": "Exact installed symbols across maintained languages." },
-        { "target": "auths.page.reference.runtime-api/1", "title": "Runtime API", "description": "Exact methods, paths, limits, outcomes, and recovery." },
-        { "target": "auths.page.developers/1", "title": "Developer resources", "description": "Installation, testing, versioning, and extension paths." }
-      ] },
-      { "title": "Understand the contracts", "cards": [
-        { "target": "auths.page.concepts.five-nouns/1", "title": "Product vocabulary", "description": "Connect symbols to the meaning they project." },
-        { "target": "auths.page.architecture.trust-boundaries/1", "title": "Trust boundaries", "description": "Know what each operation accepts and refuses to infer." },
-        { "target": "auths.page.assurance.evidence/1", "title": "Source and evidence", "description": "Trace generated reference facts to a release." }
-      ] }
+      {
+        "title": "Reference by surface",
+        "cards": [
+          {
+            "target": "auths.page.reference.sdk/1",
+            "title": "SDK reference",
+            "description": "Exact installed symbols across maintained languages."
+          },
+          {
+            "target": "auths.page.reference.runtime-api/1",
+            "title": "Runtime API",
+            "description": "Exact methods, paths, limits, outcomes, and recovery."
+          },
+          {
+            "target": "auths.page.developers/1",
+            "title": "Developer resources",
+            "description": "Installation, testing, versioning, and extension paths."
+          }
+        ]
+      },
+      {
+        "title": "Understand the contracts",
+        "cards": [
+          {
+            "target": "auths.page.concepts.tour/1",
+            "title": "Product vocabulary",
+            "description": "Connect symbols to the meaning they project."
+          },
+          {
+            "target": "auths.page.architecture.trust-boundaries/1",
+            "title": "Trust boundaries",
+            "description": "Know what each operation accepts and refuses to infer."
+          },
+          {
+            "target": "auths.page.assurance.evidence/1",
+            "title": "Source and evidence",
+            "description": "Trace generated reference facts to a release."
+          }
+        ]
+      }
     ]
   },
   {
     "page": "auths.page.assurance.evidence/1",
     "eyebrow": "Assurance",
-    "recommendation": { "target": "auths.page.architecture.trust-boundaries/1", "label": "Start with the trust boundaries", "description": "Understand the claims before inspecting their evidence." },
+    "recommendation": {
+      "target": "auths.page.architecture.trust-boundaries/1",
+      "label": "Start with the trust boundaries",
+      "description": "Understand the claims before inspecting their evidence."
+    },
     "groups": [
-      { "title": "Inspect evidence", "cards": [
-        { "target": "auths.page.architecture.system-map/1", "title": "Architecture claims", "description": "See the semantic core and replaceable boundaries." },
-        { "target": "auths.page.start.verify-receipt/1", "title": "Receipt verification", "description": "Verify portable evidence without performing an effect." },
-        { "target": "auths.page.reference/1", "title": "Generated contracts", "description": "Inspect release-scoped SDK and runtime facts." }
-      ] },
-      { "title": "Understand limitations", "cards": [
-        { "target": "auths.page.operations.runtime/1", "title": "Operational scope", "description": "Separate semantic assurance from deployment reliability." },
-        { "target": "auths.page.integrations.composition/1", "title": "Composition boundaries", "description": "See what adjacent identity and policy systems still own." },
-        { "target": "auths.page.developers/1", "title": "Reproduce results", "description": "Find fixtures, tests, versions, and source provenance." }
-      ] }
+      {
+        "title": "Inspect evidence",
+        "cards": [
+          {
+            "target": "auths.page.identity-trust.tour/1",
+            "title": "Architecture claims",
+            "description": "See the semantic core and replaceable boundaries."
+          },
+          {
+            "target": "auths.page.quickstart.offline-verification/1",
+            "title": "Receipt verification",
+            "description": "Verify portable evidence without performing an effect."
+          },
+          {
+            "target": "auths.page.reference/1",
+            "title": "Generated contracts",
+            "description": "Inspect release-scoped SDK and runtime facts."
+          }
+        ]
+      },
+      {
+        "title": "Understand limitations",
+        "cards": [
+          {
+            "target": "auths.page.operations.runtime/1",
+            "title": "Operational scope",
+            "description": "Separate semantic assurance from deployment reliability."
+          },
+          {
+            "target": "auths.page.integrations.composition/1",
+            "title": "Composition boundaries",
+            "description": "See what adjacent identity and policy systems still own."
+          },
+          {
+            "target": "auths.page.developers/1",
+            "title": "Reproduce results",
+            "description": "Find fixtures, tests, versions, and source provenance."
+          }
+        ]
+      }
     ]
   }
 ]

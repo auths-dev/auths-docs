@@ -31,12 +31,12 @@ export function DocsLayout({ children }: { children: ReactNode }) {
           </button>
         </div>
         <p>START</p>
-        <Link className="active" href="/guides/protect-rest-effect">Protect a REST effect</Link>
-        <Link href="/start/delegate-agent">Delegate to an agent</Link>
-        <Link href="/start/verify-receipt">Verify a receipt</Link>
+        <Link className="active" href="/get-started/quickstarts/local-rest-effect">Protect a REST effect</Link>
+        <Link href="/get-started/quickstarts/agent-delegation">Delegate to an agent</Link>
+        <Link href="/get-started/quickstarts/offline-verification">Verify a receipt</Link>
         <p>CONCEPTS</p>
-        <Link href="/concepts">Five nouns</Link>
-        <Link href="/architecture">Identity vs authority</Link>
+        <Link href="/authority/model">Five nouns</Link>
+        <Link href="/identity-trust/how-it-works">Identity vs authority</Link>
         <Link href="/operations">Outcomes and recovery</Link>
         <p>REFERENCE</p>
         <Link href="/reference/sdk">SDK reference</Link>

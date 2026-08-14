@@ -1,4 +1,4 @@
-import { pageKinds, type PageKind } from "./docs-contract.ts";
+import type { PageType, SiteSection } from "../app/lib/site-tree.ts";
 
 export const pageDepths = ["understand", "start", "build", "operate", "inspect", "verify"] as const;
 export type PageDepth = (typeof pageDepths)[number];
@@ -45,7 +45,11 @@ export type ContentSection = NarrativeSection | GeneratedFactSection | TestedSce
 export type AuthoredPageSource = Readonly<{
   id: string;
   path: `/${string}`;
-  kind: PageKind;
+  pageType: PageType;
+  section: SiteSection;
+  parent: string | null;
+  navGroup: string;
+  order: number;
   title: string;
   description: string;
   depth: PageDepth;
@@ -131,12 +135,12 @@ function parseSection(input: unknown): ContentSection {
   });
 }
 
-export function parseAuthoredPageSource(input: unknown): AuthoredPageSource {
+export type AuthoredPageContent = Omit<AuthoredPageSource, "path" | "pageType" | "section" | "parent" | "navGroup" | "order">;
+
+export function parseAuthoredPageContent(input: unknown): AuthoredPageContent {
   const value = record(input, "authored page");
-  exactKeys(value, ["depth", "description", "id", "kind", "owner", "path", "sections", "status", "title", "uses"], "authored page");
+  exactKeys(value, ["depth", "description", "id", "owner", "sections", "status", "title", "uses"], "authored page");
   if (typeof value.id !== "string" || !identity.test(value.id)) throw new TypeError("page identity is invalid");
-  if (typeof value.path !== "string" || !value.path.startsWith("/") || (value.path.length > 1 && value.path.endsWith("/"))) throw new TypeError("page path is invalid");
-  if (!pageKinds.includes(value.kind as PageKind)) throw new TypeError("page kind is invalid");
   if (!pageDepths.includes(value.depth as PageDepth)) throw new TypeError("page depth is invalid");
   if (!pageStatuses.includes(value.status as PageStatus)) throw new TypeError("page status is invalid");
   if (value.owner !== "editorial" && value.owner !== "generated") throw new TypeError("page owner is invalid");
@@ -145,8 +149,6 @@ export function parseAuthoredPageSource(input: unknown): AuthoredPageSource {
   if (new Set(sections.map((section) => section.id)).size !== sections.length) throw new TypeError("page section identity is duplicated");
   return Object.freeze({
     id: value.id,
-    path: value.path as `/${string}`,
-    kind: value.kind as PageKind,
     title: boundedText(value.title, "page title", 160),
     description: boundedText(value.description, "page description", 320),
     depth: value.depth as PageDepth,

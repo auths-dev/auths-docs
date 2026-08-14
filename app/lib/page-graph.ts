@@ -4,7 +4,7 @@ import { verifiedPageGraph } from "./content-graph.ts";
 export const pages: readonly PageModel[] = Object.freeze(verifiedPageGraph.pages.map((page) => Object.freeze({
   id: page.id,
   path: page.path,
-  kind: page.kind,
+  kind: page.pageType,
   title: page.title,
   description: page.description,
   operations: page.uses.operations,

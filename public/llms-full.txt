@@ -1,40 +1,1433 @@
-# Auths documentation corpus
+# Agents
 
-Auths separates identity, transport, approval, authority, custody, execution,
-and disclosure. Applications begin with five product verbs: create, delegate,
-execute, resume, and verify. The native semantic waist owns parsing,
-canonicalization, commitments, attenuation, authorization, and closed outcomes.
+Give an agent narrow, inspectable authority instead of ambient credentials.
 
-## Begin with outcomes
+## Recommended: [Delegate one tool](/get-started/quickstarts/agent-delegation)
 
-Protect one exact application effect. Delegate only narrower authority. Verify
-portable evidence locally. An unavailable fact produces an indeterminate
-outcome; ambiguous provider state produces a recoverable outcome. Neither is
-silently translated into success.
+Give an agent one narrow ability without a broad API key.
 
-## System boundary
+## Build agent authority
 
-Applications describe exact intent. Native Auths decides. Durable stores claim
-replay and budget state atomically. Application-owned closed gateways keep
-provider credentials unreachable until authorization. Receipts bind authority,
-command, context, execution, and signer. Disclosure controls what a verified
-viewer may learn.
+- [Delegate without widening](/get-started/quickstarts/agent-delegation) — Make each handoff narrower and independently verifiable.
+- [Protect an effect](/get-started/quickstarts/local-rest-effect) — Place the provider behind an authorization boundary.
+- [Verify what happened](/get-started/quickstarts/offline-verification) — Return portable evidence rather than trusting an agent report.
 
-## SDKs and runtime
+## Compose the stack
 
-The TypeScript package is `@auths-dev/sdk`; the Python package is `auths`; Rust
-uses the publishable Auths crates. The SDK reference describes in-process
-library APIs. The Runtime API reference separately describes HTTPS endpoints.
-Never treat the two surfaces as interchangeable.
+- [MCP and transports](/developers/integrations) — Delivery remains independent from authorization.
+- [Agent identity](/identity-trust) — Bring workload, user, or application trust evidence.
+- [Closed execution](/operations) — Keep real credentials outside the agent process.
 
-## Composition
+_Page identity: auths.page.agents/1 · Product contract: auths.page.agents/1_
 
-Auths composes with OAuth/OIDC, SPIFFE/SPIRE, policy engines, relationship-based
-authorization, cloud IAM, capability formats, KMS/HSM custody, and HTTP or Iroh
-transport. Each system retains its own responsibility.
 
-## Evidence
 
-Public claims link to canonical fixtures, adversarial conformance,
-installed-artifact tests, semantic freeze, formal qualification, and release
-provenance. Evidence remains bounded by its named status and limitations.
+---
+
+# Require approval for an agent plan
+
+Bind human or organizational approval to exact ordered plan bytes.
+
+## Approval cannot be reused for a changed plan
+
+Tested scenario: `auths.scenario.approved-plan/1`.
+
+_Page identity: auths.page.agents.approved-plan/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# How Auths works for agents
+
+Separate proposing, approving, authorizing, executing, observing, and verifying.
+
+## An agent is a bounded actor, not a trusted process
+
+An agent can propose an action and present delegated authority. Native verification decides whether the exact action is allowed; an application-owned closed gateway alone can reach provider credentials.
+
+Identity, transport, authority, approval, state, custody, and the provider adapter remain independent components.
+
+_Page identity: auths.page.agents.how-it-works/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Use Auths from an MCP client
+
+Let an agent harness propose bounded tool calls without receiving provider credentials.
+
+## MCP transports intent, not permission
+
+The client supplies the requested tool call and proof material. The receiving verifier decides authority independently of whether MCP delivery succeeded.
+
+_Page identity: auths.page.agents.mcp-client/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Protect an MCP server
+
+Place provider access behind an opaque verified-command boundary.
+
+## Verify before entering the provider
+
+Parse bounded input, authorize it natively, reserve state durably, then hand only an opaque verified command to the provider adapter. Keep denial and uncertainty outside the effect boundary.
+
+_Page identity: auths.page.agents.protect-mcp-server/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Handoff across agents
+
+Attenuate authority at every agent boundary.
+
+## Every hop gets narrower
+
+A coordinating agent may delegate a smaller action set, earlier expiry, lower use count, and shallower remaining depth. A child cannot manufacture omitted critical extensions or widen any parent bound.
+
+_Page identity: auths.page.agents.multi-agent/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Delegate one tool
+
+Give an agent exactly one tool and one bounded use.
+
+## Narrow authority in practice
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+_Page identity: auths.page.agents.delegate-one-tool/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Agent skills and plugins
+
+Use versioned Auths tooling without putting credentials or policy meaning in prompts.
+
+## Skills explain and invoke public tools
+
+A maintained skill may help an agent compose a request, inspect a closed outcome, or locate evidence. It cannot mint native authorization objects, contain secrets, or bypass runtime checks.
+
+_Page identity: auths.page.agents.skills/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Assurance
+
+Claims linked to bounded evidence and limitations.
+
+## Recommended: [Start with the trust boundaries](/authority/execute)
+
+Understand the claims before inspecting their evidence.
+
+## Inspect evidence
+
+- [Architecture claims](/identity-trust/how-it-works) — See the semantic core and replaceable boundaries.
+- [Receipt verification](/get-started/quickstarts/offline-verification) — Verify portable evidence without performing an effect.
+- [Generated contracts](/reference) — Inspect release-scoped SDK and runtime facts.
+
+## Understand limitations
+
+- [Operational scope](/operations) — Separate semantic assurance from deployment reliability.
+- [Composition boundaries](/developers/integrations) — See what adjacent identity and policy systems still own.
+- [Reproduce results](/developers) — Find fixtures, tests, versions, and source provenance.
+
+_Page identity: auths.page.assurance.evidence/1 · Product contract: auths.page.assurance.evidence/1_
+
+
+
+---
+
+# Authority
+
+Create, narrow, execute, recover, and verify exact permission for an application effect.
+
+## Recommended: [Create and execute exact authority](/get-started/quickstarts/local-rest-effect)
+
+Start with one effect, one use, and evidence of the outcome.
+
+## Work with authority
+
+- [Create](/get-started/quickstarts/local-rest-effect) — Describe one bounded action and who may perform it.
+- [Delegate](/get-started/quickstarts/agent-delegation) — Narrow action, time, uses, budget, and delegation depth.
+- [Execute and recover](/operations) — Reserve durably, perform behind a closed gateway, and resume safely.
+
+## Understand the model
+
+- [Authority lifecycle](/authority/lifecycle) — Follow attenuation, use, budget, expiry, revocation, and exhaustion.
+- [Approval-bound plans](/authority/plans/approvals) — Bind review to exact members, bytes, order, and threshold.
+- [Receipts and disclosure](/authority/receipts/disclosure) — Verify evidence without revealing sensitive detail by default.
+
+_Page identity: auths.page.authority/1 · Product contract: auths.page.authority/1_
+
+
+
+---
+
+# Trust boundaries
+
+Authorization before provider entry.
+
+## Transport is not authority
+
+Successful delivery never authorizes an effect.
+
+_Page identity: auths.page.architecture.trust-boundaries/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Authority lifecycle
+
+Follow authority through authoring, attenuation, use, expiry, revocation, and exhaustion.
+
+## The path at a glance
+
+1. Author exact authority
+2. Commit canonical bytes
+3. Attenuate child
+4. Consume use or budget
+5. Expire, revoke, or exhaust
+
+Text equivalent: Authority is authored for exact canonical bytes, committed, optionally attenuated into a child, consumed under durable state, and eventually expires, is revoked, or becomes exhausted.
+
+## What remains true
+
+- A child is a subset of its parent under every critical extension.
+- Use and budget state are durable and atomic with reservation.
+- Expired, revoked, or exhausted authority cannot be revived by transport or approval.
+
+## Failure branches
+
+| Trigger | Result | Safe response |
+|---|---|---|
+| A child adds an action or use | Widening rejected | Create the child from a valid subset of the parent. |
+| Authority expires before reservation | Denied | Request fresh authority for current intent. |
+| Revocation state cannot be checked | Indeterminate | Restore lifecycle state; do not assume the grant remains valid. |
+
+## Use this when
+
+You need delegation, one-time use, budget, expiry, revocation, or critical-extension behavior.
+
+## Do not use this when
+
+You only need to authenticate a signer or send public identity material.
+
+## Continue from here
+
+- [Delegate one action to an agent](/get-started/paths/agent) — Give an agent exact authority for one tool without exposing ambient credentials.
+- [Authority](/authority) — Create, narrow, execute, recover, and verify exact permission for an application effect.
+
+_Page identity: auths.page.authority.lifecycle/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Auths in fifteen minutes
+
+Understand five nouns, five verbs, and one complete bounded-effect lifecycle.
+
+## The path at a glance
+
+1. Actor + exact action
+2. Create authority
+3. Delegate narrower
+4. Execute through gateway
+5. Verify receipt
+
+Text equivalent: An actor describes an exact action, creates bounded authority, optionally delegates a narrower child, executes through a closed gateway, and verifies the resulting receipt.
+
+## What remains true
+
+- Authority names the exact action and actor bounds.
+- Delegation cannot add actions, time, uses, budget, or depth.
+- Verification returns inert evidence and cannot perform the effect.
+
+## Failure branches
+
+| Trigger | Result | Safe response |
+|---|---|---|
+| Action bytes change | Commitment mismatch | Create authority for the intended bytes; do not reinterpret the old grant. |
+| The same use is replayed | Denied | Create a new authorized operation only if the business intent is genuinely new. |
+| Required trust evidence is unavailable | Indeterminate | Restore the missing evidence before making a decision. |
+
+## Use this when
+
+You need the complete product model before choosing an SDK or deployment.
+
+## Do not use this when
+
+You only need an exact signature or endpoint field; open the generated reference instead.
+
+## Continue from here
+
+- [Protect one local effect](/get-started/paths/application) — Create, execute, and verify one bounded application action in process.
+- [SDK reference](/reference/sdk) — The five Auths verbs across Rust, TypeScript, and Python.
+
+_Page identity: auths.page.concepts.tour/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Approval-bound plans
+
+Bind threshold or ordered approval to the exact operations, bytes, and order under review.
+
+## The path at a glance
+
+1. Construct exact plan
+2. Commit members + order
+3. Collect bound approvals
+4. Authorize each sealed command
+5. Record partial or terminal outcome
+
+Text equivalent: An exact ordered plan is committed, approvers sign that commitment, each member still passes authorization, and execution records partial, uncertain, cancelled, or terminal outcomes without treating approval as reusable permission.
+
+## What remains true
+
+- Approval is evidence about one exact plan commitment.
+- Substituting a member, byte sequence, order, threshold, or approver set invalidates approval.
+- Approval never bypasses authority verification or durable execution state.
+
+## Failure branches
+
+| Trigger | Result | Safe response |
+|---|---|---|
+| A plan member changes after approval | Substitution rejected | Build and approve a new plan commitment. |
+| Threshold is not met | Denied | Collect the missing valid approval or cancel. |
+| A provider outcome becomes unknown mid-plan | Plan is recoverable with explicit completed and uncertain members | Reconcile before any continuation. |
+
+## Use this when
+
+Several exact operations require threshold, ordered, or cross-organization review.
+
+## Do not use this when
+
+A reusable human-approved flag or broad role is sufficient for the actual risk model.
+
+## Continue from here
+
+- [Authorize across companies](/get-started/paths/cross-company) — Delegate one bounded operation across independent identity and cloud boundaries.
+- [Authority](/authority) — Create, narrow, execute, recover, and verify exact permission for an application effect.
+
+_Page identity: auths.page.authority.approval-plans/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Receipts and disclosure
+
+Verify outcome evidence while revealing only what the viewer is authorized to inspect.
+
+## The path at a glance
+
+1. Decision receipt
+2. Execution receipt
+3. Verify integrity
+4. Opaque or summary view
+5. Authorized full disclosure
+
+Text equivalent: Decision and execution receipts bind evidence, local verification confirms integrity, every viewer can receive only the permitted opaque or summary projection, and sensitive full detail requires explicit disclosure authority.
+
+## What remains true
+
+- A receipt records a decision or outcome; it does not retroactively authorize it.
+- Verification is local and effect free.
+- Sensitive application details are absent from unauthorized and bounded-summary views.
+
+## Closed runtime outcomes
+
+- `completed`
+- `denied`
+- `indeterminate`
+- `not-found`
+- `recoverable`
+
+## Failure branches
+
+| Trigger | Result | Safe response |
+|---|---|---|
+| Receipt bytes are changed | Verification rejected | Retrieve the original signed receipt from a trusted source. |
+| A viewer lacks disclosure authority | Opaque view | Request explicit disclosure authority rather than leaking fields. |
+| Signer trust cannot be resolved | Indeterminate | Restore trust evidence before relying on the receipt. |
+
+## Use this when
+
+You need audit evidence, cross-company proof, recovery state, or privacy-preserving inspection.
+
+## Do not use this when
+
+You need to perform an effect; receipt verification is intentionally inert.
+
+## Continue from here
+
+- [Verify without executing](/get-started/paths/verification) — Check authority or a receipt locally without provider access or lifecycle mutation.
+- [Assurance](/assurance) — Claims linked to bounded evidence and limitations.
+
+_Page identity: auths.page.authority.receipts-disclosure/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Developers
+
+Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.
+
+## Recommended: [Choose an SDK](/reference/sdk)
+
+Use the same five operations from Rust, TypeScript, or Python.
+
+## Build
+
+- [SDKs](/reference/sdk) — Language-aware operations, parameters, outcomes, and examples.
+- [Runtime API](/reference/runtime-api) — Integrate through the production HTTPS boundary.
+- [Quickstarts](/get-started/quickstarts/local-rest-effect) — Begin with a tested end-to-end outcome.
+
+## Extend and evaluate
+
+- [Integrations](/developers/integrations) — Compose identity, policy, transport, custody, and providers.
+- [Agents and MCP](/agents) — Propose, authorize, execute, observe, and verify separately.
+- [Testing and evidence](/assurance) — Use deterministic fixtures and inspect assurance scope.
+
+_Page identity: auths.page.developers/1 · Product contract: auths.page.developers/1_
+
+
+
+---
+
+# Auths CLI
+
+Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.
+
+## The CLI is an interface, not ambient permission
+
+CLI commands parse explicit inputs and use the same native semantic owners as the SDKs. A successful command invocation does not bypass trust, authority, state, or gateway checks.
+
+## Verification remains effect-free
+
+Generated operation: `auths.operation.verify/1`.
+
+_Page identity: auths.page.developers.cli/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Outcomes and errors
+
+Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.
+
+## Closed outcomes preserve what is known
+
+Denied means the request must change. Indeterminate means a required decision input was unavailable. Recoverable means resume the same opaque reference. Provider-unknown means reconcile before retrying.
+
+## Never flatten uncertainty into an exception retry
+
+Blind retry can repeat a real-world effect. Keep outcome class, correlation evidence, and the permitted next action together.
+
+_Page identity: auths.page.developers.errors/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Integrations
+
+Compose Auths with identity, policy, cloud, and capability systems.
+
+## Auths with your existing systems
+
+Keep identity, policy, transport, and cloud systems in their legitimate roles while adding exact effect authority.
+
+_Page identity: auths.page.integrations.composition/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Capability integrations
+
+Import UCAN, Biscuit, or macaroon authority through explicit application profiles.
+
+## Preserve the source capability's legitimate role
+
+An import profile states which external claims map into Auths authority and which require external state. It must reject any mapping that silently invents stronger bounds or execution guarantees.
+
+_Page identity: auths.page.integrations.capabilities/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Cloud IAM integrations
+
+Keep short-lived cloud credentials behind a closed provider gateway.
+
+## Cloud IAM remains the provider boundary
+
+Cloud IAM supplies workload identity and restricted provider credentials. Auths supplies exact effect authority, durable use accounting, closed outcomes, and portable receipts. Credentials never enter the agent or proof.
+
+_Page identity: auths.page.integrations.cloud/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Identity and trust integrations
+
+Compose OIDC, SPIFFE, raw keys, or application resolvers without coupling identity to authority.
+
+## Your trust policy owns who is accepted
+
+Auths supplies bounded evidence parsing and suite-labelled verification. Your application supplies accepted roots and resolver policy. The identity system supplies authentication evidence; none of these alone grants an effect.
+
+_Page identity: auths.page.integrations.identity-trust/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Policy engine integrations
+
+Use Cedar, OPA, or ReBAC decisions as explicit context rather than hidden authority.
+
+## Policy supplies context; Auths binds the exact effect
+
+The policy engine evaluates application relationships and attributes. Auths commits the resulting bounded decision context to the action and preserves execution state and receipts.
+
+_Page identity: auths.page.integrations.policy/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Build an application profile
+
+Own canonical domain actions without forking the Auths semantic core.
+
+## A profile defines domain meaning
+
+Define bounded canonical actions, resource matching, attenuation, and inspection projections. Keep identity, transport, state, custody, approval providers, and execution adapters outside the profile.
+
+_Page identity: auths.page.integrations.profile-kit/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Transport integrations
+
+Carry bounded Auths bytes over HTTPS, Iroh, queues, or application transports.
+
+## Delivery is never authority
+
+Transport authenticates or delivers peers and bytes according to its own contract. Auths verifies those bounded bytes under explicit trust and authority. Iroh can be used without capabilities; Auths can be used without Iroh.
+
+_Page identity: auths.page.integrations.transport/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Use the Runtime API
+
+Move custody, durable state, and provider execution behind an HTTPS boundary.
+
+## Use a runtime when effects cross a trust boundary
+
+The runtime is appropriate when signing keys, replay state, receipts, or provider credentials must stay outside the caller process. It does not replace your application API or identity provider.
+
+## Runtime entry points
+
+Generated endpoint: `auths.endpoint.executions/1`.
+
+_Page identity: auths.page.developers.runtime-api/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Choose an Auths SDK
+
+Use Rust, TypeScript, or Python without changing Auths semantics.
+
+## Choose for your application, not for semantics
+
+TypeScript and Python expose the same product workflow. Rust owns the protocol meaning and also exposes lower-level components for native applications.
+
+Start with the product facade. Descend into profile, verification, inspection, and runtime surfaces only when the application needs that control.
+
+## One lifecycle in every language
+
+Generated operation: `auths.operation.create/1`.
+
+_Page identity: auths.page.developers.sdks/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Test Auths outcomes
+
+Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.
+
+## Test the boundary, not only the happy path
+
+Keep fixtures for byte mutation, widening, expiry, revocation, replay, approval substitution, provider uncertainty, resume, and receipt disclosure. Assert that a denied path never reaches the provider.
+
+## Prove safe recovery
+
+Tested scenario: `auths.scenario.recovery/1`.
+
+_Page identity: auths.page.developers.testing/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Versions and compatibility
+
+Understand prelaunch release identities, semantic versions, and generated contract changes.
+
+## Prelaunch means one clean surface
+
+Auths does not carry deprecated entry points, migration shims, or compatibility aliases before launch. Breaking changes replace the preview contract and are reported explicitly.
+
+## Semantic changes receive new identities
+
+A release bundle binds documentation to exact operations, scenarios, endpoints, and evidence. Contract drift either regenerates the affected page or fails qualification.
+
+_Page identity: auths.page.developers.versioning/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Get started
+
+Choose the shortest safe path from an outcome to working Auths authority.
+
+## Recommended: [Choose your Auths path](/get-started/choose)
+
+Describe the effect and operating boundary, then follow one deterministic recommendation.
+
+## Choose a first outcome
+
+- [Protect an application effect](/get-started/paths/application) — The shortest path from installation to a verified receipt.
+- [Delegate to an agent](/get-started/paths/agent) — Pass on narrower authority without ambient credentials.
+- [Verify evidence](/get-started/paths/verification) — Inspect a bounded receipt without performing an effect.
+
+## Understand your options
+
+- [Check prerequisites](/get-started/prerequisites) — Prepare only what your integration path needs.
+- [Cross company boundaries](/get-started/paths/cross-company) — Keep independent identity and cloud systems.
+- [Evaluate with fixtures](/get-started/evaluate) — Compare deterministic success and failure outcomes.
+
+_Page identity: auths.page.start/1 · Product contract: auths.page.start/1_
+
+
+
+---
+
+# Adopt Auths incrementally
+
+Protect one high-value effect beside the systems you already operate.
+
+## Compose before replacing
+
+Keep your identity provider, policy engine, cloud IAM, transport, and provider gateway. Add Auths to one exact effect, compare decisions without effects, then enforce at the existing gateway.
+
+Expand one dimension at a time only after success, denial, uncertainty, and rollback are observable.
+
+_Page identity: auths.page.start.adopt/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Move beyond ambient API keys
+
+Keep provider keys inside the gateway and give callers exact authority instead.
+
+## Do not send the provider key to the caller
+
+Wrap the existing provider client in a closed gateway. The caller presents bounded authority and an exact command; the gateway acquires the key only after native authorization and durable reservation.
+
+_Page identity: auths.page.adopt.api-keys/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Bind existing approvals
+
+Turn approval evidence into exact transaction context, never reusable ambient permission.
+
+## Approve the bytes that will execute
+
+Tested scenario: `auths.scenario.approved-plan/1`.
+
+_Page identity: auths.page.adopt.approvals/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Bridge existing capabilities
+
+Import UCAN, Biscuit, or macaroon authority without inventing properties they do not provide.
+
+## Map protocol, profile, and state responsibilities separately
+
+Document which attenuation properties come from the source capability, which exact-effect rules come from an application profile, and which replay or budget properties require durable external state.
+
+_Page identity: auths.page.adopt.capabilities/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Compose with cloud IAM
+
+Use workload identity and short-lived credentials without making IAM the application-effect model.
+
+## IAM authorizes provider access; Auths authorizes the exact effect
+
+Keep workload federation, roles, and restricted credentials. Add Auths where the application must commit exact resources, order, approvals, use limits, recovery state, and receipts across organizational boundaries.
+
+_Page identity: auths.page.adopt.cloud-iam/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Cut over one protected effect
+
+Enforce, observe, reconcile, and roll back through one existing gateway.
+
+## Cut over only with reversible evidence
+
+Require shadow agreement, durable state, provider idempotency or reconciliation, custody readiness, telemetry, explicit stop conditions, and a tested rollback switch before enforcement.
+
+## Rollback preserves evidence
+
+Return traffic to the previous gateway without erasing Auths decision comparisons, reservations, recovery references, or receipts. Reconcile any provider-unknown work before another attempt.
+
+_Page identity: auths.page.adopt.cutover/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Keep OAuth and OIDC
+
+Retain login and session identity while adding bounded effect authority.
+
+## The session identifies the actor
+
+Continue using OAuth or OIDC for login, consent, session management, and identity claims. Translate accepted session evidence into explicit Auths trust context; do not treat a broad scope as proof of one exact effect.
+
+_Page identity: auths.page.adopt.oauth-oidc/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Plan an Auths adoption
+
+Inventory effects and boundaries without collecting credentials or unnecessary business data.
+
+## Inventory ownership, not secret values
+
+Record the effect entry point, actor source, existing roles or scopes, credential location, approval owner, replay behavior, audit evidence, and unknown-outcome handling. Record classifications and references—not tokens, private keys, raw payloads, or full receipts.
+
+## Move through reversible phases
+
+Inventory, model, verify in shadow, compare, enforce one effect, observe, then expand. Every phase names a rollback and a stop condition.
+
+_Page identity: auths.page.adopt.plan/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Compose with policy engines
+
+Use Cedar, OPA, or ReBAC decisions as explicit bounded context.
+
+## Keep rich policy evaluation where it belongs
+
+The policy engine continues to answer relationship and attribute questions. Record the bounded decision input or commitment that Auths actually relied on; never imply Auths replaced the policy model.
+
+_Page identity: auths.page.adopt.policy-engines/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Verify in shadow mode
+
+Compare Auths decisions with current enforcement without authorizing or executing effects.
+
+## Shadow mode is cryptographically inert
+
+It may parse, verify, classify, and compare bounded decisions. It cannot mint an opaque executable authorization object, reserve a use, acquire provider credentials, or call a provider.
+
+## Store bounded comparisons
+
+Record commitments, decision classes, stable reason codes, timing, and correlation identifiers. Exclude credentials, raw business payloads, sealed commands, and full receipt contents.
+
+_Page identity: auths.page.adopt.shadow-mode/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Add Auths to signed requests
+
+Keep request authentication while binding authority to exact application bytes.
+
+## Authentication and authority answer different questions
+
+The existing signature proves who controlled a key and protects its signed fields. Auths adds attenuated authority, exact action commitment, lifecycle state, approvals, closed execution, and receipts only where needed.
+
+_Page identity: auths.page.adopt.signed-requests/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Choose your Auths path
+
+Describe the boundary you need and get one deterministic starting recommendation.
+
+## Choose by effect, not package
+
+The chooser never accepts credentials or creates authority. It maps deployment, actor, trust, state, custody, and ownership needs to a documented path.
+
+_Page identity: auths.page.start.choose/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Evaluate Auths
+
+Run deterministic success and failure fixtures before choosing an integration.
+
+## Prove the boundaries first
+
+Run the same semantic cases in Rust, TypeScript, and Python and compare normalized outcomes rather than trusting screenshots.
+
+## Exact effect
+
+Tested scenario: `auths.scenario.rest-effect/1`.
+
+## Attenuation
+
+Tested scenario: `auths.scenario.delegation/1`.
+
+## Receipt verification
+
+Tested scenario: `auths.scenario.receipt-verification/1`.
+
+## Choose after the evidence
+
+Adopt the local SDK, production runtime, agent, or verification-only path only after the failure behavior matches your application needs.
+
+_Page identity: auths.page.start.evaluate/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Delegate one action to an agent
+
+Give an agent exact authority for one tool without exposing ambient credentials.
+
+## Outcome
+
+The agent can invoke one allowed action within its time, use, and delegation bounds. It cannot manufacture wider authority.
+
+## Build
+
+Tested scenario: `auths.scenario.delegation/1`.
+
+## Agent boundary
+
+The agent proposes or presents authority. A closed application gateway verifies and performs the effect.
+
+## Failure path
+
+Increase the child action set or use count and observe delegation fail before execution.
+
+_Page identity: auths.page.start.agent/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Protect one local effect
+
+Create, execute, and verify one bounded application action in process.
+
+## Outcome
+
+One caller can perform one exact route-shaped action once. Replaying it or changing its bytes fails closed.
+
+## Build
+
+Tested scenario: `auths.scenario.rest-effect/1`.
+
+## What Auths proved
+
+The actor held authority for the committed action and the closed gateway returned a bounded outcome. Transport success alone proved nothing.
+
+## Failure path
+
+Run the same action again to receive a replay denial, then change one application byte to receive a commitment mismatch.
+
+_Page identity: auths.page.start.local/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Authorize across companies
+
+Delegate one bounded operation across independent identity and cloud boundaries.
+
+## Outcome
+
+One organization authorizes an external actor to perform a precise operation without sharing a root identity provider or provider credential.
+
+## Delegate
+
+Tested scenario: `auths.scenario.delegation/1`.
+
+## Verify the evidence
+
+Tested scenario: `auths.scenario.receipt-verification/1`.
+
+## Failure path
+
+Identity federation, delivery, or approval cannot substitute for exact authority. A changed plan or widened delegation is rejected.
+
+_Page identity: auths.page.start.cross-company/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Protect a service effect
+
+Submit exact authority to the open production Runtime API and preserve recovery state.
+
+## Outcome
+
+A service accepts a bounded request over HTTPS, reserves it durably, and distinguishes completion from a recoverable or unknown provider outcome.
+
+## Build
+
+Tested scenario: `auths.scenario.rest-effect/1`.
+
+## Production boundary
+
+The Runtime API requires HTTPS and durable state. Provider credentials stay behind the closed gateway and never enter the caller SDK.
+
+## Failure path
+
+A provider-unknown outcome requires observation and reconciliation before any retry. Resume the same execution identity rather than creating a fresh request.
+
+_Page identity: auths.page.start.runtime/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Verify without executing
+
+Check authority or a receipt locally without provider access or lifecycle mutation.
+
+## Outcome
+
+A verifier confirms portable evidence and produces an inert decision or bounded receipt view without gaining an executable command.
+
+## Build
+
+Tested scenario: `auths.scenario.receipt-verification/1`.
+
+## Disclosure boundary
+
+Unauthorized viewers receive an opaque result. Summary and full views require the appropriate disclosure authority.
+
+## Failure path
+
+Tampered bytes, an unknown signer, or missing trust evidence remain rejected or indeterminate; verification never performs the underlying effect.
+
+_Page identity: auths.page.start.verify/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Before you begin
+
+Prepare only the runtime, trust, state, and custody inputs your chosen path actually needs.
+
+## Smallest local path
+
+Choose Rust, TypeScript, or Python; use development custody and in-memory state; and protect one deterministic local effect.
+
+## Production additions
+
+Add HTTPS, durable replay and recovery state, external custody, explicit trust resolution, observability, and a closed provider gateway only when moving beyond evaluation.
+
+## Know which path you own
+
+SDK consumers, runtime operators, agent builders, and profile authors have different prerequisites. Do not assemble every extension port for a normal integration.
+
+_Page identity: auths.page.start.prerequisites/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Delegate one tool to an agent
+
+Give an agent one narrow tool and prove it cannot widen itself into a second tool.
+
+Scenario: `auths.scenario.agent-delegation/1` · Expected time: 12 minutes
+
+## 1. Start from a clean consumer
+
+Install the selected SDK in a supported runtime. Provider credentials stay behind the closed gateway.
+
+## 2. Name the exact boundary
+
+- Allowed: Agent publishes one report
+- Prohibited: Agent deletes a report
+
+## 3. Execute the permitted effect
+
+Expected outcome: `completed`.
+
+## 4. Break safely
+
+Expected stable denial: `authority_widening`. The provider is not reached.
+
+## 5. Continue
+
+Keep the scenario as a conformance fixture while replacing development adapters.
+
+[Download exact cross-language project](/downloads/quickstarts/agent-delegation.json)
+
+_Page identity: auths.page.quickstart.agent-delegation/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Run one approved plan
+
+Bind approval to an exact ordered plan and prove that replacing a member invalidates it.
+
+Scenario: `auths.scenario.approved-plan/1` · Expected time: 18 minutes
+
+## 1. Start from a clean consumer
+
+Install the selected SDK in a supported runtime. Provider credentials stay behind the closed gateway.
+
+## 2. Name the exact boundary
+
+- Allowed: Quarantine service, then rotate token
+- Prohibited: Replace rotate token with delete service
+
+## 3. Execute the permitted effect
+
+Expected outcome: `completed`.
+
+## 4. Break safely
+
+Expected stable denial: `approval_substitution`. The provider is not reached.
+
+## 5. Continue
+
+Keep the scenario as a conformance fixture while replacing development adapters.
+
+[Download exact cross-language project](/downloads/quickstarts/approved-plan.json)
+
+_Page identity: auths.page.quickstart.approved-plan/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Swap identity suites without changing authority
+
+Run the same authority workflow with two suites and prove that a mislabelled suite fails verification.
+
+Scenario: `auths.scenario.identity-swap/1` · Expected time: 14 minutes
+
+## 1. Start from a clean consumer
+
+Install the selected SDK in a supported runtime. Provider credentials stay behind the closed gateway.
+
+## 2. Name the exact boundary
+
+- Allowed: Verify Ed25519 and P-256 projections
+- Prohibited: Label Ed25519 material as P-256
+
+## 3. Execute the permitted effect
+
+Expected outcome: `authorized`.
+
+## 4. Break safely
+
+Expected stable denial: `suite_mismatch`. The provider is not reached.
+
+## 5. Continue
+
+Keep the scenario as a conformance fixture while replacing development adapters.
+
+[Download exact cross-language project](/downloads/quickstarts/identity-swap.json)
+
+_Page identity: auths.page.quickstart.identity-swap/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Protect one REST effect locally
+
+Complete one exact REST-shaped effect and prove that changed application bytes fail closed.
+
+Scenario: `auths.scenario.local-rest-effect/1` · Expected time: 8 minutes
+
+## 1. Start from a clean consumer
+
+Install the selected SDK in a supported runtime. Provider credentials stay behind the closed gateway.
+
+## 2. Name the exact boundary
+
+- Allowed: Publish report weekly
+- Prohibited: Publish report monthly
+
+## 3. Execute the permitted effect
+
+Expected outcome: `completed`.
+
+## 4. Break safely
+
+Expected stable denial: `action_mismatch`. The provider is not reached.
+
+## 5. Continue
+
+Keep the scenario as a conformance fixture while replacing development adapters.
+
+[Download exact cross-language project](/downloads/quickstarts/local-rest-effect.json)
+
+_Page identity: auths.page.quickstart.local-rest-effect/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Verify authority offline
+
+Verify proof and receipt bytes locally and prove that the wrong trusted context is denied.
+
+Scenario: `auths.scenario.offline-verification/1` · Expected time: 7 minutes
+
+## 1. Start from a clean consumer
+
+Install the selected SDK in a supported runtime. Provider credentials stay behind the closed gateway.
+
+## 2. Name the exact boundary
+
+- Allowed: Verify with the committed trusted context
+- Prohibited: Verify under an unrelated trust root
+
+## 3. Execute the permitted effect
+
+Expected outcome: `authorized`.
+
+## 4. Break safely
+
+Expected stable denial: `untrusted_context`. The provider is not reached.
+
+## 5. Continue
+
+Keep the scenario as a conformance fixture while replacing development adapters.
+
+[Download exact cross-language project](/downloads/quickstarts/offline-verification.json)
+
+_Page identity: auths.page.quickstart.offline-verification/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Resume uncertain execution safely
+
+Resume one opaque execution reference and prove that a fresh retry cannot repeat the effect.
+
+Scenario: `auths.scenario.recovery/1` · Expected time: 15 minutes
+
+## 1. Start from a clean consumer
+
+Install the selected SDK in a supported runtime. Provider credentials stay behind the closed gateway.
+
+## 2. Name the exact boundary
+
+- Allowed: Resume the original execution reference
+- Prohibited: Create a fresh retry after provider uncertainty
+
+## 3. Execute the permitted effect
+
+Expected outcome: `completed`.
+
+## 4. Break safely
+
+Expected stable denial: `fresh_retry_prohibited`. The provider is not reached.
+
+## 5. Continue
+
+Keep the scenario as a conformance fixture while replacing development adapters.
+
+[Download exact cross-language project](/downloads/quickstarts/recovery.json)
+
+_Page identity: auths.page.quickstart.recovery/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Execute through the open runtime
+
+Send one sealed command through the HTTPS runtime and prove that exact replay is denied.
+
+Scenario: `auths.scenario.runtime-effect/1` · Expected time: 12 minutes
+
+## 1. Start from a clean consumer
+
+Install the selected SDK in a supported runtime. Provider credentials stay behind the closed gateway.
+
+## 2. Name the exact boundary
+
+- Allowed: Request report weekly once
+- Prohibited: Replay request report weekly
+
+## 3. Execute the permitted effect
+
+Expected outcome: `completed`.
+
+## 4. Break safely
+
+Expected stable denial: `exact_replay`. The provider is not reached.
+
+## 5. Continue
+
+Keep the scenario as a conformance fixture while replacing development adapters.
+
+[Download exact cross-language project](/downloads/quickstarts/runtime-effect.json)
+
+_Page identity: auths.page.quickstart.runtime-effect/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Identity & trust
+
+Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.
+
+## Recommended: [See how identity and trust fit](/identity-trust/how-it-works)
+
+Understand what identity proves—and what it never authorizes by itself.
+
+## Bring what you already use
+
+- [Compose existing identity](/developers/integrations) — Use OIDC, SPIFFE, raw keys, or an application resolver.
+- [Keep adapters replaceable](/identity-trust/how-it-works) — Separate identity, cryptography, transport, and authority.
+- [Turn identity into bounded action](/authority) — Attach exact authority without replacing authentication.
+
+## Inspect and verify
+
+- [Verify offline](/get-started/quickstarts/offline-verification) — Check portable evidence without executing anything.
+- [Review agility claims](/assurance) — Trace cryptographic and identity boundaries to evidence.
+- [Open exact contracts](/reference) — Find identity and verification surfaces by stable identity.
+
+_Page identity: auths.page.identity-trust/1 · Product contract: auths.page.identity-trust/1_
+
+
+
+---
+
+# How identity and trust fit
+
+Authenticate a signer without turning identity, cryptography, or transport into authority.
+
+## The path at a glance
+
+1. Identity material
+2. Authentication evidence
+3. Application trust resolver
+4. Verified signer
+5. Separate authority decision
+
+Text equivalent: Bounded identity material becomes authentication evidence, an application-owned resolver evaluates trust, and only then can a separate authority decision consider the verified signer.
+
+## What remains true
+
+- A public key identifies verification material; it does not grant an action.
+- Ed25519, P-256, and future suites enter through the same bounded verification port.
+- HTTPS, Iroh, queues, and other transports deliver evidence but never authorize effects.
+
+## Failure branches
+
+| Trigger | Result | Safe response |
+|---|---|---|
+| The suite is unsupported | Rejected | Install or supply an explicit compatible suite implementation. |
+| The signer is valid but untrusted | Denied | Change trust policy or use a trusted identity; do not infer trust from signature validity. |
+| The resolver is unavailable | Indeterminate | Restore trust evidence and evaluate again without performing an effect. |
+
+## Use this when
+
+You are integrating OIDC, SPIFFE, raw keys, application identities, or another cryptographic suite.
+
+## Do not use this when
+
+You are looking for permission scope; identity alone cannot express the complete effect boundary.
+
+## Continue from here
+
+- [Identity & trust](/identity-trust) — Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.
+- [Trust boundaries](/authority/execute) — Authorization before provider entry.
+
+_Page identity: auths.page.identity-trust.tour/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Production operations
+
+Durable state, custody, observability, and recovery.
+
+## Recommended: [Inspect the Runtime API](/reference/runtime-api)
+
+See the exact HTTPS boundary, outcomes, and recovery operations.
+
+## Run the open runtime
+
+- [Runtime contract](/reference/runtime-api) — Endpoints, limits, trust boundaries, and closed outcomes.
+- [Deployment architecture](/identity-trust/how-it-works) — Separate durable state, custody, trust, and provider gateways.
+- [Receipts and disclosure](/get-started/quickstarts/offline-verification) — Preserve evidence while minimizing exposed detail.
+
+## Respond safely
+
+- [Lifecycle and recovery](/operations/execution-lifecycle) — Know when to retry, resume, reconcile, or stop.
+- [Operational evidence](/assurance) — Trace procedures and claims to a qualified release.
+- [Testing tools](/developers) — Exercise denial, replay, mutation, and provider uncertainty.
+
+_Page identity: auths.page.operations.runtime/1 · Product contract: auths.page.operations.runtime/1_
+
+
+
+---
+
+# Back up and restore
+
+Restore state without reopening replay, budget, use, or recovery windows.
+
+## A restore is a semantic exercise
+
+Quiesce or fence writers, restore an atomic state image, validate monotonic metadata, replay adversarial fixtures, reconcile nonterminal provider observations, and only then return the runtime to readiness.
+
+_Page identity: auths.page.operations.backup/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Configure key custody
+
+Keep signing material non-exportable and observable without logging secrets.
+
+## The runtime asks a signer; it does not own key bytes
+
+Use a custody adapter that returns suite-labelled public descriptors and signs bounded requests. Private material must remain inside the selected HSM, KMS, enclave, or application-owned signer.
+
+_Page identity: auths.page.operations.custody/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Configure durable state
+
+Preserve replay, use, budget, recovery, and receipt invariants across restarts.
+
+## Reservations must be atomic and durable
+
+Do not split replay, budget, use, execution, and receipt state across stores that cannot preserve their transaction boundary. A restart must never make a consumed effect appear unused.
+
+_Page identity: auths.page.operations.state/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Configure provider gateways
+
+Acquire provider credentials only after authorization and durable reservation.
+
+## Only opaque verified commands cross the boundary
+
+The adapter receives an SDK-minted command and bounded execution context. It never accepts caller-constructed authorization flags. It reports applied, not applied, or possible outcomes without guessing.
+
+_Page identity: auths.page.operations.gateways/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Configure trust and profiles
+
+Version accepted roots, resolvers, suites, and domain semantics independently.
+
+## Rotate trust without migrating authority
+
+Identity evidence and verification suites are replaceable inputs. Roll out new roots or suites with an explicit overlap window, negative fixtures, rollback, and post-rotation evidence review.
+
+_Page identity: auths.page.operations.trust/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+
+
+
+---
+
+# Deploy the open runtime
+
+Place the Auths runtime behind TLS with explicit dependency ownership.
+
+## Deploy one closed gateway
+
+Terminate trusted TLS, isolate c

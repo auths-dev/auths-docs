@@ -4,12 +4,11 @@ export type SdkLanguage = (typeof languages)[number];
 export const pageKinds = [
   "landing",
   "guide",
-  "sdk-reference",
-  "runtime-api-reference",
-  "architecture",
-  "operations",
+  "quickstart",
+  "concept",
+  "reference",
   "integration",
-  "assurance",
+  "runbook",
 ] as const;
 export type PageKind = (typeof pageKinds)[number];
 

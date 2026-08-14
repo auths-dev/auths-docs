@@ -36,7 +36,7 @@ You only need to authenticate a signer or send public identity material.
 
 ## Continue from here
 
-- [Delegate one action to an agent](/get-started/agent) — Give an agent exact authority for one tool without exposing ambient credentials.
+- [Delegate one action to an agent](/get-started/paths/agent) — Give an agent exact authority for one tool without exposing ambient credentials.
 - [Authority](/authority) — Create, narrow, execute, recover, and verify exact permission for an application effect.
 
 _Page identity: auths.page.authority.lifecycle/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_

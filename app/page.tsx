@@ -9,7 +9,7 @@ const starts = [
     title: "Protect one API effect",
     description:
       "Give a caller authority for one exact action, then reject replay or changed bytes.",
-    href: "/guides/protect-rest-effect",
+    href: "/get-started/quickstarts/local-rest-effect",
     cta: "Start the 10-minute guide",
   },
   {
@@ -18,7 +18,7 @@ const starts = [
     title: "Delegate without widening",
     description:
       "Let an agent do less than its parent—bounded by action, time, uses, and depth.",
-    href: "/start/delegate-agent",
+    href: "/get-started/quickstarts/agent-delegation",
     cta: "Delegate to an agent",
   },
   {
@@ -27,7 +27,7 @@ const starts = [
     title: "Verify what happened",
     description:
       "Read a safe receipt summary, then disclose details only to an authorized viewer.",
-    href: "/start/verify-receipt",
+    href: "/get-started/quickstarts/offline-verification",
     cta: "Verify a receipt",
   },
 ];
@@ -72,7 +72,7 @@ export default function Home() {
               actually happened.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary" href="/guides/protect-rest-effect">
+              <Link className="button button-primary" href="/get-started/quickstarts/local-rest-effect">
                 Protect your first effect
                 <span aria-hidden="true">↗</span>
               </Link>
@@ -172,7 +172,7 @@ export default function Home() {
                 Begin with five verbs. Descend into lifecycle, custody, profiles,
                 and formal evidence without changing vocabulary or switching products.
               </p>
-              <Link className="text-link text-link-light" href="/guides/protect-rest-effect">
+              <Link className="text-link text-link-light" href="/get-started/quickstarts/local-rest-effect">
                 See progressive disclosure in practice <span aria-hidden="true">↗</span>
               </Link>
             </div>
@@ -228,7 +228,7 @@ export default function Home() {
           <p className="kicker">Ten minutes to first proof</p>
           <h2>Protect one real application effect.</h2>
           <p>Use your preferred SDK. The semantics stay in the Auths core.</p>
-          <Link className="button button-primary" href="/guides/protect-rest-effect">
+          <Link className="button button-primary" href="/get-started/quickstarts/local-rest-effect">
             Open the guide <span aria-hidden="true">↗</span>
           </Link>
         </section>

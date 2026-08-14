@@ -36,7 +36,7 @@ export function QuickstartPage({ quickstart }: { quickstart: Quickstart }) {
         <p className="kicker">Quickstart · {quickstart.minutes} minutes</p>
         <h1>{quickstart.title}</h1>
         <p>{quickstart.description}</p>
-        <PageActions source={`/quickstarts/${quickstart.slug}.md`} />
+        <PageActions source={`/get-started/quickstarts/${quickstart.slug}.md`} />
         <div className="quickstart-meta"><span>Scenario <code>{quickstart.id}</code></span><span>Rust-owned semantics</span><Link href={`/downloads/quickstarts/${quickstart.slug}.json`} download>Download exact project ↓</Link></div>
       </header>
       <div className="quickstart-language"><span>Use one language for every step</span><SdkLanguageSelector language={language} onChange={choose} /></div>

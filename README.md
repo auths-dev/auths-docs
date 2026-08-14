@@ -14,7 +14,7 @@ The product contract is:
 ## Pages
 
 - `/` — main documentation landing page
-- `/guides/protect-rest-effect` — representative multi-language guide
+- `/get-started/quickstarts/local-rest-effect` — representative multi-language quickstart
 
 ## Local development
 
