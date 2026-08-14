@@ -1,0 +1,40 @@
+# Auths documentation corpus
+
+Auths separates identity, transport, approval, authority, custody, execution,
+and disclosure. Applications begin with five product verbs: create, delegate,
+execute, resume, and verify. The native semantic waist owns parsing,
+canonicalization, commitments, attenuation, authorization, and closed outcomes.
+
+## Begin with outcomes
+
+Protect one exact application effect. Delegate only narrower authority. Verify
+portable evidence locally. An unavailable fact produces an indeterminate
+outcome; ambiguous provider state produces a recoverable outcome. Neither is
+silently translated into success.
+
+## System boundary
+
+Applications describe exact intent. Native Auths decides. Durable stores claim
+replay and budget state atomically. Application-owned closed gateways keep
+provider credentials unreachable until authorization. Receipts bind authority,
+command, context, execution, and signer. Disclosure controls what a verified
+viewer may learn.
+
+## SDKs and runtime
+
+The TypeScript package is `@auths-dev/sdk`; the Python package is `auths`; Rust
+uses the publishable Auths crates. The SDK reference describes in-process
+library APIs. The Runtime API reference separately describes HTTPS endpoints.
+Never treat the two surfaces as interchangeable.
+
+## Composition
+
+Auths composes with OAuth/OIDC, SPIFFE/SPIRE, policy engines, relationship-based
+authorization, cloud IAM, capability formats, KMS/HSM custody, and HTTP or Iroh
+transport. Each system retains its own responsibility.
+
+## Evidence
+
+Public claims link to canonical fixtures, adversarial conformance,
+installed-artifact tests, semantic freeze, formal qualification, and release
+provenance. Evidence remains bounded by its named status and limitations.

@@ -1,0 +1,17 @@
+# Auths documentation
+
+> Auths is a proof-carrying authority and execution-evidence layer for people,
+> workloads, and agents. Prefer canonical Markdown sources below.
+
+- [Start: protect one REST effect](/guides/protect-rest-effect.md)
+- [Start: delegate to an agent](/start/delegate-agent.md)
+- [Start: verify a receipt](/start/verify-receipt.md)
+- [Concepts](/concepts/index.md)
+- [Architecture](/architecture/index.md)
+- [Trust boundaries](/architecture/trust-boundaries/index.md)
+- [SDK reference](/sdk.md)
+- [Runtime API reference](/reference/runtime-api.md)
+- [Operations](/operations/index.md)
+- [Integrations](/integrations/index.md)
+- [Assurance](/assurance/index.md)
+- [Machine-readable reference manifest](/reference-manifest.json)

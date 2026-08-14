@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://docs.auths.dev/</loc></url>
+  <url><loc>https://docs.auths.dev/guides/protect-rest-effect</loc></url>
+  <url><loc>https://docs.auths.dev/start/delegate-agent</loc></url>
+  <url><loc>https://docs.auths.dev/start/verify-receipt</loc></url>
+  <url><loc>https://docs.auths.dev/concepts</loc></url>
+  <url><loc>https://docs.auths.dev/architecture</loc></url>
+  <url><loc>https://docs.auths.dev/reference/sdk</loc></url>
+  <url><loc>https://docs.auths.dev/reference/runtime-api</loc></url>
+  <url><loc>https://docs.auths.dev/operations</loc></url>
+  <url><loc>https://docs.auths.dev/integrations</loc></url>
+  <url><loc>https://docs.auths.dev/assurance</loc></url>
+</urlset>

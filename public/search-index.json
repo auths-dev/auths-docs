@@ -1,0 +1,22 @@
+{
+  "schema": "auths.docs.search-index/1",
+  "synonyms": {
+    "permission": ["authority", "authorization"],
+    "agent": ["delegate", "actor"],
+    "audit": ["receipt", "evidence"],
+    "api": ["runtime", "endpoint"],
+    "sdk": ["rust", "typescript", "python"]
+  },
+  "pages": [
+    { "id": "auths.page.home/1", "path": "/", "title": "Auths documentation" },
+    { "id": "auths.page.start.rest-effect/1", "path": "/guides/protect-rest-effect", "title": "Protect a REST effect" },
+    { "id": "auths.page.start.delegate-agent/1", "path": "/start/delegate-agent", "title": "Delegate to an agent" },
+    { "id": "auths.page.start.verify-receipt/1", "path": "/start/verify-receipt", "title": "Verify a receipt" },
+    { "id": "auths.page.reference.sdk/1", "path": "/reference/sdk", "title": "SDK reference" },
+    { "id": "auths.page.reference.runtime-api/1", "path": "/reference/runtime-api", "title": "Runtime API reference" },
+    { "id": "auths.page.architecture.system-map/1", "path": "/architecture", "title": "Architecture" },
+    { "id": "auths.page.operations.runtime/1", "path": "/operations", "title": "Operations" },
+    { "id": "auths.page.integrations.composition/1", "path": "/integrations", "title": "Integrations" },
+    { "id": "auths.page.assurance.evidence/1", "path": "/assurance", "title": "Assurance" }
+  ]
+}

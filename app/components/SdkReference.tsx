@@ -11,6 +11,7 @@ import {
 import { PageActions } from "./PageActions";
 import { SdkCodeExample } from "./SdkCodeExample";
 import { TestedExample } from "./TestedExample";
+import { SectionActions } from "./SectionActions";
 
 type Parameter = {
   name: string;
@@ -332,7 +333,7 @@ export function SdkReference() {
               <div className="sdk-operation"><span>{section.operation}</span><code>auths.{section.operation}()</code></div>
               <h2>{section.title}</h2>
               <p>{section.description}</p>
-              <PageActions source={`/sdk/sections/${section.id}.md`} />
+              <SectionActions source={`/sdk/sections/${section.id}.md`} title={section.title} />
               <TestedExample scenario={section.scenario}>
                 <span className="visually-hidden">Executable scenario {section.scenario}</span>
               </TestedExample>

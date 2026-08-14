@@ -12,7 +12,7 @@
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "typecheck": "tsc --noEmit",
-    "test:contract": "node tools/fetch-release/verify-bundle.mjs && node tools/build-page-model/check.mjs && node tools/qualify-examples/check.mjs && node tools/build-reference/check.mjs",
+    "test:contract": "node tools/fetch-release/verify-bundle.mjs && node tools/build-page-model/check.mjs && node tools/qualify-examples/check.mjs && node tools/build-reference/check.mjs && node tools/render-markdown/check.mjs",
     "qualify": "npm run typecheck && npm run lint && npm run test:contract && npm test"
   },
   "dependencies": {
