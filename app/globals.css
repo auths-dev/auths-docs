@@ -2820,6 +2820,18 @@ pre {
 .quickstart-boundary span:not(:last-child)::after { content: " →"; color: var(--accent); margin-left: 10px; }
 .quickstart-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 24px; }
 @media (max-width: 860px) { .quickstart-page { padding: 44px 20px 80px; } .quickstart-steps > section { grid-template-columns: 1fr; gap: 28px; padding: 52px 0; } .quickstart-language { align-items: flex-start; flex-direction: column; } }
+.runbook-grid { display: grid; gap: 18px; margin-top: 48px; }
+.runbook-grid article { padding: 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.runbook-grid article > div { display: flex; align-items: center; gap: 16px; }
+.runbook-grid article span { padding: 5px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; font-size: 10px; font-weight: 750; }
+.runbook-grid article h2 { margin: 0; font-size: 22px; }
+.runbook-grid dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 28px; margin: 24px 0 0; }
+.runbook-grid dt { color: var(--muted); font-size: 11px; font-weight: 750; text-transform: uppercase; }
+.runbook-grid dd { margin: 6px 0 0; line-height: 1.55; }
+.outcome-model { position: fixed; right: 22px; bottom: 22px; z-index: 10; display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); max-width: 620px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 18px 60px rgba(0,0,0,.14); }
+.outcome-model span { display: grid; gap: 2px; padding: 11px 14px; color: var(--muted); font-size: 11px; }
+.outcome-model b { color: var(--ink); }
+@media (max-width: 860px) { .runbook-grid dl { grid-template-columns: 1fr; } .outcome-model { position: static; margin: 20px; grid-template-columns: repeat(2, 1fr); } }
 
 .generated-fact-reference {
   align-items: center;

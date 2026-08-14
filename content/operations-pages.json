@@ -1,0 +1,62 @@
+[
+  {
+    "id": "auths.page.operations.evaluate/1", "path": "/operations/evaluate-locally", "kind": "operations", "title": "Evaluate the runtime locally", "description": "Exercise the production boundary with development custody and state before deployment.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": ["auths.scenario.runtime-effect/1", "auths.scenario.recovery/1"], "endpoints": ["auths.endpoint.health/1", "auths.endpoint.executions/1"], "profiles": [], "claims": [] },
+    "sections": [{ "id": "boundary", "title": "Evaluate the real boundaries", "provenance": "editorial-narrative", "body": ["Use disposable keys and local durable state, but keep the same parse, authorize, reserve, provider, receipt, and recovery sequence you intend to operate. Exercise both success and provider uncertainty."] }]
+  },
+  {
+    "id": "auths.page.operations.deploy/1", "path": "/operations/deploy-runtime", "kind": "operations", "title": "Deploy the open runtime", "description": "Place the Auths runtime behind TLS with explicit dependency ownership.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": [], "scenarios": ["auths.scenario.runtime-effect/1"], "endpoints": ["auths.endpoint.health/1", "auths.endpoint.executions/1"], "profiles": [], "claims": [] },
+    "sections": [{ "id": "topology", "title": "Deploy one closed gateway", "provenance": "editorial-narrative", "body": ["Terminate trusted TLS, isolate custody and state dependencies, restrict provider egress, expose bounded health signals, and keep the effect provider reachable only from the runtime workload."] }]
+  },
+  {
+    "id": "auths.page.operations.state/1", "path": "/operations/durable-state", "kind": "operations", "title": "Configure durable state", "description": "Preserve replay, use, budget, recovery, and receipt invariants across restarts.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": ["auths.scenario.recovery/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "atomicity", "title": "Reservations must be atomic and durable", "provenance": "editorial-narrative", "body": ["Do not split replay, budget, use, execution, and receipt state across stores that cannot preserve their transaction boundary. A restart must never make a consumed effect appear unused."] }]
+  },
+  {
+    "id": "auths.page.operations.custody/1", "path": "/operations/custody", "kind": "operations", "title": "Configure key custody", "description": "Keep signing material non-exportable and observable without logging secrets.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1"], "scenarios": ["auths.scenario.identity-swap/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "keys", "title": "The runtime asks a signer; it does not own key bytes", "provenance": "editorial-narrative", "body": ["Use a custody adapter that returns suite-labelled public descriptors and signs bounded requests. Private material must remain inside the selected HSM, KMS, enclave, or application-owned signer."] }]
+  },
+  {
+    "id": "auths.page.operations.trust/1", "path": "/operations/trust-and-profiles", "kind": "operations", "title": "Configure trust and profiles", "description": "Version accepted roots, resolvers, suites, and domain semantics independently.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": ["auths.scenario.identity-swap/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "rotation", "title": "Rotate trust without migrating authority", "provenance": "editorial-narrative", "body": ["Identity evidence and verification suites are replaceable inputs. Roll out new roots or suites with an explicit overlap window, negative fixtures, rollback, and post-rotation evidence review."] }]
+  },
+  {
+    "id": "auths.page.operations.gateways/1", "path": "/operations/provider-gateways", "kind": "operations", "title": "Configure provider gateways", "description": "Acquire provider credentials only after authorization and durable reservation.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": ["auths.scenario.recovery/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "closed", "title": "Only opaque verified commands cross the boundary", "provenance": "editorial-narrative", "body": ["The adapter receives an SDK-minted command and bounded execution context. It never accepts caller-constructed authorization flags. It reports applied, not applied, or possible outcomes without guessing."] }]
+  },
+  {
+    "id": "auths.page.operations.observability/1", "path": "/operations/observability", "kind": "operations", "title": "Observe Auths safely", "description": "Measure liveness, readiness, dependencies, outcomes, and latency without leaking authority.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1"], "scenarios": [], "endpoints": ["auths.endpoint.health/1"], "profiles": [], "claims": [] },
+    "sections": [{ "id": "signals", "title": "Observe classifications and commitments", "provenance": "editorial-narrative", "body": ["Emit bounded correlation IDs, operation identities, outcome classes, dependency health, and latency histograms. Do not log proofs, sealed commands, credentials, raw action bodies, full receipts, or authorized disclosure payloads."] }]
+  },
+  {
+    "id": "auths.page.operations.backup/1", "path": "/operations/backup-and-restore", "kind": "operations", "title": "Back up and restore", "description": "Restore state without reopening replay, budget, use, or recovery windows.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.resume/1"], "scenarios": ["auths.scenario.recovery/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "exercise", "title": "A restore is a semantic exercise", "provenance": "editorial-narrative", "body": ["Quiesce or fence writers, restore an atomic state image, validate monotonic metadata, replay adversarial fixtures, reconcile nonterminal provider observations, and only then return the runtime to readiness."] }]
+  },
+  {
+    "id": "auths.page.operations.recovery/1", "path": "/operations/recovery-and-reconciliation", "kind": "operations", "title": "Recover and reconcile", "description": "Resume the same execution identity after uncertain provider outcomes.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.resume/1"], "scenarios": ["auths.scenario.recovery/1"], "endpoints": ["auths.endpoint.execution-resume/1"], "profiles": [], "claims": [] },
+    "sections": [{ "id": "decision", "title": "Observe, reconcile, then resume", "provenance": "tested-scenario", "scenario": "auths.scenario.recovery/1" }]
+  },
+  {
+    "id": "auths.page.operations.upgrade/1", "path": "/operations/upgrade-and-rollback", "kind": "operations", "title": "Upgrade and roll back", "description": "Change runtime bytes without splitting semantic, state, or documentation identities.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": [], "scenarios": ["auths.scenario.runtime-effect/1", "auths.scenario.recovery/1"], "endpoints": ["auths.endpoint.health/1"], "profiles": [], "claims": [] },
+    "sections": [{ "id": "sequence", "title": "Qualify before promotion", "provenance": "editorial-narrative", "body": ["Verify schemas, state migrations, custody compatibility, differential fixtures, recovery across mixed versions, and exact release documentation. Roll back application and documentation surfaces atomically."] }]
+  },
+  {
+    "id": "auths.page.operations.receipts/1", "path": "/operations/receipt-retention", "kind": "operations", "title": "Retain and disclose receipts", "description": "Preserve evidence while minimizing sensitive operational detail.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": ["auths.scenario.offline-verification/1"], "endpoints": ["auths.endpoint.receipt-summary/1", "auths.endpoint.receipt-disclosure/1"], "profiles": [], "claims": [] },
+    "sections": [{ "id": "levels", "title": "Retain integrity; disclose by authorization", "provenance": "editorial-narrative", "body": ["Store signed bytes and commitments under a bounded retention policy. Default readers to opaque or summary views; require explicit disclosure authority for business details and record that disclosure."] }]
+  },
+  {
+    "id": "auths.page.operations.incidents/1", "path": "/operations/incident-response", "kind": "operations", "title": "Incident response runbooks", "description": "Stop, preserve evidence, reconcile, recover, and escalate without widening authority.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.resume/1", "auths.operation.verify/1"], "scenarios": ["auths.scenario.recovery/1"], "endpoints": ["auths.endpoint.health/1"], "profiles": [], "claims": [] },
+    "sections": [{ "id": "contract", "title": "Every runbook has the same safety contract", "provenance": "editorial-narrative", "body": ["Name ownership and severity, preconditions, required access, safe observations, stop conditions, rollback or resume, reconciliation, evidence retention, and escalation. Never copy credentials or full authority artifacts into an incident ticket."] }]
+  }
+]
