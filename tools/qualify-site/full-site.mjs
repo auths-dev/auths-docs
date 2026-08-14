@@ -110,6 +110,12 @@ const stylesheet = await readFile(path.join(root, "app", "globals.css"), "utf8")
 assert.match(stylesheet, /@media \(max-width: 960px\)[\s\S]*?\.topic-shell/, "topic shell has no responsive layout contract");
 assert.match(stylesheet, /@media \(max-width: 980px\)[\s\S]*?\.sdk-reference-shell/, "reference shell has no responsive layout contract");
 assert.match(stylesheet, /@media \(prefers-reduced-motion: reduce\)/, "site has no reduced-motion contract");
+const topicNavigationRule = stylesheet.match(/\.topic-navigation \{([\s\S]*?)\n\}/)?.[1] ?? "";
+const siteFrameRule = stylesheet.match(/\.site-frame \{([\s\S]*?)\n\}/)?.[1] ?? "";
+assert.match(topicNavigationRule, /position: sticky;/, "topic navigation does not remain visible beside long pages");
+assert.match(topicNavigationRule, /height: calc\(100vh - var\(--header-height\)\);/, "topic navigation is not bounded to the viewport");
+assert.match(topicNavigationRule, /overflow-y: auto;/, "topic navigation cannot scroll independently");
+assert.doesNotMatch(siteFrameRule, /overflow(?:-y)?: hidden;/, "site frame disables sticky topic navigation");
 const report = {
   schema: "auths.docs.site-qualification/1",
   sourceHead,
@@ -122,7 +128,7 @@ const report = {
   runbooks: verifiedPageGraph.pages.filter((page) => page.pageType === "runbook").length,
   markdownPages: verifiedPageGraph.pages.length,
   accessibility: { status: "structurally-qualified", checks: ["document-language", "main-landmark", "primary-heading", "labelled-navigation", "active-navigation", "reduced-motion"] },
-  responsive: { status: "stylesheet-contract-qualified", checks: ["viewport", "topic-shell-breakpoint", "reference-shell-breakpoint"] },
+  responsive: { status: "stylesheet-contract-qualified", checks: ["viewport", "sticky-topic-navigation", "topic-shell-breakpoint", "reference-shell-breakpoint"] },
   readerJourneys: journeys.map((journey) => ({ id: journey.id, status: "route-and-content-qualified", paths: journey.paths })),
   checks: ["canonical-routes", "topic-navigation", "breadcrumbs", "previous-next", "landing-intent", "page-contracts", "qualified-code", "runbooks", "internal-links", "markdown", "machine-surfaces", "accessibility-structure", "responsive-contract"],
   knownLimits: ["Automated reader journeys qualify route and content availability; moderated unfamiliar-reader usability research remains a release activity.", "Responsive interaction and assistive-technology behavior require browser-level qualification in the deployment pipeline."],
