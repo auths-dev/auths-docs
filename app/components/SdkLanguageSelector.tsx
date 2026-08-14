@@ -8,7 +8,7 @@ export function SdkLanguageSelector({
   onChange: (language: SdkLanguage) => void;
 }) {
   return (
-    <div className="sdk-language-selector" role="tablist" aria-label="Choose SDK language">
+    <div className="language-tabs sdk-language-selector" role="tablist" aria-label="Choose SDK language">
       {sdkLibraries.map((library) => (
         <button
           aria-selected={library.language === language}

@@ -29,13 +29,15 @@ export function SdkCodeExample({
   }
 
   return (
-    <div className="sdk-code-example">
-      <SdkLanguageSelector language={language} onChange={onLanguageChange} />
-      <div className="sdk-code-head">
-        <span>{label}</span>
-        <button aria-label={`Copy ${label} example`} onClick={copy} type="button">
-          {copied ? "Copied" : "Copy"}
-        </button>
+    <div className="code-group sdk-code-example">
+      <div className="code-toolbar sdk-code-toolbar">
+        <SdkLanguageSelector language={language} onChange={onLanguageChange} />
+        <div className="code-actions sdk-code-actions">
+          <span>{label}</span>
+          <button aria-label={`Copy ${label} example`} onClick={copy} type="button">
+            {copied ? "Copied" : "Copy"}
+          </button>
+        </div>
       </div>
       <pre><code>{code}</code></pre>
       {result && (
