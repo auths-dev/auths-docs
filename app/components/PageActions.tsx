@@ -1,6 +1,8 @@
 "use client";
 
+import { mdiClipboardOutline, mdiLanguageMarkdownOutline } from "@mdi/js";
 import { useRef, useState } from "react";
+import { MdiIcon } from "./MdiIcon";
 
 export function PageActions({ source }: { source: string }) {
   const [copied, setCopied] = useState(false);
@@ -18,11 +20,11 @@ export function PageActions({ source }: { source: string }) {
   return (
     <div className="page-actions" aria-label="Page actions">
       <button onClick={copyMarkdown} type="button">
-        <span aria-hidden="true">›</span>
+        <MdiIcon path={mdiClipboardOutline} />
         {copied ? "Copied" : "Copy for LLM"}
       </button>
       <a href={source} target="_blank" rel="noreferrer">
-        <span aria-hidden="true">›</span>
+        <MdiIcon path={mdiLanguageMarkdownOutline} />
         View as Markdown
       </a>
     </div>

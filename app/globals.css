@@ -1056,10 +1056,11 @@ pre {
   color: #08715b;
 }
 
-.page-actions span {
-  font-family: var(--font-mono);
-  font-size: 19px;
-  line-height: 1;
+.page-actions svg {
+  color: currentColor;
+  flex: 0 0 auto;
+  height: 18px;
+  width: 18px;
 }
 
 .guide-outcome {
