@@ -393,6 +393,30 @@ pre {
   margin-top: 22px;
 }
 
+.tested-example {
+  margin-block: 24px;
+}
+
+.tested-example > header {
+  align-items: center;
+  color: #28745d;
+  display: flex;
+  font-size: 12px;
+  font-weight: 650;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
 .hero {
   align-items: center;
   display: grid;

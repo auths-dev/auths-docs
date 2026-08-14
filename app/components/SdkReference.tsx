@@ -10,6 +10,7 @@ import {
 } from "../lib/sdk-languages";
 import { PageActions } from "./PageActions";
 import { SdkCodeExample } from "./SdkCodeExample";
+import { TestedExample } from "./TestedExample";
 
 type Parameter = {
   name: string;
@@ -27,6 +28,7 @@ type ReferenceSection = {
   parameters: Parameter[];
   examples: Record<SdkLanguage, string>;
   result: string;
+  scenario: `auths.scenario.${string}/${number}`;
 };
 
 const sections: ReferenceSection[] = [
@@ -69,6 +71,7 @@ const sections: ReferenceSection[] = [
   "expiresAt": "2026-08-14T17:40:00Z",
   "commitment": "32a681d1…81ce"
 }`,
+    scenario: "auths.scenario.rest-effect/1",
   },
   {
     id: "delegate",
@@ -109,6 +112,7 @@ const sections: ReferenceSection[] = [
   "uses": 1,
   "commitment": "a912f765…0c42"
 }`,
+    scenario: "auths.scenario.delegation/1",
   },
   {
     id: "execute",
@@ -147,6 +151,7 @@ const sections: ReferenceSection[] = [
   "usesConsumed": 1,
   "observedAt": "2026-08-14T17:31:12Z"
 }`,
+    scenario: "auths.scenario.rest-effect/1",
   },
   {
     id: "verify",
@@ -181,6 +186,7 @@ assert proof.outcome == "completed"`,
   "effect": "one exact action",
   "receiptId": "rcpt_018f2e"
 }`,
+    scenario: "auths.scenario.receipt-verification/1",
   },
 ];
 
@@ -327,6 +333,9 @@ export function SdkReference() {
               <h2>{section.title}</h2>
               <p>{section.description}</p>
               <PageActions source={`/sdk/sections/${section.id}.md`} />
+              <TestedExample scenario={section.scenario}>
+                <span className="visually-hidden">Executable scenario {section.scenario}</span>
+              </TestedExample>
               <div className="sdk-parameters">
                 <h3>Parameters</h3>
                 {section.parameters.map((parameter) => (
