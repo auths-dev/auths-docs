@@ -7,8 +7,6 @@ import { isSdkLanguage, sdkLanguageEvent, sdkLanguageStorageKey, type SdkLanguag
 import { CodeBlock, CodeBlockWithResult } from "./code";
 import { PageActions } from "./PageActions";
 import { SdkLanguageSelector } from "./SdkLanguageSelector";
-import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
 
 export function QuickstartPage({ quickstart }: { quickstart: Quickstart }) {
   const [language, setLanguage] = useState<SdkLanguage>("typescript");
@@ -29,9 +27,7 @@ export function QuickstartPage({ quickstart }: { quickstart: Quickstart }) {
   }
   const result = JSON.stringify({ scenario: quickstart.id, kind: quickstart.success, effect: quickstart.effect }, null, 2);
   const failure = JSON.stringify({ scenario: quickstart.id, kind: "denied", code: quickstart.failure, providerReached: false }, null, 2);
-  return <div className="site-frame quickstart-site">
-    <SiteHeader compact />
-    <main className="quickstart-page">
+  return <div className="quickstart-page">
       <header className="editorial-hero quickstart-hero">
         <p className="kicker">Quickstart · {quickstart.minutes} minutes</p>
         <h1>{quickstart.title}</h1>
@@ -47,7 +43,5 @@ export function QuickstartPage({ quickstart }: { quickstart: Quickstart }) {
         <section id="fail-closed"><div><b>04</b><p className="kicker">Break safely</p><h2>Try the prohibited variant</h2><p>The provider remains untouched. The stable denial explains which invariant rejected the request.</p></div><CodeBlockWithResult code={quickstart.sources.failure[language]} label="Adversarial path" language={language} result={failure} /></section>
         <section id="next"><div><b>05</b><p className="kicker">Continue</p><h2>Move from proof to your architecture</h2><p>Keep this scenario as a conformance fixture while you replace development adapters one boundary at a time.</p><div className="quickstart-links"><Link href="/developers/testing">Test more failures →</Link><Link href="/operations">Operate the runtime →</Link></div></div></section>
       </div>
-    </main>
-    <SiteFooter />
   </div>;
 }

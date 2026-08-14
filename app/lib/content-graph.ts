@@ -5,6 +5,7 @@ import rawAdoptionPages from "../../content/adoption-pages.json" with { type: "j
 import rawOperationsPages from "../../content/operations-pages.json" with { type: "json" };
 import rawContract from "../../contracts/product-contract.fixture.json" with { type: "json" };
 import { parseAuthoredPageContent, type AuthoredPageSource } from "../../schemas/content.ts";
+import { assertPageContract } from "../../schemas/page-contract.ts";
 import { siteNodeById, siteTree } from "./site-tree.ts";
 
 type ProductContract = Readonly<{
@@ -72,6 +73,7 @@ export function buildVerifiedPageGraph(pagesInput: unknown, contractInput: unkno
         if (!declared.includes(section.fact)) throw new TypeError(`${page.id} does not declare fact ${section.fact}`);
       }
     }
+    assertPageContract(page);
   }
   const published = new Set(pages.map((page) => page.id));
   for (const page of pages) {

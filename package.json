@@ -15,6 +15,7 @@
     "lint:bash": "node tools/lint-content/bash-snippets.mjs",
     "lint:ownership": "node --experimental-strip-types tools/lint-content/ownership.mjs",
     "lint:ia": "node --experimental-strip-types tools/lint-content/site-tree.mjs",
+    "lint:page-contracts": "node --experimental-strip-types tools/lint-content/page-contracts.mjs",
     "docs:clean": "node tools/render-markdown/clean-generated.mjs",
     "docs:render-topic-landings": "node --experimental-strip-types tools/render-markdown/generate-topic-landings.mjs",
     "docs:render-editorial-pages": "node --experimental-strip-types tools/render-markdown/generate-editorial-pages.mjs",
@@ -25,7 +26,7 @@
     "examples:prepare": "node --experimental-strip-types tools/qualify-examples/build-quickstarts.mjs",
     "typecheck": "tsc --noEmit",
     "test:contract": "node tools/fetch-release/verify-bundle.mjs && node --experimental-strip-types tools/build-page-model/check.mjs && node tools/qualify-examples/check.mjs && node tools/build-reference/check.mjs && node tools/render-markdown/check.mjs && node tools/release/check.mjs",
-    "qualify": "npm run typecheck && npm run lint && npm run lint:bash && npm run lint:ownership && npm run lint:ia && npm run test:contract && npm test"
+    "qualify": "npm run typecheck && npm run lint && npm run lint:bash && npm run lint:ownership && npm run lint:ia && npm run lint:page-contracts && npm run test:contract && npm test"
   },
   "dependencies": {
     "@mdx-js/react": "3.1.1",

@@ -29,20 +29,20 @@ test("renders the Auths documentation landing page", async () => {
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/i);
 });
 
-test("renders the MDX technical guide with all language sources", async () => {
+test("renders the qualified technical quickstart with all language sources", async () => {
   const response = await render("/get-started/quickstarts/local-rest-effect");
   assert.equal(response.status, 200);
 
   const html = await response.text();
-  assert.match(html, /Protect one exact REST effect/);
+  assert.match(html, /Protect one REST effect locally/);
   assert.match(html, /cargo add auths-sdk/);
   assert.match(html, /npm install @auths-dev\/sdk/);
   assert.match(html, /python -m pip install auths/);
-  assert.match(html, /Outcome unknown/);
-  assert.match(html, /One semantic core/);
+  assert.match(html, /Perform the permitted effect/);
+  assert.match(html, /Try the prohibited variant/);
   assert.match(html, /Copy for LLM/);
   assert.match(html, /View as Markdown/);
-  assert.match(html, /Collapse documentation navigation/);
+  assert.match(html, /Collapse Get started navigation/);
 });
 
 test("renders the SDK reference with synchronized client examples", async () => {
@@ -92,4 +92,14 @@ test("renders the Runtime API with the shared reference layout", async () => {
   assert.match(html, /\/reference\/runtime-api\/sections\/execute\.md/);
   assert.match(html, /\/reference\/runtime-api\/sections\/resume\.md/);
   assert.match(html, /\/reference\/runtime-api\/sections\/receipt-summary\.md/);
+});
+
+test("renders topic-local navigation and location context", async () => {
+  const response = await render("/agents");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Agents navigation/);
+  assert.match(html, /Agents navigation/);
+  assert.match(html, /aria-label="Breadcrumb"/);
+  assert.match(html, /Related topics/);
 });
