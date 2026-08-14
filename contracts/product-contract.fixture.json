@@ -15,13 +15,13 @@
   ],
   "runtimeFacts": {
     "endpoints": [
-      { "id": "auths.endpoint.health/1" },
-      { "id": "auths.endpoint.version/1" },
-      { "id": "auths.endpoint.authorities/1" },
-      { "id": "auths.endpoint.executions/1" },
-      { "id": "auths.endpoint.execution-resume/1" },
-      { "id": "auths.endpoint.receipt-summary/1" },
-      { "id": "auths.endpoint.receipt-disclosure/1" }
+      { "id": "auths.endpoint.health/1", "outcomes": ["completed"] },
+      { "id": "auths.endpoint.version/1", "outcomes": ["completed"] },
+      { "id": "auths.endpoint.authorities/1", "outcomes": ["completed", "denied", "indeterminate"] },
+      { "id": "auths.endpoint.executions/1", "outcomes": ["completed", "denied", "indeterminate", "recoverable"] },
+      { "id": "auths.endpoint.execution-resume/1", "outcomes": ["completed", "denied", "indeterminate", "recoverable", "not-found"] },
+      { "id": "auths.endpoint.receipt-summary/1", "outcomes": ["completed", "not-found"] },
+      { "id": "auths.endpoint.receipt-disclosure/1", "outcomes": ["completed", "denied", "not-found"] }
     ]
   }
 }

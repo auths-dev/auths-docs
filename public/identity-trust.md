@@ -2,7 +2,7 @@
 
 Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.
 
-## Recommended: [See the trust boundaries](/architecture/trust-boundaries)
+## Recommended: [See how identity and trust fit](/identity-trust/how-it-works)
 
 Understand what identity proves—and what it never authorizes by itself.
 

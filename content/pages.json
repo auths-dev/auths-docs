@@ -386,5 +386,89 @@
       { "id": "receipt", "title": "Receipt verification", "provenance": "tested-scenario", "scenario": "auths.scenario.receipt-verification/1" },
       { "id": "decision", "title": "Choose after the evidence", "provenance": "editorial-narrative", "body": ["Adopt the local SDK, production runtime, agent, or verification-only path only after the failure behavior matches your application needs."] }
     ]
+  },
+  {
+    "id": "auths.page.concepts.tour/1",
+    "path": "/concepts/auths-in-15-minutes",
+    "kind": "architecture",
+    "title": "Auths in fifteen minutes",
+    "description": "Understand five nouns, five verbs, and one complete bounded-effect lifecycle.",
+    "depth": "understand",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.delegate/1", "auths.operation.execute/1", "auths.operation.resume/1", "auths.operation.verify/1"], "scenarios": ["auths.scenario.rest-effect/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "model", "title": "One operation from intent to evidence", "provenance": "editorial-narrative", "body": ["A support service grants one actor authority to issue one refund, executes it behind a closed gateway, and verifies the resulting receipt."] }
+    ]
+  },
+  {
+    "id": "auths.page.identity-trust.tour/1",
+    "path": "/identity-trust/how-it-works",
+    "kind": "architecture",
+    "title": "How identity and trust fit",
+    "description": "Authenticate a signer without turning identity, cryptography, or transport into authority.",
+    "depth": "understand",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "separation", "title": "Who signed is not what they may do", "provenance": "editorial-narrative", "body": ["Trust evidence establishes a signer under an application-owned trust policy. Authority separately commits the allowed action and bounds."] }
+    ]
+  },
+  {
+    "id": "auths.page.authority.lifecycle/1",
+    "path": "/authority/lifecycle",
+    "kind": "architecture",
+    "title": "Authority lifecycle",
+    "description": "Follow authority through authoring, attenuation, use, expiry, revocation, and exhaustion.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.delegate/1"], "scenarios": ["auths.scenario.delegation/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "narrowing", "title": "Authority can only get narrower", "provenance": "editorial-narrative", "body": ["Each child commits to a subset of its parent and consumes explicit time, use, budget, and delegation bounds."] }
+    ]
+  },
+  {
+    "id": "auths.page.operations.execution-lifecycle/1",
+    "path": "/operations/execution-lifecycle",
+    "kind": "architecture",
+    "title": "Execution lifecycle",
+    "description": "Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.",
+    "depth": "operate",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": ["auths.scenario.rest-effect/1"], "endpoints": ["auths.endpoint.executions/1", "auths.endpoint.execution-resume/1"], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "state", "title": "Observe before retry", "provenance": "editorial-narrative", "body": ["Once a provider may have accepted an effect, Auths preserves uncertainty and requires reconciliation or resume of the same execution identity."] }
+    ]
+  },
+  {
+    "id": "auths.page.authority.approval-plans/1",
+    "path": "/authority/approval-bound-plans",
+    "kind": "architecture",
+    "title": "Approval-bound plans",
+    "description": "Bind threshold or ordered approval to the exact operations, bytes, and order under review.",
+    "depth": "build",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "commitment", "title": "Approval is bound context, not authority", "provenance": "editorial-narrative", "body": ["Changing a member, byte, order, or threshold changes the plan commitment and invalidates the collected approval evidence."] }
+    ]
+  },
+  {
+    "id": "auths.page.authority.receipts-disclosure/1",
+    "path": "/authority/receipts-and-disclosure",
+    "kind": "architecture",
+    "title": "Receipts and disclosure",
+    "description": "Verify outcome evidence while revealing only what the viewer is authorized to inspect.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": ["auths.scenario.receipt-verification/1"], "endpoints": ["auths.endpoint.receipt-summary/1", "auths.endpoint.receipt-disclosure/1"], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "views", "title": "Evidence has disclosure levels", "provenance": "editorial-narrative", "body": ["Opaque, summary, and authorized full views let applications prove integrity without publishing sensitive business detail by default."] }
+    ]
   }
 ]

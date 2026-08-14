@@ -7,7 +7,7 @@ type ProductContract = Readonly<{
   digest: string;
   operations: readonly Readonly<{ id: string }>[];
   scenarios: readonly Readonly<{ id: string }>[];
-  runtimeFacts: Readonly<{ endpoints: readonly Readonly<{ id: string }>[] }>;
+  runtimeFacts: Readonly<{ endpoints: readonly Readonly<{ id: string; outcomes?: readonly string[] }>[] }>;
 }>;
 
 export type VerifiedPageGraph = Readonly<{
@@ -84,3 +84,7 @@ export function affectedPages(semanticIdentities: readonly string[]): readonly A
     ...page.uses.claims,
   ].some((identity) => changed.has(identity)));
 }
+
+export const runtimeOutcomes: readonly string[] = Object.freeze([...new Set(
+  (rawContract.runtimeFacts.endpoints as readonly Readonly<{ outcomes?: readonly string[] }>[]) .flatMap((endpoint) => endpoint.outcomes ?? []),
+)].sort());

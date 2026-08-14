@@ -19,7 +19,7 @@
   {
     "page": "auths.page.identity-trust/1",
     "eyebrow": "Identity & trust",
-    "recommendation": { "target": "auths.page.architecture.trust-boundaries/1", "label": "See the trust boundaries", "description": "Understand what identity proves—and what it never authorizes by itself." },
+    "recommendation": { "target": "auths.page.identity-trust.tour/1", "label": "See how identity and trust fit", "description": "Understand what identity proves—and what it never authorizes by itself." },
     "groups": [
       { "title": "Bring what you already use", "cards": [
         { "target": "auths.page.integrations.composition/1", "title": "Compose existing identity", "description": "Use OIDC, SPIFFE, raw keys, or an application resolver." },
@@ -44,9 +44,9 @@
         { "target": "auths.page.operations.runtime/1", "title": "Execute and recover", "description": "Reserve durably, perform behind a closed gateway, and resume safely." }
       ] },
       { "title": "Understand the model", "cards": [
-        { "target": "auths.page.concepts.five-nouns/1", "title": "Five nouns and five verbs", "description": "Use one vocabulary from first build to formal evidence." },
-        { "target": "auths.page.architecture.trust-boundaries/1", "title": "Authorization boundaries", "description": "Separate identity, approval, transport, and execution." },
-        { "target": "auths.page.assurance.evidence/1", "title": "Evidence and limitations", "description": "See which guarantees are tested, modeled, or operational." }
+        { "target": "auths.page.authority.lifecycle/1", "title": "Authority lifecycle", "description": "Follow attenuation, use, budget, expiry, revocation, and exhaustion." },
+        { "target": "auths.page.authority.approval-plans/1", "title": "Approval-bound plans", "description": "Bind review to exact members, bytes, order, and threshold." },
+        { "target": "auths.page.authority.receipts-disclosure/1", "title": "Receipts and disclosure", "description": "Verify evidence without revealing sensitive detail by default." }
       ] }
     ]
   },
@@ -78,7 +78,7 @@
         { "target": "auths.page.start.verify-receipt/1", "title": "Receipts and disclosure", "description": "Preserve evidence while minimizing exposed detail." }
       ] },
       { "title": "Respond safely", "cards": [
-        { "target": "auths.page.authority/1", "title": "Lifecycle and recovery", "description": "Know when to retry, resume, reconcile, or stop." },
+        { "target": "auths.page.operations.execution-lifecycle/1", "title": "Lifecycle and recovery", "description": "Know when to retry, resume, reconcile, or stop." },
         { "target": "auths.page.assurance.evidence/1", "title": "Operational evidence", "description": "Trace procedures and claims to a qualified release." },
         { "target": "auths.page.developers/1", "title": "Testing tools", "description": "Exercise denial, replay, mutation, and provider uncertainty." }
       ] }

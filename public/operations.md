@@ -14,7 +14,7 @@ See the exact HTTPS boundary, outcomes, and recovery operations.
 
 ## Respond safely
 
-- [Lifecycle and recovery](/authority) — Know when to retry, resume, reconcile, or stop.
+- [Lifecycle and recovery](/operations/execution-lifecycle) — Know when to retry, resume, reconcile, or stop.
 - [Operational evidence](/assurance) — Trace procedures and claims to a qualified release.
 - [Testing tools](/developers) — Exercise denial, replay, mutation, and provider uncertainty.
 

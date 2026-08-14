@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { buildVerifiedPageGraph } from "../../app/lib/content-graph.ts";
 import { primaryNavigation, utilityNavigation } from "../../app/lib/navigation.ts";
 import { topicLandings } from "../../app/lib/topic-landings.ts";
+import { tours } from "../../app/lib/tours.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const pages = JSON.parse(await readFile(path.join(root, "content/pages.json"), "utf8"));
@@ -15,6 +16,7 @@ assert.equal(new Set(graph.pages.flatMap((page) => page.sections.map((section) =
 assert.equal(primaryNavigation.length, 6);
 assert.equal(utilityNavigation.length, 1);
 assert.equal(topicLandings.length, 8);
+assert.equal(tours.length, 6);
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });

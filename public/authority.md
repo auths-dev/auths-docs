@@ -14,9 +14,9 @@ Start with one effect, one use, and evidence of the outcome.
 
 ## Understand the model
 
-- [Five nouns and five verbs](/concepts) — Use one vocabulary from first build to formal evidence.
-- [Authorization boundaries](/architecture/trust-boundaries) — Separate identity, approval, transport, and execution.
-- [Evidence and limitations](/assurance) — See which guarantees are tested, modeled, or operational.
+- [Authority lifecycle](/authority/lifecycle) — Follow attenuation, use, budget, expiry, revocation, and exhaustion.
+- [Approval-bound plans](/authority/approval-bound-plans) — Bind review to exact members, bytes, order, and threshold.
+- [Receipts and disclosure](/authority/receipts-and-disclosure) — Verify evidence without revealing sensitive detail by default.
 
 _Page identity: auths.page.authority/1 · Product contract: auths.page.authority/1_
 

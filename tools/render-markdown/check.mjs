@@ -4,6 +4,7 @@ import path from "node:path";
 import { pageById } from "../../app/lib/page-graph.ts";
 import { verifiedPageGraph } from "../../app/lib/content-graph.ts";
 import { topicLandings } from "../../app/lib/topic-landings.ts";
+import { tours } from "../../app/lib/tours.ts";
 
 const root = path.resolve(new URL("../..", import.meta.url).pathname);
 const manifest = JSON.parse(await readFile(path.join(root, "public/reference-manifest.json"), "utf8"));
@@ -20,5 +21,11 @@ for (const landing of topicLandings) {
 }
 for (const page of verifiedPageGraph.pages.filter((page) => page.path.startsWith("/get-started/"))) {
   const markdown = await readFile(path.join(root, "public", `${page.path.slice(1)}.md`), "utf8");
+  assert.ok(markdown.includes(page.id));
+}
+for (const tour of tours) {
+  const page = pageById(tour.page);
+  const markdown = await readFile(path.join(root, "public", `${page.path.slice(1)}.md`), "utf8");
+  assert.ok(markdown.includes("Text equivalent:"));
   assert.ok(markdown.includes(page.id));
 }
