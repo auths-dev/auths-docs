@@ -1,8 +1,8 @@
 "use client";
 
-import { mdiClipboardOutline, mdiLanguageMarkdownOutline } from "@mdi/js";
+import { ClipboardIcon } from "@phosphor-icons/react/Clipboard";
+import { MarkdownLogoIcon } from "@phosphor-icons/react/MarkdownLogo";
 import { useRef, useState } from "react";
-import { MdiIcon } from "./MdiIcon";
 
 export function PageActions({ source }: { source: string }) {
   const [copied, setCopied] = useState(false);
@@ -20,11 +20,11 @@ export function PageActions({ source }: { source: string }) {
   return (
     <div className="page-actions" aria-label="Page actions">
       <button onClick={copyMarkdown} type="button">
-        <MdiIcon path={mdiClipboardOutline} />
+        <ClipboardIcon aria-hidden="true" size={18} weight="regular" />
         {copied ? "Copied" : "Copy for LLM"}
       </button>
       <a href={source} target="_blank" rel="noreferrer">
-        <MdiIcon path={mdiLanguageMarkdownOutline} />
+        <MarkdownLogoIcon aria-hidden="true" size={18} weight="regular" />
         View as Markdown
       </a>
     </div>

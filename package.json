@@ -13,9 +13,9 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
   },
   "dependencies": {
-    "@mdi/js": "^7.4.47",
     "@mdx-js/react": "3.1.1",
     "@mdx-js/rollup": "3.1.1",
+    "@phosphor-icons/react": "^2.1.10",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "remark-gfm": "4.0.1"
