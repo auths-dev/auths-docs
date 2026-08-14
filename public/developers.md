@@ -17,7 +17,7 @@ Choose a qualified installed-artifact project and continue in Get started.
 ## Runtime and CLI
 
 - [Runtime API](/developers/runtime-api) — Call the production HTTPS runtime from any language or service boundary.
-- [CLI](/developers/cli) — Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.
+- [CLI](/developers/cli) — Choose supported terminal workflows without mistaking repository tooling for a public product CLI.
 
 ## Test and debug
 
@@ -37,7 +37,7 @@ Choose a qualified installed-artifact project and continue in Get started.
 
 ## Related topics
 
-- [APIs & SDKs](/reference) — Inspect exact installed SDK operations and production Runtime API contracts.
+- [Reference](/reference) — Look up exact SDK, Runtime API, CLI, profile, error, schema, evidence, and manifest contracts for one release.
 
 _Page identity: auths.page.developers/1 · Product contract: auths.page.developers/1_
 

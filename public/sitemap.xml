@@ -17,6 +17,15 @@
   <url><loc>https://docs.auths.dev/agents/skills-and-plugins</loc></url>
   <url><loc>https://docs.auths.dev/agents/testing</loc></url>
   <url><loc>https://docs.auths.dev/assurance</loc></url>
+  <url><loc>https://docs.auths.dev/assurance/adversarial</loc></url>
+  <url><loc>https://docs.auths.dev/assurance/authority</loc></url>
+  <url><loc>https://docs.auths.dev/assurance/cross-language</loc></url>
+  <url><loc>https://docs.auths.dev/assurance/disclosure</loc></url>
+  <url><loc>https://docs.auths.dev/assurance/execution</loc></url>
+  <url><loc>https://docs.auths.dev/assurance/formal</loc></url>
+  <url><loc>https://docs.auths.dev/assurance/limitations</loc></url>
+  <url><loc>https://docs.auths.dev/assurance/semantics</loc></url>
+  <url><loc>https://docs.auths.dev/assurance/supply-chain</loc></url>
   <url><loc>https://docs.auths.dev/authority</loc></url>
   <url><loc>https://docs.auths.dev/authority/constraints</loc></url>
   <url><loc>https://docs.auths.dev/authority/create</loc></url>
@@ -130,8 +139,12 @@
   <url><loc>https://docs.auths.dev/reference/cli</loc></url>
   <url><loc>https://docs.auths.dev/reference/errors</loc></url>
   <url><loc>https://docs.auths.dev/reference/evidence</loc></url>
+  <url><loc>https://docs.auths.dev/reference/manifest.json</loc></url>
   <url><loc>https://docs.auths.dev/reference/profiles</loc></url>
   <url><loc>https://docs.auths.dev/reference/runtime-api</loc></url>
   <url><loc>https://docs.auths.dev/reference/schemas</loc></url>
   <url><loc>https://docs.auths.dev/reference/sdk</loc></url>
+  <url><loc>https://docs.auths.dev/reference/sdk/python</loc></url>
+  <url><loc>https://docs.auths.dev/reference/sdk/rust</loc></url>
+  <url><loc>https://docs.auths.dev/reference/sdk/typescript</loc></url>
 </urlset>

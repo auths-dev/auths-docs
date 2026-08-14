@@ -18,5 +18,5 @@ Correct signatures under an untrusted root, stale bundle, wrong audience, disabl
 
 Construct the smallest verification context for the application boundary and test every excluded root and suite.
 
-_Page identity: auths.page.identity-trust.policy/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.identity-trust.policy/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 

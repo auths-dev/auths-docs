@@ -9,6 +9,7 @@ import { authorityPages } from "../../content/authority-pages.ts";
 import { agentPages } from "../../content/agent-pages.ts";
 import { operationsPages } from "../../content/operations-pages.ts";
 import { developerPages } from "../../content/developer-pages.ts";
+import { referenceAssurancePages } from "../../content/reference-assurance-pages.ts";
 import rawContract from "../../contracts/product-contract.fixture.json" with { type: "json" };
 import { parseAuthoredPageContent, type AuthoredPageSource } from "../../schemas/content.ts";
 import { assertPageContract } from "../../schemas/page-contract.ts";
@@ -19,7 +20,19 @@ type ProductContract = Readonly<{
   digest: string;
   operations: readonly Readonly<{ id: string }>[];
   scenarios: readonly Readonly<{ id: string }>[];
+  claims: readonly AssuranceClaim[];
   runtimeFacts: Readonly<{ endpoints: readonly Readonly<{ id: string; outcomes?: readonly string[] }>[] }>;
+}>;
+
+export type AssuranceClaim = Readonly<{
+  id: string;
+  statement: string;
+  status: "passing" | "degraded" | "superseded" | "withdrawn";
+  evidence: string;
+  evidenceSha256: string;
+  scope: string;
+  limitation: string;
+  reproduction: readonly string[];
 }>;
 
 export type VerifiedPageGraph = Readonly<{
@@ -55,6 +68,7 @@ export function buildVerifiedPageGraph(pagesInput: unknown, contractInput: unkno
   const operations = identitySet(contract.operations);
   const scenarios = identitySet(contract.scenarios);
   const endpoints = identitySet(contract.runtimeFacts.endpoints);
+  const claims = identitySet(contract.claims);
   for (const page of pages) {
     if (pageIds.has(page.id)) throw new TypeError(`duplicate page identity ${page.id}`);
     if (paths.has(page.path)) throw new TypeError(`duplicate page path ${page.path}`);
@@ -63,7 +77,8 @@ export function buildVerifiedPageGraph(pagesInput: unknown, contractInput: unkno
     for (const id of page.uses.operations) if (!operations.has(id)) throw new TypeError(`${page.id} references unknown operation ${id}`);
     for (const id of page.uses.scenarios) if (!scenarios.has(id)) throw new TypeError(`${page.id} references unknown scenario ${id}`);
     for (const id of page.uses.endpoints) if (!endpoints.has(id)) throw new TypeError(`${page.id} references unknown endpoint ${id}`);
-    if (page.uses.profiles.length > 0 || page.uses.claims.length > 0) throw new TypeError(`${page.id} references facts absent from this fixture bundle`);
+    if (page.uses.profiles.length > 0) throw new TypeError(`${page.id} references profiles absent from this fixture bundle`);
+    for (const id of page.uses.claims) if (!claims.has(id)) throw new TypeError(`${page.id} references unknown claim ${id}`);
     for (const section of page.sections) {
       if (section.provenance === "tested-scenario" && !page.uses.scenarios.includes(section.scenario)) {
         throw new TypeError(`${page.id} does not declare scenario ${section.scenario}`);
@@ -97,7 +112,7 @@ function replacePages(base: readonly unknown[], replacements: readonly unknown[]
 
 const legacyPageInputs: readonly unknown[] = [...rawPages, ...rawDeveloperPages, ...rawAgentIntegrationPages, ...rawAdoptionPages, ...rawOperationsPages];
 export const authoredPageInputs: readonly unknown[] = Object.freeze(
-  replacePages(replacePages(replacePages(replacePages(replacePages(replacePages(legacyPageInputs, getStartedPages), identityTrustPages), authorityPages), agentPages), operationsPages), developerPages),
+  replacePages(replacePages(replacePages(replacePages(replacePages(replacePages(replacePages(legacyPageInputs, getStartedPages), identityTrustPages), authorityPages), agentPages), operationsPages), developerPages), referenceAssurancePages),
 );
 export const verifiedPageGraph = buildVerifiedPageGraph(authoredPageInputs, rawContract);
 
@@ -130,3 +145,4 @@ export const runtimeOutcomes: readonly string[] = Object.freeze([...new Set(
 )].sort());
 
 export const contractScenarioIds: ReadonlySet<string> = identitySet(rawContract.scenarios);
+export const assuranceClaims: readonly AssuranceClaim[] = Object.freeze(rawContract.claims.map((claim) => Object.freeze(claim as AssuranceClaim)));

@@ -18,5 +18,5 @@ Revoked, suspended, stale, unknown, or unavailable status returns a closed lifec
 
 Choose freshness and availability behavior appropriate to the effect's consequence.
 
-_Page identity: auths.page.authority.lifecycle.revocation/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.lifecycle.revocation/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 

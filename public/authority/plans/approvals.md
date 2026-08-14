@@ -39,5 +39,5 @@ A reusable human-approved flag or broad role is sufficient for the actual risk m
 - [Cross-company authority](/get-started/paths/cross-company) — Authorize one cross-company operation without a shared identity provider, root key, or cloud account.
 - [Authority](/authority) — Create, delegate, execute, resume, and verify exact authority with progressively deeper controls.
 
-_Page identity: auths.page.authority.approval-plans/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.approval-plans/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 

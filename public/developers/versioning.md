@@ -18,5 +18,5 @@ Check the Runtime version endpoint, compare its contract digest with installed a
 
 Version and digest data come from the immutable release bundle selected by the documentation build.
 
-_Page identity: auths.page.developers.versioning/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.developers.versioning/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 

@@ -8,6 +8,6 @@ for (const id of ["auths.page.home/1", "auths.page.quickstart.local-rest-effect/
   assert.ok(verifiedPageGraph.pages.some((page) => page.id === id));
 }
 const delegationPages = affectedPages(["auths.operation.delegate/1"]).map((page) => page.id);
-for (const expected of ["auths.page.agents/1", "auths.page.authority/1", "auths.page.reference.sdk/1", "auths.page.agents.delegate-one-tool/1"]) {
+for (const expected of ["auths.page.authority.delegate/1", "auths.page.agents.delegation/1"]) {
   assert.ok(delegationPages.includes(expected));
 }

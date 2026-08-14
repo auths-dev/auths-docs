@@ -37,7 +37,7 @@ You need to perform an effect; receipt verification is intentionally inert.
 ## Continue from here
 
 - [Verify without executing](/get-started/paths/verification) — Verify a receipt or signed identity without performing an effect.
-- [Assurance](/assurance) — Claims linked to bounded evidence and limitations.
+- [Assurance](/assurance) — Inspect what Auths claims, the exact evidence behind it, and the limits that remain.
 
-_Page identity: auths.page.authority.receipts-disclosure/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.receipts-disclosure/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 

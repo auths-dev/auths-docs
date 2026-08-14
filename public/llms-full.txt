@@ -74,7 +74,7 @@ Prompt changes, member replacement, reordered work, mutation after approval, reu
 
 Add multi-agent handoffs only by delegating a narrower plan or member scope.
 
-_Page identity: auths.page.agents.approved-plan/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.approved-plan/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -112,7 +112,7 @@ Changing the tool, resource, arguments, audience, use count, budget, expiry, dep
 
 Use approved plans when the exact proposed sequence requires review.
 
-_Page identity: auths.page.agents.delegation/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.delegation/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -138,7 +138,7 @@ Widening, prompt or plan substitution, ambient credentials, transport-only succe
 
 Run Delegate one tool, then add plans, multiple agents, or MCP only when the workflow calls for them.
 
-_Page identity: auths.page.agents.how-it-works/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.how-it-works/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -176,7 +176,7 @@ Tested scenario: `auths.scenario.agent-delegation/1`.
 
 Identity proves who signed bytes; it cannot decide which tool the agent may run.
 
-_Page identity: auths.page.agents.identity/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.identity/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -235,7 +235,7 @@ A prompt-authored proof, undeclared tool, changed arguments, wrong server audien
 
 Protect the MCP server so provider credentials stay outside the client and model.
 
-_Page identity: auths.page.agents.mcp-client/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.mcp-client/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -273,7 +273,7 @@ Valid MCP framing, authenticated transport, a known client, or an approval flag 
 
 Define tool profiles and the transport boundary explicitly for every exposed effect.
 
-_Page identity: auths.page.agents.protect-mcp-server/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.protect-mcp-server/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -311,7 +311,7 @@ Unknown tools, unbounded arguments, ambiguous canonicalization, hidden provider 
 
 Keep the profile reusable across MCP transports and agent frameworks.
 
-_Page identity: auths.page.agents.mcp.profiles/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.mcp.profiles/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -337,7 +337,7 @@ Duplicate delivery, reordered messages, partial frames, oversized inputs, authen
 
 Choose transport for reachability and reliability; choose Auths authority and runtime state for permission and exactly-once effect control.
 
-_Page identity: auths.page.agents.mcp.transport/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.mcp.transport/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -375,7 +375,7 @@ A skipped parent, widened child, depth reset, identity substitution, hidden tool
 
 Use receipts to verify the complete chain and production patterns to assign human ownership.
 
-_Page identity: auths.page.agents.multi-agent/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.multi-agent/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -413,7 +413,7 @@ Missing state, signer outage, trust ambiguity, receipt loss, unexplained denial,
 
 Use Production operations for deployment and incident runbooks.
 
-_Page identity: auths.page.agents.production/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.production/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -427,7 +427,7 @@ Delegate exactly one tool use to an agent and prove a second tool remains prohib
 
 Tested scenario: `auths.scenario.agent-delegation/1`.
 
-_Page identity: auths.page.agents.delegate-one-tool/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.delegate-one-tool/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -465,7 +465,7 @@ Tested scenario: `auths.scenario.agent-delegation/1`.
 
 A skill is integration convenience, not a new authority source. It cannot replace native verification or gateway isolation.
 
-_Page identity: auths.page.agents.skills/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.skills/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -503,7 +503,7 @@ Any prohibited effect, language disagreement, prompt-derived bypass, automatic f
 
 Keep adversarial fixtures beside each tool profile and run them against packaged SDKs.
 
-_Page identity: auths.page.agents.testing/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.agents.testing/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -511,13 +511,431 @@ _Page identity: auths.page.agents.testing/1 · Contract digest: 14b2d44391299152
 
 # Assurance
 
-Claims linked to bounded evidence and limitations.
+Inspect what Auths claims, the exact evidence behind it, and the limits that remain.
 
-## Show what the evidence proves
+## Recommended: [Semantics](/assurance/semantics)
 
-Every claim names its evidence, release, scope, and limitation.
+Trace cross-language behavior back to one Rust-owned semantic source.
 
-_Page identity: auths.page.assurance.evidence/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+## Claims
+
+- [Semantics](/assurance/semantics) — Trace cross-language behavior back to one Rust-owned semantic source.
+- [Authority](/assurance/authority) — Inspect attenuation and approval-binding evidence for bounded authority.
+- [Execution](/assurance/execution) — Inspect the native closed-gateway boundary protecting provider effects.
+- [Disclosure](/assurance/disclosure) — Inspect evidence that receipt views are bounded and authority-controlled.
+
+## Evidence
+
+- [Cross-language](/assurance/cross-language) — Compare maintained Rust, TypeScript, and Python outcomes for identical scenarios.
+- [Formal](/assurance/formal) — Understand where formal attenuation evidence applies and where it does not.
+- [Adversarial](/assurance/adversarial) — Inspect substitution, widening, replay, mutation, and fail-closed evidence.
+- [Supply chain](/assurance/supply-chain) — Inspect the recorded SLSA builder assessment without mistaking it for an independent audit.
+
+## Limits
+
+- [Limitations](/assurance/limitations) — Read the boundaries that Auths evidence deliberately does not claim to cross.
+
+## Related topics
+
+- [Production operations](/operations) — Deploy and operate the open Auths runtime with durable state, hardened custody, closed gateways, and verifiable recovery.
+
+_Page identity: auths.page.assurance.evidence/1 · Product contract: auths.page.assurance.evidence/1_
+
+
+
+---
+
+# Adversarial
+
+Inspect substitution, widening, replay, mutation, and fail-closed evidence.
+
+## What the claim says
+
+Adversarial fixtures try to change approved bytes, order, members, authority constraints, trust inputs, and lifecycle state.
+
+## Release evidence
+
+Claim: `auths.claim.approval-binding/1` · status `passing`
+
+Approval is bound to exact plan context and cannot authorize substituted plan bytes.
+
+Evidence: `bindings/recipes/experience-evidence.json`
+
+SHA-256: `a8ba8a06a3979d62bab446f1bc2469e328e98e485a344a8a36d07ee0f2013331`
+
+Reproduce:
+
+- `cargo xtask sdk-experience`
+
+Scope: Maintained approval-plan signing requests, responses, and substitution fixtures.
+
+Limitation: The application remains responsible for approver identity, user experience, and organizational policy.
+
+## What remains true
+
+Every maintained language and runtime path must reject the same prohibited mutation before an unintended provider effect.
+
+## What would weaken or withdraw it
+
+Untested application profiles, adapters, external approval identity, or provider behavior remain outside the fixture claim.
+
+## Continue
+
+Keep application-specific negative fixtures beside each profile and gateway.
+
+_Page identity: auths.page.assurance.adversarial/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
+
+
+
+---
+
+# Authority
+
+Inspect attenuation and approval-binding evidence for bounded authority.
+
+## What the claim says
+
+The maintained model and fixtures assert that delegated authority cannot become broader than its parent across declared fields.
+
+## Release evidence
+
+Claim: `auths.claim.attenuation/1` · status `passing`
+
+Delegated authority cannot become broader than its parent under the maintained model and adversarial fixtures.
+
+Evidence: `formal/qualification.lean`
+
+SHA-256: `fb1fd17d377194e96f98313412052f82fbb43cb594b12eb6a9fa0e0dce3ce70c`
+
+Reproduce:
+
+- `cargo xtask formal`
+
+Scope: Attenuation relations represented by the maintained formal model and protocol profile.
+
+Limitation: The claim covers the modelled fields and maintained protocol profile, not arbitrary application-defined semantics.
+
+## What remains true
+
+Action, resource, time, uses, budget, audience, depth, and modelled critical extensions must preserve their narrowing relation.
+
+## What would weaken or withdraw it
+
+A new unmodelled field, accepted incomparable child, formal drift, or differential mismatch narrows the scope or withdraws passing status.
+
+## Continue
+
+Review adversarial approval and delegation evidence alongside application-profile tests.
+
+_Page identity: auths.page.assurance.authority/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
+
+
+
+---
+
+# Cross-language
+
+Compare maintained Rust, TypeScript, and Python outcomes for identical scenarios.
+
+## What the claim says
+
+Parity covers stable semantic operations and qualified installed-artifact scenarios while allowing idiomatic language types and packaging.
+
+## Release evidence
+
+Claim: `auths.claim.cross-language-parity/1` · status `passing`
+
+Maintained Rust, TypeScript, and Python scenarios target identical stable semantic outcomes.
+
+Evidence: `release/docs/scenarios.toml`
+
+SHA-256: `f056e57acb5dbad67ef5ed5076bdee388a82e73b7e6a6af53b82c226ccd552da`
+
+Reproduce:
+
+- `cargo xtask cross-language`
+
+Scope: The maintained installed-artifact scenarios declared for Rust, TypeScript, and Python.
+
+Limitation: Scenario parity covers maintained workflows and versions, not every possible application composition.
+
+## What remains true
+
+The same fixture bytes and trusted context produce the same normalized outcome and commitments.
+
+## What would weaken or withdraw it
+
+A missing wheel, unsupported platform, public API drift, language-specific decision, or differing fixture result degrades the release claim.
+
+## Continue
+
+Run the packaged scenario suite and inspect the SDK parity page.
+
+_Page identity: auths.page.assurance.cross-language/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
+
+
+
+---
+
+# Disclosure
+
+Inspect evidence that receipt views are bounded and authority-controlled.
+
+## What the claim says
+
+Receipt integrity and receipt disclosure are separate decisions. Unauthorized callers receive an opaque view; summary and full projections are native-owned.
+
+## Release evidence
+
+Claim: `auths.claim.bounded-disclosure/1` · status `passing`
+
+Receipt inspection defaults to opaque or bounded views and requires authority for full disclosure.
+
+Evidence: `release/docs/runtime-facts-v1.json`
+
+SHA-256: `3229ccc5a4adbcdfd4b55bdca58ab9e7e5c333719aeff3a0dba54976e6fef1f1`
+
+Reproduce:
+
+- `cargo xtask product-conformance`
+
+Scope: Maintained receipt summary and disclosure operations and their public runtime contract.
+
+Limitation: Deployment retention, access control, and downstream handling remain application responsibilities.
+
+## What remains true
+
+Public artifacts contain bounded commitments and verification material rather than raw provider payloads or secrets.
+
+## What would weaken or withdraw it
+
+Unsafe downstream logging, overbroad retention, application-authored views, or disclosure-policy regression remains a deployment or product failure.
+
+## Continue
+
+Review receipt retention and the disclosure incident runbook before exposing evidence APIs.
+
+_Page identity: auths.page.assurance.disclosure/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
+
+
+
+---
+
+# Execution
+
+Inspect the native closed-gateway boundary protecting provider effects.
+
+## What the claim says
+
+Maintained workflows acquire provider access only through opaque native-authorized commands after required checks and state transitions.
+
+## Release evidence
+
+Claim: `auths.claim.closed-gateway/1` · status `passing`
+
+Maintained product workflows reach provider adapters only through opaque native-authorized commands.
+
+Evidence: `release/semantic-freeze.json`
+
+SHA-256: `75e787e3f1412e63301761ae3503339b493e1f5fdb2441fede9599a6a9da89a3`
+
+Reproduce:
+
+- `cargo xtask product-waist-conformance`
+
+Scope: Maintained execution workflows and their opaque native command and gateway boundary.
+
+Limitation: Application-owned adapters can still be implemented unsafely outside the maintained boundary.
+
+## What remains true
+
+Transport, authentication, approval, signatures, or application objects cannot mint the effect-capable handle.
+
+## What would weaken or withdraw it
+
+An unsafe application-owned adapter, direct provider route, handle forgery, missing reservation, or semantic bypass lies outside or invalidates the claim.
+
+## Continue
+
+Use Operations to qualify the selected durable store, custody, and provider gateway deployment.
+
+_Page identity: auths.page.assurance.execution/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
+
+
+
+---
+
+# Formal
+
+Understand where formal attenuation evidence applies and where it does not.
+
+## What the claim says
+
+Lean and translation qualification reason about declared models and refinements; they do not prove every provider, store, network, UI, or deployment behavior.
+
+## Release evidence
+
+Claim: `auths.claim.attenuation/1` · status `passing`
+
+Delegated authority cannot become broader than its parent under the maintained model and adversarial fixtures.
+
+Evidence: `formal/qualification.lean`
+
+SHA-256: `fb1fd17d377194e96f98313412052f82fbb43cb594b12eb6a9fa0e0dce3ce70c`
+
+Reproduce:
+
+- `cargo xtask formal`
+
+Scope: Attenuation relations represented by the maintained formal model and protocol profile.
+
+Limitation: The claim covers the modelled fields and maintained protocol profile, not arbitrary application-defined semantics.
+
+## What remains true
+
+The checked theorem statements, axioms, translations, and source closure must match the selected release.
+
+## What would weaken or withdraw it
+
+Model drift, unreviewed axioms, stale generated translations, or code outside the refinement boundary changes the assurance scope.
+
+## Continue
+
+Pair formal evidence with adversarial, differential, and operational qualification.
+
+_Page identity: auths.page.assurance.formal/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
+
+
+
+---
+
+# Limitations
+
+Read the boundaries that Auths evidence deliberately does not claim to cross.
+
+## What the claim says
+
+Auths evidence does not certify production availability, every adapter, every cloud, every application profile, business intent, compliance, or universal correctness.
+
+## Release evidence
+
+Claim: `auths.claim.native-semantic-owner/1` · status `passing`
+
+Rust owns protocol meaning used by Rust, TypeScript, and Python projections.
+
+Evidence: `release/semantic-freeze.json`
+
+SHA-256: `75e787e3f1412e63301761ae3503339b493e1f5fdb2441fede9599a6a9da89a3`
+
+Reproduce:
+
+- `cargo xtask semantic-freeze`
+
+Scope: The declared protocol and product semantic identities consumed by maintained Rust, TypeScript, and Python surfaces.
+
+Limitation: The semantic freeze detects declared semantic drift; it is not a proof that every implementation is defect-free.
+
+## What remains true
+
+Claims remain useful only when their release, checksum, scope, and limitation are carried together.
+
+## What would weaken or withdraw it
+
+Marketing language, stale screenshots, demo success, or an unpinned docs build cannot upgrade or broaden a claim.
+
+## Continue
+
+Use the open production and field-lab evidence as inputs, then perform deployment-specific threat modelling and external review.
+
+_Page identity: auths.page.assurance.limitations/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
+
+
+
+---
+
+# Semantics
+
+Trace cross-language behavior back to one Rust-owned semantic source.
+
+## What the claim says
+
+The claim covers ownership of protocol meaning across maintained SDK projections, not defect-free code or every application adapter.
+
+## Release evidence
+
+Claim: `auths.claim.native-semantic-owner/1` · status `passing`
+
+Rust owns protocol meaning used by Rust, TypeScript, and Python projections.
+
+Evidence: `release/semantic-freeze.json`
+
+SHA-256: `75e787e3f1412e63301761ae3503339b493e1f5fdb2441fede9599a6a9da89a3`
+
+Reproduce:
+
+- `cargo xtask semantic-freeze`
+
+Scope: The declared protocol and product semantic identities consumed by maintained Rust, TypeScript, and Python surfaces.
+
+Limitation: The semantic freeze detects declared semantic drift; it is not a proof that every implementation is defect-free.
+
+## What remains true
+
+A declaration change must update semantic identity or version, packaged projections, fixtures, and documentation together.
+
+## What would weaken or withdraw it
+
+Unrecorded semantic drift, language-owned authorization logic, or a fixture disagreement degrades or withdraws the claim.
+
+## Continue
+
+Inspect cross-language evidence and the generated SDK reference for the selected release.
+
+_Page identity: auths.page.assurance.semantics/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
+
+
+
+---
+
+# Supply chain
+
+Inspect the recorded SLSA builder assessment without mistaking it for an independent audit.
+
+## What the claim says
+
+The assessment covers the declared GitHub release builder and recorded SLSA 1.2 Build Level 3 controls.
+
+## Release evidence
+
+Claim: `auths.claim.supply-chain/1` · status `passing`
+
+The assessed release builder satisfies the recorded SLSA Build Level 3 requirements.
+
+Evidence: `release/slsa-build-level-3-assessment.json`
+
+SHA-256: `49d5a096915d49058c8c66f29c5c7f59181caa0783d4724322068de6c5c3f6bf`
+
+Reproduce:
+
+- `cargo test -p xtask release_control::tests::checked_in_slsa_assessment_matches_builder_bytes`
+
+Scope: The assessed GitHub release builder and recorded SLSA 1.2 Build Level 3 controls.
+
+Limitation: This is a repository-owner delegated build assessment, not an independent security audit or source-correctness proof.
+
+## What remains true
+
+Builder bytes, provenance subjects, workflow identity, and release artifacts must match their checksummed assessment.
+
+## What would weaken or withdraw it
+
+A changed builder, missing provenance, unverified subject, or stale assessment withdraws passing status.
+
+## Continue
+
+Verify promotion evidence and obtain independent review appropriate to the deployment's consequence.
+
+_Page identity: auths.page.assurance.supply-chain/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -590,7 +1008,7 @@ Action or resource mismatch, early or late time, exhausted use, insufficient bud
 
 Use the smallest combination that expresses the effect; keep policy engines outside this artifact and commit only their required evidence.
 
-_Page identity: auths.page.authority.constraints/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.constraints/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -628,7 +1046,7 @@ Missing bounds, invalid profile input, unsupported critical extensions, wrong au
 
 Execute it directly, or delegate a narrower child without changing the model.
 
-_Page identity: auths.page.authority.create/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.create/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -666,7 +1084,7 @@ Any wider or incomparable child is rejected, including a quiet critical-extensio
 
 Inspect depth and chain rules, then test every attempted widening relevant to the application profile.
 
-_Page identity: auths.page.authority.delegate/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.delegate/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -692,7 +1110,7 @@ Skipped links, reordered links, broken subjects, expired parents, revoked ancest
 
 Keep chains short in simple systems; use explicit organizational or agent handoffs only where they add accountability.
 
-_Page identity: auths.page.authority.delegate.depth/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.delegate.depth/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -730,7 +1148,7 @@ A language disagreement, ignored critical extension, dropped parent, or accepted
 
 Keep these fixtures with the application profile and rerun them on every Auths upgrade.
 
-_Page identity: auths.page.authority.delegate.widening/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.delegate.widening/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -768,7 +1186,7 @@ Application code cannot mint the handle; successful transport, approval, signatu
 
 Use Resume rather than a new Execute call when the terminal provider result is not yet known.
 
-_Page identity: auths.page.architecture.trust-boundaries/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.architecture.trust-boundaries/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -815,7 +1233,7 @@ You only need to authenticate a signer or send public identity material.
 - [Delegate to an agent](/get-started/paths/agent) — Give an agent one narrow tool without placing a broad credential in its process.
 - [Authority](/authority) — Create, delegate, execute, resume, and verify exact authority with progressively deeper controls.
 
-_Page identity: auths.page.authority.lifecycle/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.lifecycle/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -841,7 +1259,7 @@ Negative, overflowed, mismatched-unit, over-budget, concurrent overspend, and un
 
 Keep budgets simple and domain-specific; use a policy engine for broader business policy and commit its chosen inputs separately.
 
-_Page identity: auths.page.authority.lifecycle.budgets/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.lifecycle.budgets/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -867,7 +1285,7 @@ Revoked, suspended, stale, unknown, or unavailable status returns a closed lifec
 
 Choose freshness and availability behavior appropriate to the effect's consequence.
 
-_Page identity: auths.page.authority.lifecycle.revocation/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.lifecycle.revocation/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -893,7 +1311,7 @@ Exact replay, exhausted use count, reservation conflict, unavailable state, and 
 
 Use Resume for an existing execution reference; never mint a fresh command to hide uncertainty.
 
-_Page identity: auths.page.authority.lifecycle.replay/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.lifecycle.replay/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -919,7 +1337,7 @@ Before-not-before, after-expiry, missing time, invalid intervals, and child wind
 
 Combine time with status only when current lifecycle state is required.
 
-_Page identity: auths.page.authority.lifecycle.validity/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.authority.lifecycle.validity/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
 
 
@@ -942,371 +1360,4 @@ Text equivalent: An actor describes an exact action, creates bounded authority, 
 ## What remains true
 
 - Authority names the exact action and actor bounds.
-- Delegation cannot add actions, time, uses, budget, or depth.
-- Verification returns inert evidence and cannot perform the effect.
-
-## Failure branches
-
-| Trigger | Result | Safe response |
-|---|---|---|
-| Action bytes change | Commitment mismatch | Create authority for the intended bytes; do not reinterpret the old grant. |
-| The same use is replayed | Denied | Create a new authorized operation only if the business intent is genuinely new. |
-| Required trust evidence is unavailable | Indeterminate | Restore the missing evidence before making a decision. |
-
-## Use this when
-
-You need the complete product model before choosing an SDK or deployment.
-
-## Do not use this when
-
-You only need an exact signature or endpoint field; open the generated reference instead.
-
-## Continue from here
-
-- [Protect an application effect](/get-started/paths/application) — Protect a REST handler, job, or application function with one-use authority.
-- [SDK reference](/reference/sdk) — The five Auths verbs across Rust, TypeScript, and Python.
-
-_Page identity: auths.page.concepts.tour/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Plans
-
-Commit multiple ordered operations as one reviewable plan.
-
-## Recommended: [Transaction-bound approvals](/authority/plans/approvals)
-
-Bind one or more approvals to the exact bytes and order of a plan.
-
-## Lifecycle
-
-- [Transaction-bound approvals](/authority/plans/approvals) — Bind one or more approvals to the exact bytes and order of a plan.
-
-_Page identity: auths.page.authority.plans/1 · Product contract: auths.page.authority.plans/1_
-
-
-
----
-
-# Transaction-bound approvals
-
-Bind one or more approvals to the exact bytes and order of a plan.
-
-## The path at a glance
-
-1. Construct exact plan
-2. Commit members + order
-3. Collect bound approvals
-4. Authorize each sealed command
-5. Record partial or terminal outcome
-
-Text equivalent: An exact ordered plan is committed, approvers sign that commitment, each member still passes authorization, and execution records partial, uncertain, cancelled, or terminal outcomes without treating approval as reusable permission.
-
-## What remains true
-
-- Approval is evidence about one exact plan commitment.
-- Substituting a member, byte sequence, order, threshold, or approver set invalidates approval.
-- Approval never bypasses authority verification or durable execution state.
-
-## Failure branches
-
-| Trigger | Result | Safe response |
-|---|---|---|
-| A plan member changes after approval | Substitution rejected | Build and approve a new plan commitment. |
-| Threshold is not met | Denied | Collect the missing valid approval or cancel. |
-| A provider outcome becomes unknown mid-plan | Plan is recoverable with explicit completed and uncertain members | Reconcile before any continuation. |
-
-## Use this when
-
-Several exact operations require threshold, ordered, or cross-organization review.
-
-## Do not use this when
-
-A reusable human-approved flag or broad role is sufficient for the actual risk model.
-
-## Continue from here
-
-- [Cross-company authority](/get-started/paths/cross-company) — Authorize one cross-company operation without a shared identity provider, root key, or cloud account.
-- [Authority](/authority) — Create, delegate, execute, resume, and verify exact authority with progressively deeper controls.
-
-_Page identity: auths.page.authority.approval-plans/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Profiles
-
-Map application actions, resources, inputs, budgets, commands, and receipts without coupling adjacent components.
-
-## Model
-
-A profile owns domain meaning: canonical action and resource identifiers, bounded input parsing, command construction, budget units, critical extensions, and receipt-safe projections. Maintained profiles are closed; profile-kit supports application-owned domains.
-
-## What remains true
-
-Profiles cannot choose identity providers, transports, state stores, signer custody, approval vendors, or provider credentials. Every profile parser is bounded and every semantic identity is versioned.
-
-## Where it fails closed
-
-Ambiguous resources, non-canonical input, unknown actions, incompatible versions, unbounded extensions, or profiles that smuggle credentials or transport data fail qualification.
-
-## Continue
-
-Begin with a maintained profile or one minimal application-owned action; expand only with differential and adversarial fixtures.
-
-_Page identity: auths.page.authority.profiles/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Receipts
-
-Use signed decision and execution receipts as portable integrity evidence.
-
-## Recommended: [Bounded disclosure](/authority/receipts/disclosure)
-
-Reveal an opaque, summary, or full receipt view only when disclosure authority permits it.
-
-## Verify and inspect
-
-- [Bounded disclosure](/authority/receipts/disclosure) — Reveal an opaque, summary, or full receipt view only when disclosure authority permits it.
-
-_Page identity: auths.page.authority.receipts/1 · Product contract: auths.page.authority.receipts/1_
-
-
-
----
-
-# Bounded disclosure
-
-Reveal an opaque, summary, or full receipt view only when disclosure authority permits it.
-
-## The path at a glance
-
-1. Decision receipt
-2. Execution receipt
-3. Verify integrity
-4. Opaque or summary view
-5. Authorized full disclosure
-
-Text equivalent: Decision and execution receipts bind evidence, local verification confirms integrity, every viewer can receive only the permitted opaque or summary projection, and sensitive full detail requires explicit disclosure authority.
-
-## What remains true
-
-- A receipt records a decision or outcome; it does not retroactively authorize it.
-- Verification is local and effect free.
-- Sensitive application details are absent from unauthorized and bounded-summary views.
-
-## Failure branches
-
-| Trigger | Result | Safe response |
-|---|---|---|
-| Receipt bytes are changed | Verification rejected | Retrieve the original signed receipt from a trusted source. |
-| A viewer lacks disclosure authority | Opaque view | Request explicit disclosure authority rather than leaking fields. |
-| Signer trust cannot be resolved | Indeterminate | Restore trust evidence before relying on the receipt. |
-
-## Use this when
-
-You need audit evidence, cross-company proof, recovery state, or privacy-preserving inspection.
-
-## Do not use this when
-
-You need to perform an effect; receipt verification is intentionally inert.
-
-## Continue from here
-
-- [Verify without executing](/get-started/paths/verification) — Verify a receipt or signed identity without performing an effect.
-- [Assurance](/assurance) — Claims linked to bounded evidence and limitations.
-
-_Page identity: auths.page.authority.receipts-disclosure/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Resume
-
-Continue an existing execution from its opaque reference without repeating a possibly completed effect.
-
-## Outcome
-
-The runtime recovers the journaled reservation and either returns the known terminal outcome or reconciles the same provider operation.
-
-## Before you begin
-
-Start with parsed application inputs, an explicit profile, and the trust, state, custody, or provider ports required by this operation. Do not construct semantic wire objects by hand.
-
-## Build the bounded path
-
-Submit the opaque execution reference, load its durable journal, inspect the last committed phase, and invoke only the gateway's idempotent status or reconciliation path permitted for that original command.
-
-## Run the qualified path
-
-Tested scenario: `auths.scenario.recovery/1`.
-
-## Success means
-
-Resume converges on one terminal receipt while preserving original authority, command, context, and idempotency commitments.
-
-## Fail closed
-
-Unknown reference, mismatched caller, corrupted journal, fresh command substitution, blind provider retry, or unreconciled provider uncertainty remains stopped.
-
-## Continue
-
-Define operational reconciliation and escalation for every gateway before enabling production effects.
-
-_Page identity: auths.page.authority.resume/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Verify
-
-Verify authority, decisions, or receipts without acquiring an effect-capable execution handle.
-
-## Outcome
-
-A caller obtains a deterministic, inert result for exact artifact bytes and explicit trusted context.
-
-## Before you begin
-
-Start with parsed application inputs, an explicit profile, and the trust, state, custody, or provider ports required by this operation. Do not construct semantic wire objects by hand.
-
-## Build the bounded path
-
-Parse the artifact, supply trust, time, status, request, and profile context as required, run native verification, and project only the authorized inspection view.
-
-## Run the qualified path
-
-Tested scenario: `auths.scenario.offline-verification/1`.
-
-## Success means
-
-The same bytes and context produce the same normalized result across Rust, TypeScript, and Python without contacting a provider.
-
-## Fail closed
-
-Mutation, wrong trust, stale status, request mismatch, invalid chain, unauthorized disclosure, or unknown semantics fails without constructing executable authority.
-
-## Continue
-
-Use Receipts to understand integrity and Disclosure to control what verified evidence reveals.
-
-_Page identity: auths.page.authority.verify/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Developers
-
-Choose an SDK, call the runtime, use the CLI, test failures, compose adjacent systems, and build application profiles.
-
-## Recommended: [Quickstarts](/developers/quickstarts)
-
-Choose a qualified installed-artifact project and continue in Get started.
-
-## Start building
-
-- [Quickstarts](/developers/quickstarts) — Choose a qualified installed-artifact project and continue in Get started.
-
-## SDKs
-
-- [SDKs](/developers/sdks) — Choose Rust, TypeScript, or Python without changing Auths semantics.
-
-## Runtime and CLI
-
-- [Runtime API](/developers/runtime-api) — Call the production HTTPS runtime from any language or service boundary.
-- [CLI](/developers/cli) — Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.
-
-## Test and debug
-
-- [Testing](/developers/testing) — Test success, denial, mutation, replay, recovery, and cross-language parity with deterministic fixtures.
-- [Outcomes and errors](/developers/errors) — Handle the complete closed outcome and error surface without collapsing uncertainty into exceptions or booleans.
-
-## Releases
-
-- [Versioning](/developers/versioning) — Pin semantic identities, SDK packages, Runtime contracts, profiles, schemas, and evidence to a release.
-- [Releases](/developers/releases) — Inspect release notes, package support, contracts, evidence, and known limitations for one Auths release.
-
-## Integrate and extend
-
-- [Integrations](/developers/integrations) — Compose Auths with identity, policy, cloud, transport, and capability systems through explicit ports.
-- [Extension kits](/developers/extension-kits) — Implement identity, suite, trust, status, approval, custody, state, transport, gateway, or profile ports.
-- [Examples](/developers/examples) — Find complete examples by outcome, boundary, and deployment maturity.
-
-## Related topics
-
-- [APIs & SDKs](/reference) — Inspect exact installed SDK operations and production Runtime API contracts.
-
-_Page identity: auths.page.developers/1 · Product contract: auths.page.developers/1_
-
-
-
----
-
-# CLI
-
-Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.
-
-## Outcome
-
-A terminal user can verify evidence and inspect a configured runtime without reconstructing requests manually.
-
-## Before you begin
-
-Install the CLI for the selected release, provide explicit input files or standard input, and configure trust or runtime endpoints through bounded documented options.
-
-## Build the bounded path
-
-Print version, verify a known receipt, inspect a bounded summary, check runtime health, and exercise resume against an isolated recovery scenario.
-
-## Run the qualified path
-
-Tested scenario: `auths.scenario.offline-verification/1`.
-
-## Success means
-
-Commands return stable machine-readable outcomes, safe human summaries, and non-zero status for every closed failure.
-
-## Fail closed
-
-Unknown flags, interactive secret leakage, ambiguous config, full disclosure without authority, or automatic provider retry is prohibited.
-
-## Continue
-
-Use generated CLI reference for exact flags and shell completion.
-
-_Page identity: auths.page.developers.cli/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
-
-
-
----
-
-# Outcomes and errors
-
-Handle the complete closed outcome and error surface without collapsing uncertainty into exceptions or booleans.
-
-## Orientation
-
-Parse errors, denials, indeterminate lifecycle results, provider failures, provider-unknown outcomes, and terminal successes mean different things. SDKs use typed results; the Runtime API uses closed response schemas.
-
-## Generated contract anchor
-
-Generated endpoint: `auths.endpoint.executions/1`.
-
-## Use this surface
-
-Switch exhaustively on the generated union. Retry only transport failures known to precede reservation; Resume an existing reference after reservation; reconcile provider unknown; treat unknown future variants as closed.
-
-## Source at release
-
-Outcome identities and shapes are generated from the release Runtime contract and SDK declarations.
-
-_Page identity: auths.page.developers.errors/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef0076
+- D

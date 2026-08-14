@@ -1,5 +1,6 @@
 {
   "schema": "auths.docs.search-index/1",
+  "contractDigest": "8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90",
   "synonyms": {
     "permission": [
       "authority",
@@ -140,7 +141,70 @@
       "id": "auths.page.assurance.evidence/1",
       "path": "/assurance",
       "title": "Assurance",
-      "description": "Claims linked to bounded evidence and limitations.",
+      "description": "Inspect what Auths claims, the exact evidence behind it, and the limits that remain.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.assurance.adversarial/1",
+      "path": "/assurance/adversarial",
+      "title": "Adversarial",
+      "description": "Inspect substitution, widening, replay, mutation, and fail-closed evidence.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.assurance.authority/1",
+      "path": "/assurance/authority",
+      "title": "Authority",
+      "description": "Inspect attenuation and approval-binding evidence for bounded authority.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.assurance.cross-language/1",
+      "path": "/assurance/cross-language",
+      "title": "Cross-language",
+      "description": "Compare maintained Rust, TypeScript, and Python outcomes for identical scenarios.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.assurance.disclosure/1",
+      "path": "/assurance/disclosure",
+      "title": "Disclosure",
+      "description": "Inspect evidence that receipt views are bounded and authority-controlled.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.assurance.execution/1",
+      "path": "/assurance/execution",
+      "title": "Execution",
+      "description": "Inspect the native closed-gateway boundary protecting provider effects.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.assurance.formal/1",
+      "path": "/assurance/formal",
+      "title": "Formal",
+      "description": "Understand where formal attenuation evidence applies and where it does not.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.assurance.limitations/1",
+      "path": "/assurance/limitations",
+      "title": "Limitations",
+      "description": "Read the boundaries that Auths evidence deliberately does not claim to cross.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.assurance.semantics/1",
+      "path": "/assurance/semantics",
+      "title": "Semantics",
+      "description": "Trace cross-language behavior back to one Rust-owned semantic source.",
+      "section": "assurance"
+    },
+    {
+      "id": "auths.page.assurance.supply-chain/1",
+      "path": "/assurance/supply-chain",
+      "title": "Supply chain",
+      "description": "Inspect the recorded SLSA builder assessment without mistaking it for an independent audit.",
       "section": "assurance"
     },
     {
@@ -294,7 +358,7 @@
       "id": "auths.page.developers.cli/1",
       "path": "/developers/cli",
       "title": "CLI",
-      "description": "Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.",
+      "description": "Choose supported terminal workflows without mistaking repository tooling for a public product CLI.",
       "section": "developers"
     },
     {
@@ -909,57 +973,85 @@
     {
       "id": "auths.page.reference/1",
       "path": "/reference",
-      "title": "APIs & SDKs",
-      "description": "Inspect exact installed SDK operations and production Runtime API contracts.",
+      "title": "Reference",
+      "description": "Look up exact SDK, Runtime API, CLI, profile, error, schema, evidence, and manifest contracts for one release.",
       "section": "reference"
     },
     {
       "id": "auths.page.reference.cli/1",
       "path": "/reference/cli",
-      "title": "CLI reference",
-      "description": "Command contracts generated from the compiled Auths command graph.",
+      "title": "CLI",
+      "description": "Check whether the selected release declares a supported public CLI surface.",
       "section": "reference"
     },
     {
       "id": "auths.page.reference.errors/1",
       "path": "/reference/errors",
-      "title": "Stable error reference",
-      "description": "Machine-stable error identities grouped by the caller's safe response.",
+      "title": "Errors",
+      "description": "Look up stable parse, trust, denial, lifecycle, execution, provider, recovery, and disclosure outcomes.",
       "section": "reference"
     },
     {
       "id": "auths.page.reference.evidence/1",
       "path": "/reference/evidence",
-      "title": "Evidence manifest",
-      "description": "Resolve public claims to exact release evidence and limitations.",
+      "title": "Evidence",
+      "description": "Resolve every public assurance claim to status, checksum, reproduction, scope, and limitation.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.manifest/1",
+      "path": "/reference/manifest.json",
+      "title": "Reference manifest",
+      "description": "Consume the machine-readable identity-to-URL manifest for the selected docs contract.",
       "section": "reference"
     },
     {
       "id": "auths.page.reference.profiles/1",
       "path": "/reference/profiles",
       "title": "Profiles",
-      "description": "Closed and application-owned profiles that map domain actions into Auths semantics.",
+      "description": "Inspect maintained and application-owned action, resource, command, budget, and receipt projection contracts.",
       "section": "reference"
     },
     {
       "id": "auths.page.reference.runtime-api/1",
       "path": "/reference/runtime-api",
-      "title": "Runtime API reference",
-      "description": "The HTTPS production runtime contract.",
+      "title": "Runtime API",
+      "description": "Inspect exact HTTPS methods, paths, limits, outcomes, recovery, and receipt-disclosure contracts.",
       "section": "reference"
     },
     {
       "id": "auths.page.reference.schemas/1",
       "path": "/reference/schemas",
       "title": "Schemas",
-      "description": "Canonical inputs, bounded wire forms, receipts, and disclosure views.",
+      "description": "Inspect canonical bounded inputs, wire artifacts, commands, receipts, and disclosure view schemas.",
       "section": "reference"
     },
     {
       "id": "auths.page.reference.sdk/1",
       "path": "/reference/sdk",
       "title": "SDK reference",
-      "description": "The five Auths verbs across Rust, TypeScript, and Python.",
+      "description": "Switch Rust, TypeScript, and Python while remaining on the same Auths operation.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.sdk.python/1",
+      "path": "/reference/sdk/python",
+      "title": "Python SDK",
+      "description": "Inspect installed Python symbols and their native operation mappings.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.sdk.rust/1",
+      "path": "/reference/sdk/rust",
+      "title": "Rust SDK",
+      "description": "Inspect maintained Rust SDK symbols and their operation mappings.",
+      "section": "reference"
+    },
+    {
+      "id": "auths.page.reference.sdk.typescript/1",
+      "path": "/reference/sdk/typescript",
+      "title": "TypeScript SDK",
+      "description": "Inspect installed TypeScript symbols and their native operation mappings.",
       "section": "reference"
     }
   ]

@@ -37,7 +37,7 @@ Run the complete production topology locally before choosing infrastructure.
 
 ## Related topics
 
-- [Assurance](/assurance) — Claims linked to bounded evidence and limitations.
+- [Assurance](/assurance) — Inspect what Auths claims, the exact evidence behind it, and the limits that remain.
 
 _Page identity: auths.page.operations.runtime/1 · Product contract: auths.page.operations.runtime/1_
 

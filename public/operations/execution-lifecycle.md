@@ -47,5 +47,5 @@ You are performing effect-free offline verification.
 - [Deploy the runtime](/get-started/paths/runtime) — Deploy the open runtime for durable reservations, recovery, and closed provider gateways.
 - [Production operations](/operations) — Deploy and operate the open Auths runtime with durable state, hardened custody, closed gateways, and verifiable recovery.
 
-_Page identity: auths.page.operations.execution-lifecycle/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.operations.execution-lifecycle/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 

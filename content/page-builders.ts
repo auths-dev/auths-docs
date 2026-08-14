@@ -152,3 +152,19 @@ export const referencePage = (input: Readonly<{
   narrative("usage", "Use this surface", input.usage),
   narrative("source", "Source at release", input.source),
 ]);
+
+export const assurancePage = (input: Readonly<{
+  id: string;
+  description: string;
+  claim: string;
+  model: string;
+  invariants: string;
+  failures: string;
+  next: string;
+}>) => base(input.id, input.description, "verify", { claims: [input.claim] }, [
+  narrative("model", "What the claim says", input.model),
+  { id: "evidence", title: "Release evidence", provenance: "generated-fact", factKind: "claim", fact: input.claim },
+  narrative("invariants", "What remains true", input.invariants),
+  narrative("failures", "What would weaken or withdraw it", input.failures),
+  narrative("next", "Continue", input.next),
+]);

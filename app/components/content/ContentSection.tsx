@@ -3,6 +3,8 @@ import type { ContentSection as ContentSectionModel } from "../../../schemas/con
 import { TestedExample } from "../TestedExample";
 import { CodeGroup } from "../CodeGroup";
 import { quickstartByScenario } from "../../lib/quickstarts";
+import { assuranceClaims } from "../../lib/content-graph";
+import { AssuranceClaimPanel } from "../AssuranceClaimPanel";
 
 const labels = {
   "editorial-narrative": "Editorial",
@@ -24,7 +26,12 @@ export function ContentSection({ section }: { section: ContentSectionModel }) {
       </div>
       <h2>{section.title}</h2>
       {section.provenance === "editorial-narrative" && section.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      {section.provenance === "generated-fact" && <div className="generated-fact-reference"><code>{section.fact}</code><span>Resolved from the selected Auths release</span></div>}
+      {section.provenance === "generated-fact" && section.factKind === "claim" && (() => {
+        const claim = assuranceClaims.find((candidate) => candidate.id === section.fact);
+        if (!claim) throw new TypeError(`unknown assurance claim ${section.fact}`);
+        return <AssuranceClaimPanel claim={claim} />;
+      })()}
+      {section.provenance === "generated-fact" && section.factKind !== "claim" && <div className="generated-fact-reference"><code>{section.fact}</code><span>Resolved from the selected Auths release</span></div>}
       {section.provenance === "tested-scenario" && <TestedExample scenario={section.scenario as `auths.scenario.${string}/${number}`}>
         <p>This step is backed by installed Rust, TypeScript, and Python consumers with a normalized outcome.</p>
         {qualified && <CodeGroup snippets={([

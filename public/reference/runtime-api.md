@@ -1,24 +1,22 @@
-# Runtime API Reference
+# Runtime API
 
-The HTTPS contract for the Auths production runtime. For in-process libraries,
-use the SDK reference.
+Inspect exact HTTPS methods, paths, limits, outcomes, recovery, and receipt-disclosure contracts.
 
-## Health {#auths.endpoint.health/1}
+## Orientation
 
-`GET /v1/health` reads liveness without authority, custody, provider, or state mutation.
+The Runtime API is the language-neutral production boundary. Every effectful endpoint declares request limits, closed outcomes, state behavior, and trust boundary.
 
-## Create authority {#auths.endpoint.authorities/1}
+## Generated contract anchor
 
-`POST /v1/authorities` parses a bounded request and creates exact authority.
+Generated endpoint: `auths.endpoint.health/1`.
 
-## Execute a sealed command {#auths.endpoint.executions/1}
+## Use this surface
 
-`POST /v1/executions` authorizes, reserves, and submits one exact effect through a closed gateway.
+Check health and version, create authority, execute, resume, then request only authorized receipt projections. Unknown outcomes remain closed.
 
-## Resume execution {#auths.endpoint.execution-resume/1}
+## Source at release
 
-`POST /v1/executions/{execution_id}/resume` continues a recoverable execution without creating a fresh mutation.
+This page resolves its anchor from the immutable release contract. Exact signatures, endpoint fields, outcomes, package coordinates, and evidence identities are rendered from that selected release rather than copied into editorial source.
 
-## Read receipt summary {#auths.endpoint.receipt-summary/1}
+_Page identity: auths.page.reference.runtime-api/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 
-`GET /v1/receipts/{receipt_id}` returns a bounded projection without exposing full receipt material.

@@ -30,5 +30,5 @@ Tested scenario: `auths.scenario.runtime-effect/1`.
 
 Cloud IAM remains necessary for provider access; Auths adds portable exact authority, lifecycle, recovery, and receipts rather than replacing the cloud control plane.
 
-_Page identity: auths.page.integrations.cloud/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.integrations.cloud/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 

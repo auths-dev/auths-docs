@@ -1,18 +1,18 @@
 # CLI
 
-Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.
+Choose supported terminal workflows without mistaking repository tooling for a public product CLI.
 
 ## Outcome
 
-A terminal user can verify evidence and inspect a configured runtime without reconstructing requests manually.
+A terminal user can run installed SDK scripts or call the Runtime API while preserving the same typed outcomes and evidence.
 
 ## Before you begin
 
-Install the CLI for the selected release, provide explicit input files or standard input, and configure trust or runtime endpoints through bounded documented options.
+The selected prelaunch release does not declare a general-purpose public Auths CLI. Use a maintained SDK or the HTTPS Runtime API; repository-only cargo xtask commands are contributor tooling.
 
 ## Build the bounded path
 
-Print version, verify a known receipt, inspect a bounded summary, check runtime health, and exercise resume against an isolated recovery scenario.
+Run the offline verification project from a clean consumer, or call health and version with the documented Runtime API request. Keep inputs in bounded files and switch on machine-readable outcomes.
 
 ## Run the qualified path
 
@@ -20,15 +20,15 @@ Tested scenario: `auths.scenario.offline-verification/1`.
 
 ## Success means
 
-Commands return stable machine-readable outcomes, safe human summaries, and non-zero status for every closed failure.
+Terminal workflows return the same verified result as application code and do not expose provider credentials or unrestricted receipt views.
 
 ## Fail closed
 
-Unknown flags, interactive secret leakage, ambiguous config, full disclosure without authority, or automatic provider retry is prohibited.
+An undocumented binary, copied contributor command, ambiguous config, full disclosure without authority, or automatic provider retry is unsupported.
 
 ## Continue
 
-Use generated CLI reference for exact flags and shell completion.
+Use the generated SDK or Runtime API reference. A future public CLI must first enter the immutable release contract.
 
-_Page identity: auths.page.developers.cli/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.developers.cli/1 · Contract digest: 8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90_
 

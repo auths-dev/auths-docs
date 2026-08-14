@@ -18,7 +18,16 @@
 - [Delegate one tool](/agents/quickstart.md) — Delegate exactly one tool use to an agent and prove a second tool remains prohibited.
 - [Skills and plugins](/agents/skills-and-plugins.md) — Package Auths-aware skills and plugins without embedding semantic meaning or secrets in prompts.
 - [Test agent authority](/agents/testing.md) — Test agents against widening, substitution, replay, ambient credentials, and uncertain providers.
-- [Assurance](/assurance.md) — Claims linked to bounded evidence and limitations.
+- [Assurance](/assurance.md) — Inspect what Auths claims, the exact evidence behind it, and the limits that remain.
+- [Adversarial](/assurance/adversarial.md) — Inspect substitution, widening, replay, mutation, and fail-closed evidence.
+- [Authority](/assurance/authority.md) — Inspect attenuation and approval-binding evidence for bounded authority.
+- [Cross-language](/assurance/cross-language.md) — Compare maintained Rust, TypeScript, and Python outcomes for identical scenarios.
+- [Disclosure](/assurance/disclosure.md) — Inspect evidence that receipt views are bounded and authority-controlled.
+- [Execution](/assurance/execution.md) — Inspect the native closed-gateway boundary protecting provider effects.
+- [Formal](/assurance/formal.md) — Understand where formal attenuation evidence applies and where it does not.
+- [Limitations](/assurance/limitations.md) — Read the boundaries that Auths evidence deliberately does not claim to cross.
+- [Semantics](/assurance/semantics.md) — Trace cross-language behavior back to one Rust-owned semantic source.
+- [Supply chain](/assurance/supply-chain.md) — Inspect the recorded SLSA builder assessment without mistaking it for an independent audit.
 - [Authority](/authority.md) — Create, delegate, execute, resume, and verify exact authority with progressively deeper controls.
 - [Constraints](/authority/constraints.md) — Control action, resource, time, use, budget, depth, audience, and critical extensions.
 - [Create](/authority/create.md) — Create one bounded authority artifact from parsed application intent.
@@ -40,7 +49,7 @@
 - [Resume](/authority/resume.md) — Continue an existing execution from its opaque reference without repeating a possibly completed effect.
 - [Verify](/authority/verify.md) — Verify authority, decisions, or receipts without acquiring an effect-capable execution handle.
 - [Developers](/developers.md) — Choose an SDK, call the runtime, use the CLI, test failures, compose adjacent systems, and build application profiles.
-- [CLI](/developers/cli.md) — Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.
+- [CLI](/developers/cli.md) — Choose supported terminal workflows without mistaking repository tooling for a public product CLI.
 - [Outcomes and errors](/developers/errors.md) — Handle the complete closed outcome and error surface without collapsing uncertainty into exceptions or booleans.
 - [Examples](/developers/examples.md) — Find complete examples by outcome, boundary, and deployment maturity.
 - [Extension kits](/developers/extension-kits.md) — Implement identity, suite, trust, status, approval, custody, state, transport, gateway, or profile ports.
@@ -128,11 +137,15 @@
 - [Recovery and reconciliation](/operations/recovery-and-reconciliation.md) — Resume and reconcile interrupted execution without blind provider retry.
 - [Security checklist](/operations/security-checklist.md) — Apply a production security checklist to every Auths boundary.
 - [Upgrade and rollback](/operations/upgrade-and-rollback.md) — Upgrade or roll back runtime releases while preserving semantic and state compatibility.
-- [APIs & SDKs](/reference.md) — Inspect exact installed SDK operations and production Runtime API contracts.
-- [CLI reference](/reference/cli.md) — Command contracts generated from the compiled Auths command graph.
-- [Stable error reference](/reference/errors.md) — Machine-stable error identities grouped by the caller's safe response.
-- [Evidence manifest](/reference/evidence.md) — Resolve public claims to exact release evidence and limitations.
-- [Profiles](/reference/profiles.md) — Closed and application-owned profiles that map domain actions into Auths semantics.
-- [Runtime API reference](/reference/runtime-api.md) — The HTTPS production runtime contract.
-- [Schemas](/reference/schemas.md) — Canonical inputs, bounded wire forms, receipts, and disclosure views.
-- [SDK reference](/reference/sdk.md) — The five Auths verbs across Rust, TypeScript, and Python.
+- [Reference](/reference.md) — Look up exact SDK, Runtime API, CLI, profile, error, schema, evidence, and manifest contracts for one release.
+- [CLI](/reference/cli.md) — Check whether the selected release declares a supported public CLI surface.
+- [Errors](/reference/errors.md) — Look up stable parse, trust, denial, lifecycle, execution, provider, recovery, and disclosure outcomes.
+- [Evidence](/reference/evidence.md) — Resolve every public assurance claim to status, checksum, reproduction, scope, and limitation.
+- [Reference manifest](/reference/manifest.json.md) — Consume the machine-readable identity-to-URL manifest for the selected docs contract.
+- [Profiles](/reference/profiles.md) — Inspect maintained and application-owned action, resource, command, budget, and receipt projection contracts.
+- [Runtime API](/reference/runtime-api.md) — Inspect exact HTTPS methods, paths, limits, outcomes, recovery, and receipt-disclosure contracts.
+- [Schemas](/reference/schemas.md) — Inspect canonical bounded inputs, wire artifacts, commands, receipts, and disclosure view schemas.
+- [SDK reference](/reference/sdk.md) — Switch Rust, TypeScript, and Python while remaining on the same Auths operation.
+- [Python SDK](/reference/sdk/python.md) — Inspect installed Python symbols and their native operation mappings.
+- [Rust SDK](/reference/sdk/rust.md) — Inspect maintained Rust SDK symbols and their operation mappings.
+- [TypeScript SDK](/reference/sdk/typescript.md) — Inspect installed TypeScript symbols and their native operation mappings.
