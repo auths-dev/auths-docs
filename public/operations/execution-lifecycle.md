@@ -1,6 +1,6 @@
 # Execution lifecycle
 
-Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.
+Choose retry, resume, reconcile, or stop from the durable execution phase.
 
 ## The path at a glance
 
@@ -45,7 +45,7 @@ You are performing effect-free offline verification.
 ## Continue from here
 
 - [Deploy the runtime](/get-started/paths/runtime) — Deploy the open runtime for durable reservations, recovery, and closed provider gateways.
-- [Production operations](/operations) — Durable state, custody, observability, and recovery.
+- [Production operations](/operations) — Deploy and operate the open Auths runtime with durable state, hardened custody, closed gateways, and verifiable recovery.
 
 _Page identity: auths.page.operations.execution-lifecycle/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

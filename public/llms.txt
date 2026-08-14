@@ -98,20 +98,28 @@
 - [Test identity and trust](/identity-trust/testing.md) — Test identity sources, suites, and trust policy with positive and adversarial fixtures.
 - [Trust policy](/identity-trust/trust-policy.md) — Define which issuers, roots, resolvers, suites, audiences, and freshness windows are acceptable.
 - [Verification context](/identity-trust/verification-context.md) — Build the exact trusted context used for one deterministic verification.
-- [Production operations](/operations.md) — Durable state, custody, observability, and recovery.
-- [Back up and restore](/operations/backup-and-restore.md) — Restore state without reopening replay, budget, use, or recovery windows.
-- [Configure key custody](/operations/configure/custody.md) — Keep signing material non-exportable and observable without logging secrets.
-- [Configure durable state](/operations/configure/durable-state.md) — Preserve replay, use, budget, recovery, and receipt invariants across restarts.
-- [Configure provider gateways](/operations/configure/provider-gateways.md) — Acquire provider credentials only after authorization and durable reservation.
-- [Configure trust and profiles](/operations/configure/trust-and-profiles.md) — Version accepted roots, resolvers, suites, and domain semantics independently.
-- [Deploy the open runtime](/operations/deploy-runtime.md) — Place the Auths runtime behind TLS with explicit dependency ownership.
-- [Evaluate the runtime locally](/operations/evaluate-locally.md) — Exercise the production boundary with development custody and state before deployment.
-- [Execution lifecycle](/operations/execution-lifecycle.md) — Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.
-- [Incident response runbooks](/operations/incidents.md) — Stop, preserve evidence, reconcile, recover, and escalate without widening authority.
-- [Observe Auths safely](/operations/observability.md) — Measure liveness, readiness, dependencies, outcomes, and latency without leaking authority.
-- [Retain and disclose receipts](/operations/receipt-retention.md) — Preserve evidence while minimizing sensitive operational detail.
-- [Recover and reconcile](/operations/recovery-and-reconciliation.md) — Resume the same execution identity after uncertain provider outcomes.
-- [Upgrade and roll back](/operations/upgrade-and-rollback.md) — Change runtime bytes without splitting semantic, state, or documentation identities.
+- [Production operations](/operations.md) — Deploy and operate the open Auths runtime with durable state, hardened custody, closed gateways, and verifiable recovery.
+- [Backup and restore](/operations/backup-and-restore.md) — Back up and restore runtime state without losing replay, budget, recovery, or receipt integrity.
+- [Configure](/operations/configure.md) — Configure state, custody, trust, profiles, and provider gateways as independent production ports.
+- [Custody](/operations/configure/custody.md) — Keep authority and receipt signing keys behind a narrow signer port.
+- [Durable state](/operations/configure/durable-state.md) — Configure multi-host durable state for replay, use, budget, plans, executions, and receipts.
+- [Provider gateways](/operations/configure/provider-gateways.md) — Map verified sealed commands to least-privilege provider effects behind closed gateways.
+- [Trust and profiles](/operations/configure/trust-and-profiles.md) — Configure roots, issuers, resolvers, status, suites, and profiles explicitly.
+- [Deploy the runtime](/operations/deploy-runtime.md) — Deploy the runtime as a small HTTPS control boundary around durable state and provider gateways.
+- [Evaluate locally](/operations/evaluate-locally.md) — Run the complete production topology locally before choosing infrastructure.
+- [Execution lifecycle](/operations/execution-lifecycle.md) — Choose retry, resume, reconcile, or stop from the durable execution phase.
+- [Incident response](/operations/incidents.md) — Respond to state loss, signer outage, trust-root error, provider uncertainty, receipt disclosure, and credential compromise.
+- [Compromised credential](/operations/incidents/compromised-credential.md) — Contain a compromised signer, provider, operator, or deployment credential.
+- [Provider unknown](/operations/incidents/provider-unknown.md) — Resolve an execution whose provider outcome is unknown without repeating the effect.
+- [Receipt disclosure](/operations/incidents/receipt-disclosure.md) — Respond to excessive, unauthorized, or leaked receipt disclosure.
+- [Signer outage](/operations/incidents/signer-outage.md) — Operate safely when issuance or receipt custody is unavailable.
+- [State loss](/operations/incidents/state-loss.md) — Contain and recover from missing, rolled-back, corrupted, or split runtime state.
+- [Trust-root error](/operations/incidents/trust-root-error.md) — Contain an incorrect, expired, unavailable, or compromised trust root.
+- [Observability](/operations/observability.md) — Observe runtime health, dependencies, outcomes, latency, recovery, and redaction without leaking authority content.
+- [Receipt retention](/operations/receipt-retention.md) — Retain, disclose, and delete receipt evidence according to integrity and privacy needs.
+- [Recovery and reconciliation](/operations/recovery-and-reconciliation.md) — Resume and reconcile interrupted execution without blind provider retry.
+- [Security checklist](/operations/security-checklist.md) — Apply a production security checklist to every Auths boundary.
+- [Upgrade and rollback](/operations/upgrade-and-rollback.md) — Upgrade or roll back runtime releases while preserving semantic and state compatibility.
 - [APIs & SDKs](/reference.md) — Inspect exact installed SDK operations and production Runtime API contracts.
 - [CLI reference](/reference/cli.md) — Command contracts generated from the compiled Auths command graph.
 - [Stable error reference](/reference/errors.md) — Machine-stable error identities grouped by the caller's safe response.

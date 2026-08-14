@@ -34,7 +34,7 @@ Separate proposing, approving, authorizing, executing, observing, and verifying.
 ## Related topics
 
 - [Identity & trust](/identity-trust) — Use keys, identity providers, workload identities, or application resolvers without coupling them to authority.
-- [Production operations](/operations) — Durable state, custody, observability, and recovery.
+- [Production operations](/operations) — Deploy and operate the open Auths runtime with durable state, hardened custody, closed gateways, and verifiable recovery.
 
 _Page identity: auths.page.agents/1 · Product contract: auths.page.agents/1_
 

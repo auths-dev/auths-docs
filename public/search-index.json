@@ -700,98 +700,154 @@
       "id": "auths.page.operations.runtime/1",
       "path": "/operations",
       "title": "Production operations",
-      "description": "Durable state, custody, observability, and recovery.",
+      "description": "Deploy and operate the open Auths runtime with durable state, hardened custody, closed gateways, and verifiable recovery.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.backup/1",
       "path": "/operations/backup-and-restore",
-      "title": "Back up and restore",
-      "description": "Restore state without reopening replay, budget, use, or recovery windows.",
+      "title": "Backup and restore",
+      "description": "Back up and restore runtime state without losing replay, budget, recovery, or receipt integrity.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.configure/1",
+      "path": "/operations/configure",
+      "title": "Configure",
+      "description": "Configure state, custody, trust, profiles, and provider gateways as independent production ports.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.custody/1",
       "path": "/operations/configure/custody",
-      "title": "Configure key custody",
-      "description": "Keep signing material non-exportable and observable without logging secrets.",
+      "title": "Custody",
+      "description": "Keep authority and receipt signing keys behind a narrow signer port.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.state/1",
       "path": "/operations/configure/durable-state",
-      "title": "Configure durable state",
-      "description": "Preserve replay, use, budget, recovery, and receipt invariants across restarts.",
+      "title": "Durable state",
+      "description": "Configure multi-host durable state for replay, use, budget, plans, executions, and receipts.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.gateways/1",
       "path": "/operations/configure/provider-gateways",
-      "title": "Configure provider gateways",
-      "description": "Acquire provider credentials only after authorization and durable reservation.",
+      "title": "Provider gateways",
+      "description": "Map verified sealed commands to least-privilege provider effects behind closed gateways.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.trust/1",
       "path": "/operations/configure/trust-and-profiles",
-      "title": "Configure trust and profiles",
-      "description": "Version accepted roots, resolvers, suites, and domain semantics independently.",
+      "title": "Trust and profiles",
+      "description": "Configure roots, issuers, resolvers, status, suites, and profiles explicitly.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.deploy/1",
       "path": "/operations/deploy-runtime",
-      "title": "Deploy the open runtime",
-      "description": "Place the Auths runtime behind TLS with explicit dependency ownership.",
+      "title": "Deploy the runtime",
+      "description": "Deploy the runtime as a small HTTPS control boundary around durable state and provider gateways.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.evaluate/1",
       "path": "/operations/evaluate-locally",
-      "title": "Evaluate the runtime locally",
-      "description": "Exercise the production boundary with development custody and state before deployment.",
+      "title": "Evaluate locally",
+      "description": "Run the complete production topology locally before choosing infrastructure.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.execution-lifecycle/1",
       "path": "/operations/execution-lifecycle",
       "title": "Execution lifecycle",
-      "description": "Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.",
+      "description": "Choose retry, resume, reconcile, or stop from the durable execution phase.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.incidents/1",
       "path": "/operations/incidents",
-      "title": "Incident response runbooks",
-      "description": "Stop, preserve evidence, reconcile, recover, and escalate without widening authority.",
+      "title": "Incident response",
+      "description": "Respond to state loss, signer outage, trust-root error, provider uncertainty, receipt disclosure, and credential compromise.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.incidents.credential/1",
+      "path": "/operations/incidents/compromised-credential",
+      "title": "Compromised credential",
+      "description": "Contain a compromised signer, provider, operator, or deployment credential.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.incidents.provider-unknown/1",
+      "path": "/operations/incidents/provider-unknown",
+      "title": "Provider unknown",
+      "description": "Resolve an execution whose provider outcome is unknown without repeating the effect.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.incidents.disclosure/1",
+      "path": "/operations/incidents/receipt-disclosure",
+      "title": "Receipt disclosure",
+      "description": "Respond to excessive, unauthorized, or leaked receipt disclosure.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.incidents.signer-outage/1",
+      "path": "/operations/incidents/signer-outage",
+      "title": "Signer outage",
+      "description": "Operate safely when issuance or receipt custody is unavailable.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.incidents.state-loss/1",
+      "path": "/operations/incidents/state-loss",
+      "title": "State loss",
+      "description": "Contain and recover from missing, rolled-back, corrupted, or split runtime state.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.incidents.trust-root/1",
+      "path": "/operations/incidents/trust-root-error",
+      "title": "Trust-root error",
+      "description": "Contain an incorrect, expired, unavailable, or compromised trust root.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.observability/1",
       "path": "/operations/observability",
-      "title": "Observe Auths safely",
-      "description": "Measure liveness, readiness, dependencies, outcomes, and latency without leaking authority.",
+      "title": "Observability",
+      "description": "Observe runtime health, dependencies, outcomes, latency, recovery, and redaction without leaking authority content.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.receipts/1",
       "path": "/operations/receipt-retention",
-      "title": "Retain and disclose receipts",
-      "description": "Preserve evidence while minimizing sensitive operational detail.",
+      "title": "Receipt retention",
+      "description": "Retain, disclose, and delete receipt evidence according to integrity and privacy needs.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.recovery/1",
       "path": "/operations/recovery-and-reconciliation",
-      "title": "Recover and reconcile",
-      "description": "Resume the same execution identity after uncertain provider outcomes.",
+      "title": "Recovery and reconciliation",
+      "description": "Resume and reconcile interrupted execution without blind provider retry.",
+      "section": "operations"
+    },
+    {
+      "id": "auths.page.operations.security/1",
+      "path": "/operations/security-checklist",
+      "title": "Security checklist",
+      "description": "Apply a production security checklist to every Auths boundary.",
       "section": "operations"
     },
     {
       "id": "auths.page.operations.upgrade/1",
       "path": "/operations/upgrade-and-rollback",
-      "title": "Upgrade and roll back",
-      "description": "Change runtime bytes without splitting semantic, state, or documentation identities.",
+      "title": "Upgrade and rollback",
+      "description": "Upgrade or roll back runtime releases while preserving semantic and state compatibility.",
       "section": "operations"
     },
     {

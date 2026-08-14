@@ -1,34 +1,39 @@
 # Production operations
 
-Durable state, custody, observability, and recovery.
+Deploy and operate the open Auths runtime with durable state, hardened custody, closed gateways, and verifiable recovery.
 
-## Recommended: [Execution lifecycle](/operations/execution-lifecycle)
+## Recommended: [Evaluate locally](/operations/evaluate-locally)
 
-Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.
-
-## Recover
-
-- [Execution lifecycle](/operations/execution-lifecycle) — Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.
-- [Recover and reconcile](/operations/recovery-and-reconciliation) — Resume the same execution identity after uncertain provider outcomes.
+Run the complete production topology locally before choosing infrastructure.
 
 ## Deploy
 
-- [Evaluate the runtime locally](/operations/evaluate-locally) — Exercise the production boundary with development custody and state before deployment.
-- [Deploy the open runtime](/operations/deploy-runtime) — Place the Auths runtime behind TLS with explicit dependency ownership.
+- [Evaluate locally](/operations/evaluate-locally) — Run the complete production topology locally before choosing infrastructure.
+- [Deploy the runtime](/operations/deploy-runtime) — Deploy the runtime as a small HTTPS control boundary around durable state and provider gateways.
+
+## Configure
+
+- [Configure](/operations/configure) — Configure state, custody, trust, profiles, and provider gateways as independent production ports.
 
 ## Observe
 
-- [Observe Auths safely](/operations/observability) — Measure liveness, readiness, dependencies, outcomes, and latency without leaking authority.
+- [Observability](/operations/observability) — Observe runtime health, dependencies, outcomes, latency, recovery, and redaction without leaking authority content.
+
+## Recover
+
+- [Execution lifecycle](/operations/execution-lifecycle) — Choose retry, resume, reconcile, or stop from the durable execution phase.
+- [Recovery and reconciliation](/operations/recovery-and-reconciliation) — Resume and reconcile interrupted execution without blind provider retry.
 
 ## Maintain
 
-- [Back up and restore](/operations/backup-and-restore) — Restore state without reopening replay, budget, use, or recovery windows.
-- [Upgrade and roll back](/operations/upgrade-and-rollback) — Change runtime bytes without splitting semantic, state, or documentation identities.
-- [Retain and disclose receipts](/operations/receipt-retention) — Preserve evidence while minimizing sensitive operational detail.
+- [Backup and restore](/operations/backup-and-restore) — Back up and restore runtime state without losing replay, budget, recovery, or receipt integrity.
+- [Upgrade and rollback](/operations/upgrade-and-rollback) — Upgrade or roll back runtime releases while preserving semantic and state compatibility.
+- [Receipt retention](/operations/receipt-retention) — Retain, disclose, and delete receipt evidence according to integrity and privacy needs.
+- [Security checklist](/operations/security-checklist) — Apply a production security checklist to every Auths boundary.
 
 ## Incident response
 
-- [Incident response runbooks](/operations/incidents) — Stop, preserve evidence, reconcile, recover, and escalate without widening authority.
+- [Incident response](/operations/incidents) — Respond to state loss, signer outage, trust-root error, provider uncertainty, receipt disclosure, and credential compromise.
 
 ## Related topics
 

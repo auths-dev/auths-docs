@@ -37,7 +37,7 @@ Understand proof-carrying, bounded authority before choosing advanced controls.
 
 ## Related topics
 
-- [Production operations](/operations) — Durable state, custody, observability, and recovery.
+- [Production operations](/operations) — Deploy and operate the open Auths runtime with durable state, hardened custody, closed gateways, and verifiable recovery.
 
 _Page identity: auths.page.authority/1 · Product contract: auths.page.authority/1_
 

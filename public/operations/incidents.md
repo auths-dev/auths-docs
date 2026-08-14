@@ -1,10 +1,19 @@
-# Incident response runbooks
+# Incident response
 
-Stop, preserve evidence, reconcile, recover, and escalate without widening authority.
+Respond to state loss, signer outage, trust-root error, provider uncertainty, receipt disclosure, and credential compromise.
 
-## Every runbook has the same safety contract
+## Recommended: [State loss](/operations/incidents/state-loss)
 
-Name ownership and severity, preconditions, required access, safe observations, stop conditions, rollback or resume, reconciliation, evidence retention, and escalation. Never copy credentials or full authority artifacts into an incident ticket.
+Contain and recover from missing, rolled-back, corrupted, or split runtime state.
 
-_Page identity: auths.page.operations.incidents/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+## Incident response
+
+- [State loss](/operations/incidents/state-loss) — Contain and recover from missing, rolled-back, corrupted, or split runtime state.
+- [Signer outage](/operations/incidents/signer-outage) — Operate safely when issuance or receipt custody is unavailable.
+- [Trust-root error](/operations/incidents/trust-root-error) — Contain an incorrect, expired, unavailable, or compromised trust root.
+- [Provider unknown](/operations/incidents/provider-unknown) — Resolve an execution whose provider outcome is unknown without repeating the effect.
+- [Receipt disclosure](/operations/incidents/receipt-disclosure) — Respond to excessive, unauthorized, or leaked receipt disclosure.
+- [Compromised credential](/operations/incidents/compromised-credential) — Contain a compromised signer, provider, operator, or deployment credential.
+
+_Page identity: auths.page.operations.incidents/1 · Product contract: auths.page.operations.incidents/1_
 

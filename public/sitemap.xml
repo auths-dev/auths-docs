@@ -98,6 +98,7 @@
   <url><loc>https://docs.auths.dev/identity-trust/verification-context</loc></url>
   <url><loc>https://docs.auths.dev/operations</loc></url>
   <url><loc>https://docs.auths.dev/operations/backup-and-restore</loc></url>
+  <url><loc>https://docs.auths.dev/operations/configure</loc></url>
   <url><loc>https://docs.auths.dev/operations/configure/custody</loc></url>
   <url><loc>https://docs.auths.dev/operations/configure/durable-state</loc></url>
   <url><loc>https://docs.auths.dev/operations/configure/provider-gateways</loc></url>
@@ -106,9 +107,16 @@
   <url><loc>https://docs.auths.dev/operations/evaluate-locally</loc></url>
   <url><loc>https://docs.auths.dev/operations/execution-lifecycle</loc></url>
   <url><loc>https://docs.auths.dev/operations/incidents</loc></url>
+  <url><loc>https://docs.auths.dev/operations/incidents/compromised-credential</loc></url>
+  <url><loc>https://docs.auths.dev/operations/incidents/provider-unknown</loc></url>
+  <url><loc>https://docs.auths.dev/operations/incidents/receipt-disclosure</loc></url>
+  <url><loc>https://docs.auths.dev/operations/incidents/signer-outage</loc></url>
+  <url><loc>https://docs.auths.dev/operations/incidents/state-loss</loc></url>
+  <url><loc>https://docs.auths.dev/operations/incidents/trust-root-error</loc></url>
   <url><loc>https://docs.auths.dev/operations/observability</loc></url>
   <url><loc>https://docs.auths.dev/operations/receipt-retention</loc></url>
   <url><loc>https://docs.auths.dev/operations/recovery-and-reconciliation</loc></url>
+  <url><loc>https://docs.auths.dev/operations/security-checklist</loc></url>
   <url><loc>https://docs.auths.dev/operations/upgrade-and-rollback</loc></url>
   <url><loc>https://docs.auths.dev/reference</loc></url>
   <url><loc>https://docs.auths.dev/reference/cli</loc></url>

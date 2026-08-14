@@ -1,10 +1,34 @@
-# Back up and restore
+# Backup and restore
 
-Restore state without reopening replay, budget, use, or recovery windows.
+Back up and restore runtime state without losing replay, budget, recovery, or receipt integrity.
 
-## A restore is a semantic exercise
+## Outcome
 
-Quiesce or fence writers, restore an atomic state image, validate monotonic metadata, replay adversarial fixtures, reconcile nonterminal provider observations, and only then return the runtime to readiness.
+A restored environment preserves all committed authority consumption and execution phases.
+
+## Before you begin
+
+Define encrypted backups, retention, restore credentials, recovery-point and recovery-time targets, isolated restore infrastructure, and a procedure that prevents old state from serving concurrent traffic.
+
+## Build the bounded path
+
+Create active, completed, and provider-unknown fixtures; take a backup; restore to isolation; verify counts and commitments; resume the uncertain execution; and prove replay plus budget exhaustion still deny.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.recovery/1`.
+
+## Success means
+
+Restored state produces the same terminal receipts and cannot repeat prior effects.
+
+## Fail closed
+
+Incomplete journals, rolled-back use state, missing receipt bytes, concurrent old and restored writers, or unverifiable backups block promotion.
+
+## Continue
+
+Exercise upgrade and rollback against a restored copy before production rollout.
 
 _Page identity: auths.page.operations.backup/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
