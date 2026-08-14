@@ -253,5 +253,138 @@
     "sections": [
       { "id": "surfaces", "title": "Reference meaning before mechanism", "provenance": "editorial-narrative", "body": ["Begin with the product operation, then descend into its Rust, TypeScript, Python, or Runtime API projection."] }
     ]
+  },
+  {
+    "id": "auths.page.start.choose/1",
+    "path": "/get-started/choose",
+    "kind": "guide",
+    "title": "Choose your Auths path",
+    "description": "Describe the boundary you need and get one deterministic starting recommendation.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "choice", "title": "Choose by effect, not package", "provenance": "editorial-narrative", "body": ["The chooser never accepts credentials or creates authority. It maps deployment, actor, trust, state, custody, and ownership needs to a documented path."] }
+    ]
+  },
+  {
+    "id": "auths.page.start.prerequisites/1",
+    "path": "/get-started/prerequisites",
+    "kind": "guide",
+    "title": "Before you begin",
+    "description": "Prepare only the runtime, trust, state, and custody inputs your chosen path actually needs.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "minimum", "title": "Smallest local path", "provenance": "editorial-narrative", "body": ["Choose Rust, TypeScript, or Python; use development custody and in-memory state; and protect one deterministic local effect."] },
+      { "id": "production", "title": "Production additions", "provenance": "editorial-narrative", "body": ["Add HTTPS, durable replay and recovery state, external custody, explicit trust resolution, observability, and a closed provider gateway only when moving beyond evaluation."] },
+      { "id": "exit", "title": "Know which path you own", "provenance": "editorial-narrative", "body": ["SDK consumers, runtime operators, agent builders, and profile authors have different prerequisites. Do not assemble every extension port for a normal integration."] }
+    ]
+  },
+  {
+    "id": "auths.page.start.local/1",
+    "path": "/get-started/local",
+    "kind": "guide",
+    "title": "Protect one local effect",
+    "description": "Create, execute, and verify one bounded application action in process.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.execute/1", "auths.operation.verify/1"], "scenarios": ["auths.scenario.rest-effect/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "outcome", "title": "Outcome", "provenance": "editorial-narrative", "body": ["One caller can perform one exact route-shaped action once. Replaying it or changing its bytes fails closed."] },
+      { "id": "build", "title": "Build", "provenance": "tested-scenario", "scenario": "auths.scenario.rest-effect/1" },
+      { "id": "proof", "title": "What Auths proved", "provenance": "editorial-narrative", "body": ["The actor held authority for the committed action and the closed gateway returned a bounded outcome. Transport success alone proved nothing."] },
+      { "id": "failure", "title": "Failure path", "provenance": "editorial-narrative", "body": ["Run the same action again to receive a replay denial, then change one application byte to receive a commitment mismatch."] }
+    ]
+  },
+  {
+    "id": "auths.page.start.runtime/1",
+    "path": "/get-started/runtime",
+    "kind": "guide",
+    "title": "Protect a service effect",
+    "description": "Submit exact authority to the open production Runtime API and preserve recovery state.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": ["auths.scenario.rest-effect/1"], "endpoints": ["auths.endpoint.authorities/1", "auths.endpoint.executions/1", "auths.endpoint.execution-resume/1"], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "outcome", "title": "Outcome", "provenance": "editorial-narrative", "body": ["A service accepts a bounded request over HTTPS, reserves it durably, and distinguishes completion from a recoverable or unknown provider outcome."] },
+      { "id": "build", "title": "Build", "provenance": "tested-scenario", "scenario": "auths.scenario.rest-effect/1" },
+      { "id": "boundary", "title": "Production boundary", "provenance": "editorial-narrative", "body": ["The Runtime API requires HTTPS and durable state. Provider credentials stay behind the closed gateway and never enter the caller SDK."] },
+      { "id": "failure", "title": "Failure path", "provenance": "editorial-narrative", "body": ["A provider-unknown outcome requires observation and reconciliation before any retry. Resume the same execution identity rather than creating a fresh request."] }
+    ]
+  },
+  {
+    "id": "auths.page.start.agent/1",
+    "path": "/get-started/agent",
+    "kind": "guide",
+    "title": "Delegate one action to an agent",
+    "description": "Give an agent exact authority for one tool without exposing ambient credentials.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.delegate/1", "auths.operation.execute/1"], "scenarios": ["auths.scenario.delegation/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "outcome", "title": "Outcome", "provenance": "editorial-narrative", "body": ["The agent can invoke one allowed action within its time, use, and delegation bounds. It cannot manufacture wider authority."] },
+      { "id": "build", "title": "Build", "provenance": "tested-scenario", "scenario": "auths.scenario.delegation/1" },
+      { "id": "boundary", "title": "Agent boundary", "provenance": "editorial-narrative", "body": ["The agent proposes or presents authority. A closed application gateway verifies and performs the effect."] },
+      { "id": "failure", "title": "Failure path", "provenance": "editorial-narrative", "body": ["Increase the child action set or use count and observe delegation fail before execution."] }
+    ]
+  },
+  {
+    "id": "auths.page.start.cross-company/1",
+    "path": "/get-started/cross-company",
+    "kind": "guide",
+    "title": "Authorize across companies",
+    "description": "Delegate one bounded operation across independent identity and cloud boundaries.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.delegate/1", "auths.operation.execute/1", "auths.operation.verify/1"], "scenarios": ["auths.scenario.delegation/1", "auths.scenario.receipt-verification/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "outcome", "title": "Outcome", "provenance": "editorial-narrative", "body": ["One organization authorizes an external actor to perform a precise operation without sharing a root identity provider or provider credential."] },
+      { "id": "delegate", "title": "Delegate", "provenance": "tested-scenario", "scenario": "auths.scenario.delegation/1" },
+      { "id": "verify", "title": "Verify the evidence", "provenance": "tested-scenario", "scenario": "auths.scenario.receipt-verification/1" },
+      { "id": "failure", "title": "Failure path", "provenance": "editorial-narrative", "body": ["Identity federation, delivery, or approval cannot substitute for exact authority. A changed plan or widened delegation is rejected."] }
+    ]
+  },
+  {
+    "id": "auths.page.start.verify/1",
+    "path": "/get-started/verify",
+    "kind": "guide",
+    "title": "Verify without executing",
+    "description": "Check authority or a receipt locally without provider access or lifecycle mutation.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": ["auths.scenario.receipt-verification/1"], "endpoints": ["auths.endpoint.receipt-summary/1"], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "outcome", "title": "Outcome", "provenance": "editorial-narrative", "body": ["A verifier confirms portable evidence and produces an inert decision or bounded receipt view without gaining an executable command."] },
+      { "id": "build", "title": "Build", "provenance": "tested-scenario", "scenario": "auths.scenario.receipt-verification/1" },
+      { "id": "privacy", "title": "Disclosure boundary", "provenance": "editorial-narrative", "body": ["Unauthorized viewers receive an opaque result. Summary and full views require the appropriate disclosure authority."] },
+      { "id": "failure", "title": "Failure path", "provenance": "editorial-narrative", "body": ["Tampered bytes, an unknown signer, or missing trust evidence remain rejected or indeterminate; verification never performs the underlying effect."] }
+    ]
+  },
+  {
+    "id": "auths.page.start.evaluate/1",
+    "path": "/get-started/evaluate",
+    "kind": "guide",
+    "title": "Evaluate Auths",
+    "description": "Run deterministic success and failure fixtures before choosing an integration.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.delegate/1", "auths.operation.execute/1", "auths.operation.verify/1"], "scenarios": ["auths.scenario.rest-effect/1", "auths.scenario.delegation/1", "auths.scenario.receipt-verification/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "goal", "title": "Prove the boundaries first", "provenance": "editorial-narrative", "body": ["Run the same semantic cases in Rust, TypeScript, and Python and compare normalized outcomes rather than trusting screenshots."] },
+      { "id": "effect", "title": "Exact effect", "provenance": "tested-scenario", "scenario": "auths.scenario.rest-effect/1" },
+      { "id": "delegation", "title": "Attenuation", "provenance": "tested-scenario", "scenario": "auths.scenario.delegation/1" },
+      { "id": "receipt", "title": "Receipt verification", "provenance": "tested-scenario", "scenario": "auths.scenario.receipt-verification/1" },
+      { "id": "decision", "title": "Choose after the evidence", "provenance": "editorial-narrative", "body": ["Adopt the local SDK, production runtime, agent, or verification-only path only after the failure behavior matches your application needs."] }
+    ]
   }
 ]

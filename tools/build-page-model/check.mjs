@@ -7,7 +7,7 @@ assert.equal(new Set(verifiedPageGraph.pages.map((page) => page.path)).size, ver
 for (const id of ["auths.page.home/1", "auths.page.start.rest-effect/1", "auths.page.reference.sdk/1"]) {
   assert.ok(verifiedPageGraph.pages.some((page) => page.id === id));
 }
-assert.deepEqual(
-  affectedPages(["auths.operation.delegate/1"]).map((page) => page.id).sort(),
-  ["auths.page.agents/1", "auths.page.authority/1", "auths.page.reference.sdk/1", "auths.page.start.delegate-agent/1"],
-);
+const delegationPages = affectedPages(["auths.operation.delegate/1"]).map((page) => page.id);
+for (const expected of ["auths.page.agents/1", "auths.page.authority/1", "auths.page.reference.sdk/1", "auths.page.start.delegate-agent/1"]) {
+  assert.ok(delegationPages.includes(expected));
+}

@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { ContentSection as ContentSectionModel } from "../../../schemas/content";
+import { TestedExample } from "../TestedExample";
 
 const labels = {
   "editorial-narrative": "Editorial",
@@ -7,15 +9,20 @@ const labels = {
 } as const;
 
 export function ContentSection({ section }: { section: ContentSectionModel }) {
+  const scenarioRoutes: Record<string, string> = {
+    "auths.scenario.rest-effect/1": "/guides/protect-rest-effect",
+    "auths.scenario.delegation/1": "/start/delegate-agent",
+    "auths.scenario.receipt-verification/1": "/start/verify-receipt",
+  };
   return (
-    <section data-provenance={section.provenance} id={section.id}>
+    <section className="editorial-section" data-provenance={section.provenance} id={section.id}>
       <div className="content-provenance" title={`Content provenance: ${labels[section.provenance]}`}>
         {labels[section.provenance]}
       </div>
       <h2>{section.title}</h2>
       {section.provenance === "editorial-narrative" && section.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      {section.provenance === "generated-fact" && <p><code>{section.fact}</code></p>}
-      {section.provenance === "tested-scenario" && <p><code>{section.scenario}</code>{section.step ? ` · ${section.step}` : ""}</p>}
+      {section.provenance === "generated-fact" && <div className="generated-fact-reference"><code>{section.fact}</code><span>Resolved from the selected Auths release</span></div>}
+      {section.provenance === "tested-scenario" && <TestedExample scenario={section.scenario as `auths.scenario.${string}/${number}`}><p>This step is backed by installed Rust, TypeScript, and Python consumers with a normalized outcome.</p><Link className="text-link" href={scenarioRoutes[section.scenario] ?? "/developers"}>Open the tested scenario <span aria-hidden="true">→</span></Link></TestedExample>}
     </section>
   );
 }

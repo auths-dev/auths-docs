@@ -2,17 +2,17 @@
   {
     "page": "auths.page.start/1",
     "eyebrow": "Get started",
-    "recommendation": { "target": "auths.page.start.rest-effect/1", "label": "Protect one REST effect", "description": "Create exact authority, execute once, and see replay fail closed." },
+    "recommendation": { "target": "auths.page.start.choose/1", "label": "Choose your Auths path", "description": "Describe the effect and operating boundary, then follow one deterministic recommendation." },
     "groups": [
       { "title": "Choose a first outcome", "cards": [
-        { "target": "auths.page.start.rest-effect/1", "title": "Protect an application effect", "description": "The shortest path from installation to a verified receipt." },
-        { "target": "auths.page.start.delegate-agent/1", "title": "Delegate to an agent", "description": "Pass on narrower authority without ambient credentials." },
-        { "target": "auths.page.start.verify-receipt/1", "title": "Verify evidence", "description": "Inspect a bounded receipt without performing an effect." }
+        { "target": "auths.page.start.local/1", "title": "Protect an application effect", "description": "The shortest path from installation to a verified receipt." },
+        { "target": "auths.page.start.agent/1", "title": "Delegate to an agent", "description": "Pass on narrower authority without ambient credentials." },
+        { "target": "auths.page.start.verify/1", "title": "Verify evidence", "description": "Inspect a bounded receipt without performing an effect." }
       ] },
       { "title": "Understand your options", "cards": [
-        { "target": "auths.page.identity-trust/1", "title": "Bring identity and trust", "description": "Keep your identity provider, key suite, and resolver choices." },
-        { "target": "auths.page.authority/1", "title": "Understand authority", "description": "Learn what becomes exact, bounded, and delegable." },
-        { "target": "auths.page.developers/1", "title": "Choose an SDK or runtime", "description": "Find Rust, TypeScript, Python, and the Runtime API." }
+        { "target": "auths.page.start.prerequisites/1", "title": "Check prerequisites", "description": "Prepare only what your integration path needs." },
+        { "target": "auths.page.start.cross-company/1", "title": "Cross company boundaries", "description": "Keep independent identity and cloud systems." },
+        { "target": "auths.page.start.evaluate/1", "title": "Evaluate with fixtures", "description": "Compare deterministic success and failure outcomes." }
       ] }
     ]
   },

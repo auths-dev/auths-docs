@@ -68,6 +68,12 @@ export function contentPageByPath(path: string): AuthoredPageSource {
   return page;
 }
 
+export function contentPageById(id: string): AuthoredPageSource {
+  const page = verifiedPageGraph.pages.find((candidate) => candidate.id === id);
+  if (!page) throw new TypeError(`unknown content page ${id}`);
+  return page;
+}
+
 export function affectedPages(semanticIdentities: readonly string[]): readonly AuthoredPageSource[] {
   const changed = new Set(semanticIdentities);
   return verifiedPageGraph.pages.filter((page) => [

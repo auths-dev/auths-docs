@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import path from "node:path";
 import { pageById } from "../../app/lib/page-graph.ts";
+import { verifiedPageGraph } from "../../app/lib/content-graph.ts";
 import { topicLandings } from "../../app/lib/topic-landings.ts";
 
 const root = path.resolve(new URL("../..", import.meta.url).pathname);
@@ -16,4 +17,8 @@ for (const landing of topicLandings) {
   const page = pageById(landing.page);
   const markdown = await readFile(path.join(root, "public", `${page.path.slice(1)}.md`), "utf8");
   assert.match(markdown, new RegExp(`^# ${page.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "m"));
+}
+for (const page of verifiedPageGraph.pages.filter((page) => page.path.startsWith("/get-started/"))) {
+  const markdown = await readFile(path.join(root, "public", `${page.path.slice(1)}.md`), "utf8");
+  assert.ok(markdown.includes(page.id));
 }

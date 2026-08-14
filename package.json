@@ -6,7 +6,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "prebuild": "npm run docs:render-topic-landings",
+    "prebuild": "npm run docs:render-topic-landings && npm run docs:render-editorial-pages",
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
     "build": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
@@ -15,6 +15,7 @@
     "lint:bash": "node tools/lint-content/bash-snippets.mjs",
     "lint:ownership": "node --experimental-strip-types tools/lint-content/ownership.mjs",
     "docs:render-topic-landings": "node --experimental-strip-types tools/render-markdown/generate-topic-landings.mjs",
+    "docs:render-editorial-pages": "node --experimental-strip-types tools/render-markdown/generate-editorial-pages.mjs",
     "typecheck": "tsc --noEmit",
     "test:contract": "node tools/fetch-release/verify-bundle.mjs && node --experimental-strip-types tools/build-page-model/check.mjs && node tools/qualify-examples/check.mjs && node tools/build-reference/check.mjs && node tools/render-markdown/check.mjs && node tools/release/check.mjs",
     "qualify": "npm run typecheck && npm run lint && npm run lint:bash && npm run lint:ownership && npm run test:contract && npm test"
