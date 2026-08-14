@@ -14,6 +14,9 @@ export function SiteFooter() {
         </div>
         <div className="footer-links">
           <Link href="/guides/protect-rest-effect">Quickstart</Link>
+          <Link href="/integrations">Integrations</Link>
+          <Link href="/operations">Operations</Link>
+          <Link href="/assurance">Assurance</Link>
           <a href="https://github.com/auths-dev/auths-proof">GitHub</a>
           <span>Apache-2.0 / MIT</span>
         </div>

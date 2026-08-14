@@ -560,6 +560,88 @@ pre {
   .runtime-endpoint-code { position: static; }
 }
 
+.trust-flow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 18px;
+}
+
+.trust-flow span {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  padding: 7px 11px;
+}
+
+.trust-flow i {
+  color: var(--ink-faint);
+  font-style: normal;
+}
+
+.composition-table {
+  border-top: 1px solid var(--line-strong);
+  border-collapse: collapse;
+  margin-top: 46px;
+  width: 100%;
+}
+
+.composition-table tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.composition-table td,
+.composition-table th {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 17px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.composition-table td {
+  color: var(--ink-soft);
+}
+
+.assurance-list {
+  border-top: 1px solid var(--line);
+  margin-top: 44px;
+}
+
+.assurance-list section {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 42px 1fr;
+  padding: 22px 0;
+}
+
+.assurance-list section > span {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.assurance-list h2 {
+  font-size: 21px;
+  margin: 0 0 4px;
+}
+
+.assurance-list p {
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .composition-table td,
+  .composition-table th { display: block; padding: 5px 8px; }
+  .composition-table tr { display: block; padding: 12px 0; }
+  .composition-table thead { display: none; }
+}
+
 .hero {
   align-items: center;
   display: grid;

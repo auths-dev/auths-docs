@@ -10,6 +10,9 @@ const rawPages = [
   { id: "auths.page.concepts.five-nouns/1", path: "/concepts", kind: "architecture", title: "Five nouns", description: "Actor, action, authority, outcome, and receipt.", operations: [], scenarios: [] },
   { id: "auths.page.architecture.system-map/1", path: "/architecture", kind: "architecture", title: "System map", description: "The native waist, replaceable adapters, and closed gateways.", operations: [], scenarios: [] },
   { id: "auths.page.operations.runtime/1", path: "/operations", kind: "operations", title: "Production operations", description: "Durable state, custody, observability, and recovery.", operations: [], scenarios: [] },
+  { id: "auths.page.architecture.trust-boundaries/1", path: "/architecture/trust-boundaries", kind: "architecture", title: "Trust boundaries", description: "Authorization before provider entry.", operations: [], scenarios: [] },
+  { id: "auths.page.integrations.composition/1", path: "/integrations", kind: "integration", title: "Integrations", description: "Compose Auths with identity, policy, cloud, and capability systems.", operations: [], scenarios: [] },
+  { id: "auths.page.assurance.evidence/1", path: "/assurance", kind: "assurance", title: "Assurance", description: "Claims linked to bounded evidence and limitations.", operations: [], scenarios: [] },
 ] as const;
 
 export const pages: readonly PageModel[] = Object.freeze(rawPages.map(parsePageModel));
