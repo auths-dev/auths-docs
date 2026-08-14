@@ -39,4 +39,7 @@ test("renders the MDX technical guide with all language sources", async () => {
   assert.match(html, /python -m pip install auths/);
   assert.match(html, /Outcome unknown/);
   assert.match(html, /One semantic core/);
+  assert.match(html, /Copy for LLM/);
+  assert.match(html, /View as Markdown/);
+  assert.match(html, /Collapse documentation navigation/);
 });
