@@ -161,6 +161,49 @@ pre {
   color: var(--forest);
 }
 
+.header-more {
+  position: relative;
+}
+
+.header-more summary {
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 520;
+  list-style: none;
+}
+
+.header-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.header-more summary::after {
+  content: "⌄";
+  margin-left: 5px;
+}
+
+.header-more[open] > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  left: -12px;
+  min-width: 150px;
+  padding: 7px;
+  position: absolute;
+  top: 30px;
+}
+
+.header-more > div a {
+  border-radius: 5px;
+  padding: 6px 8px;
+}
+
+.header-more > div a:hover {
+  background: var(--paper-deep);
+}
+
 .nav-muted {
   opacity: 0.5;
 }
@@ -2277,7 +2320,7 @@ pre {
   width: 100%;
 }
 
-.sdk-reference-nav > p {
+.reference-nav-group > p {
   color: var(--ink-faint);
   font-family: var(--font-mono);
   font-size: 9.5px;
@@ -2285,8 +2328,8 @@ pre {
   margin: 22px 9px 7px;
 }
 
-.sdk-reference-nav > a,
-.sdk-reference-nav > span {
+.reference-nav-group > a,
+.reference-nav-group > span {
   border-radius: 6px;
   color: var(--ink-faint);
   font-size: 13px;
@@ -2294,14 +2337,28 @@ pre {
   padding: 7px 9px;
 }
 
-.sdk-reference-nav > a:hover {
+.reference-nav-group > a:hover {
   color: var(--forest);
 }
 
-.sdk-reference-nav > a.active {
+.reference-nav-group > a.active {
   background: #e0e9e3;
   color: var(--forest);
   font-weight: 650;
+}
+
+.reference-nav-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.reference-nav-group > a > span {
+  color: #28745d;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  margin-right: 7px;
+  width: 32px;
 }
 
 .sdk-reference-main {
@@ -2408,6 +2465,50 @@ pre {
 .sdk-operation code {
   color: var(--ink-faint);
   text-transform: none;
+}
+
+.runtime-operation span {
+  background: #28745d;
+}
+
+.runtime-endpoint-metadata {
+  border-top: 1px solid var(--line);
+  margin: 42px 0 0;
+}
+
+.runtime-endpoint-metadata > div {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 120px minmax(0, 1fr);
+  padding: 14px 0;
+}
+
+.runtime-endpoint-metadata dt {
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.runtime-endpoint-metadata dd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.runtime-contract-note {
+  background: #e6eee9;
+  border: 1px solid #cbd8d0;
+  border-radius: 8px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 20px;
+}
+
+.runtime-contract-note > p:last-child {
+  margin-bottom: 0;
 }
 
 .sdk-parameters {

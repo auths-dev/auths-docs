@@ -14,9 +14,15 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
         </Link>
         <nav className="header-nav" aria-label="Primary navigation">
           <Link href="/guides/protect-rest-effect">Start</Link>
-          <Link href="/reference/sdk">SDK</Link>
+          <Link href="/reference/sdk">SDKs</Link>
+          <Link href="/reference/runtime-api">Runtime API</Link>
           <Link href="/concepts">Concepts</Link>
           <Link href="/architecture">Architecture</Link>
+          <Link href="/operations">Operations</Link>
+          <details className="header-more">
+            <summary>More</summary>
+            <div><Link href="/integrations">Integrations</Link><Link href="/assurance">Assurance</Link></div>
+          </details>
         </nav>
         <div className="header-search">
           <SearchDialog />

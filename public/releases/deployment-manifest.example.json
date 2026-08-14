@@ -1,0 +1,11 @@
+{
+  "schema": "auths.docs.deployment/1",
+  "productCommit": "0000000000000000000000000000000000000000",
+  "docsCommit": "0000000000000000000000000000000000000000",
+  "contractDigest": "45d10ec5590a27c699d861aeed78f6fa838093558701992902e9ebd2480f8f26",
+  "bundleDigest": "45d10ec5590a27c699d861aeed78f6fa838093558701992902e9ebd2480f8f26",
+  "staticOutputDigest": "45d10ec5590a27c699d861aeed78f6fa838093558701992902e9ebd2480f8f26",
+  "target": "local-qualified-static",
+  "promotedAt": "2026-08-14T00:00:00Z",
+  "priorDeploymentDigest": null
+}

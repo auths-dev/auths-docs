@@ -1,2 +1,2 @@
-let child = auths.delegate(mcp::allow_tools(["incident.read"])).await?;
-assert!(child.authority().is_no_broader_than(auths.authority()));
+let child = auths_author::plan_child_grant(parent.statement(), narrower_request)?;
+assert!(child.diff().removed_permissions() > 0);

@@ -1,2 +1,2 @@
-let result = auths_sdk::verify::verify_receipt(&receipt_bytes, &verification_input)?;
-assert!(result.is_authorized());
+let receipt = auths_receipts::decode_attested_execution(&receipt_bytes)?;
+assert_eq!(receipt.receipt().outcome(), expected_outcome);

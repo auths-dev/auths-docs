@@ -1,43 +1,8 @@
-# Create exact authority
+# Open an Auths session
 
-Create bounded authority for one actor and one exact effect. The operation, resource, constraints, expiry, and use count become part of the signed commitment.
+Start from explicit authority and an explicit integration. TypeScript uses
+`development.createAuths`; Python uses `development.create_auths`. Rust exposes
+the native authoring and `Verifier` components beneath the product session.
 
-## Parameters
-
-- `actor` — required `Identity`; the person or agent receiving authority.
-- `action` — required `Action`; the exact application effect that may occur.
-- `uses` — optional positive integer; maximum successful executions. Defaults to one.
-- `expiresIn` — optional duration; how long the authority remains eligible.
-
-## Rust
-
-```rust
-let authority = auths.create(CreateAuthority {
-    actor,
-    action,
-    uses: 1,
-    expires_in: Duration::from_secs(600),
-})?;
-```
-
-## TypeScript
-
-```typescript
-const authority = await auths.create({
-  actor,
-  action,
-  uses: 1,
-  expiresIn: "10m",
-});
-```
-
-## Python
-
-```python
-authority = auths.create(
-    actor=actor,
-    action=action,
-    uses=1,
-    expires_in="10m",
-)
-```
+The development integration uses ephemeral custody and in-memory state. A
+production composition must supply qualified custody, trust, and durable state.

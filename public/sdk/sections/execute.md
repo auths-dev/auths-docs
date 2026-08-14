@@ -1,41 +1,8 @@
 # Execute through a closed gateway
 
-Authorize the exact command, reserve its bounded use, and submit it through an application-owned gateway. The result preserves denied, indeterminate, recoverable, and completed outcomes.
+TypeScript and Python use `Auths.execute` with exactly one profile action or
+ordered plan plus its closed provider. Rust runtimes implement the typed
+`ProofExchangeService` boundary. Provider credentials remain unreachable until
+native authorization and durable reservation succeed.
 
-## Parameters
-
-- `authority` — required `Authority`; authority covering the exact command.
-- `action` — required `Action`; the effect requested from the gateway.
-- `gateway` — required `Gateway`; application-owned access to provider credentials.
-- `idempotencyKey` — optional string; stable key for safe observation and resume.
-
-## Rust
-
-```rust
-let outcome = auths
-    .execute(authority, action, gateway)
-    .idempotency_key("incident-842:restart:1")
-    .await?;
-```
-
-## TypeScript
-
-```typescript
-const outcome = await auths.execute({
-  authority,
-  action,
-  gateway,
-  idempotencyKey: "incident-842:restart:1",
-});
-```
-
-## Python
-
-```python
-outcome = await auths.execute(
-    authority=authority,
-    action=action,
-    gateway=gateway,
-    idempotency_key="incident-842:restart:1",
-)
-```
+The result preserves completed, denied, indeterminate, and recoverable states.

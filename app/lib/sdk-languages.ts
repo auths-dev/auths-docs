@@ -1,15 +1,26 @@
+import { parseBashSnippet, type BashSnippet } from "./bash-snippets";
+
 export type SdkLanguage = "rust" | "typescript" | "python";
 
 export type SdkLibrary = {
   language: SdkLanguage;
   label: string;
-  install: string;
+  install: BashSnippet;
+};
+
+export const sdkInstallCommands: Readonly<Record<SdkLanguage, BashSnippet>> = {
+  rust: parseBashSnippet(`# Install the Rust SDK
+cargo add auths-sdk`),
+  typescript: parseBashSnippet(`# Install the TypeScript SDK
+npm install @auths-dev/sdk`),
+  python: parseBashSnippet(`# Install the Python SDK
+python -m pip install auths`),
 };
 
 export const sdkLibraries: SdkLibrary[] = [
-  { language: "rust", label: "Rust", install: "cargo add auths-sdk" },
-  { language: "typescript", label: "TypeScript", install: "npm install @auths-dev/sdk" },
-  { language: "python", label: "Python", install: "python -m pip install auths" },
+  { language: "rust", label: "Rust", install: sdkInstallCommands.rust },
+  { language: "typescript", label: "TypeScript", install: sdkInstallCommands.typescript },
+  { language: "python", label: "Python", install: sdkInstallCommands.python },
 ];
 
 export const sdkLanguageStorageKey = "auths-docs-language";

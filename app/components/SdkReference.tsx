@@ -5,10 +5,11 @@ import {
   isSdkLanguage,
   sdkLanguageEvent,
   sdkLanguageStorageKey,
-  sdkLibraries,
+  sdkInstallCommands,
   type SdkLanguage,
 } from "../lib/sdk-languages";
 import { PageActions } from "./PageActions";
+import { ReferenceShell, type ReferenceNavGroup } from "./ReferenceShell";
 import { SdkCodeExample } from "./SdkCodeExample";
 import { TestedExample } from "./TestedExample";
 import { SectionActions } from "./SectionActions";
@@ -26,6 +27,7 @@ type ReferenceSection = {
   operation: string;
   title: string;
   description: string;
+  symbols: Record<SdkLanguage, string>;
   parameters: Parameter[];
   examples: Record<SdkLanguage, string>;
   result: string;
@@ -35,42 +37,47 @@ type ReferenceSection = {
 const sections: ReferenceSection[] = [
   {
     id: "create",
-    navLabel: "Create authority",
+    navLabel: "Open a session",
     operation: "create",
-    title: "Create exact authority",
+    title: "Open an Auths session",
     description:
-      "Create bounded authority for one actor and one exact effect. The operation, resource, constraints, expiry, and use count become part of the signed commitment.",
+      "Start from explicit authority and an explicit integration. TypeScript and Python expose the product session; Rust exposes the native authoring and verifier components beneath that boundary.",
+    symbols: {
+      rust: "TrustedContextBuilder::new",
+      typescript: "development.createAuths",
+      python: "development.create_auths",
+    },
     parameters: [
-      { name: "actor", requirement: "required", type: "Identity", description: "The person or agent receiving authority." },
-      { name: "action", requirement: "required", type: "Action", description: "The exact application effect that may occur." },
-      { name: "uses", requirement: "optional", type: "positive integer", description: "Maximum successful executions. Defaults to one." },
-      { name: "expiresIn", requirement: "optional", type: "duration", description: "How long the authority remains eligible." },
+      { name: "authority", requirement: "required", type: "profile authority", description: "The exact profile-owned boundary the session may exercise." },
+      { name: "integration", requirement: "required", type: "development | production", description: "The explicit runtime, custody, state, and trust composition." },
     ],
     examples: {
-      rust: `let authority = auths.create(CreateAuthority {
-    actor,
-    action,
-    uses: 1,
-    expires_in: Duration::from_secs(600),
-})?;`,
-      typescript: `const authority = await auths.create({
-  actor,
-  action,
-  uses: 1,
-  expiresIn: "10m",
+      rust: `let context = TrustedContextBuilder::new(
+    configuration,
+    composition,
+    trust_anchors,
+    assurance_policy,
+)?.build()?;
+
+let verifier = Verifier::self_contained(context)?;`,
+      typescript: `import { development } from "@auths-dev/sdk/integrations";
+import { mcp } from "@auths-dev/sdk/profiles";
+
+await using auths = await development.createAuths({
+  authority: mcp.allowTools(["publish_report"]),
 });`,
-      python: `authority = auths.create(
-    actor=actor,
-    action=action,
-    uses=1,
-    expires_in="10m",
-)`,
+      python: `from auths.integrations import development
+from auths.profiles import mcp
+
+async with development.create_auths(
+    authority=mcp.allow_tools(["publish_report"]),
+) as auths:
+    ...`,
     },
     result: `{
-  "kind": "authority",
-  "uses": 1,
-  "expiresAt": "2026-08-14T17:40:00Z",
-  "commitment": "32a681d1…81ce"
+  "kind": "session",
+  "profile": "auths.mcp/1",
+  "authority": "publish_report"
 }`,
     scenario: "auths.scenario.rest-effect/1",
   },
@@ -81,29 +88,30 @@ const sections: ReferenceSection[] = [
     title: "Delegate narrower authority",
     description:
       "Pass a strict subset of authority to another actor. A delegate can receive fewer uses, an earlier expiry, or a narrower action—but never more power than its parent grants.",
+    symbols: {
+      rust: "auths_author::plan_child_grant",
+      typescript: "Auths.delegate",
+      python: "Auths.delegate",
+    },
     parameters: [
       { name: "authority", requirement: "required", type: "Authority", description: "The parent authority being attenuated." },
-      { name: "to", requirement: "required", type: "Identity", description: "The person or agent receiving the child authority." },
-      { name: "action", requirement: "optional", type: "Action", description: "A narrower action within the parent boundary." },
-      { name: "uses", requirement: "optional", type: "positive integer", description: "A use count no greater than the parent remainder." },
+      { name: "name", requirement: "optional", type: "string", description: "A bounded label for the delegated agent." },
+      { name: "expires", requirement: "optional", type: "duration", description: "An expiry no later than the parent authority." },
     ],
     examples: {
-      rust: `let child = auths.delegate(&authority, DelegateAuthority {
-    to: remediation_agent,
-    action: restart_service,
-    uses: 1,
-})?;`,
-      typescript: `const child = await auths.delegate({
-  authority,
-  to: remediationAgent,
-  action: restartService,
-  uses: 1,
+      rust: `let child = plan_child_grant(
+    parent.statement(),
+    narrower_request,
+)?;`,
+      typescript: `await using agent = await auths.delegate({
+  authority: mcp.allowTools(["publish_report"]),
+  name: "report-agent",
+  expiresInSeconds: 300,
 });`,
-      python: `child = auths.delegate(
-    authority=authority,
-    to=remediation_agent,
-    action=restart_service,
-    uses=1,
+      python: `agent = await auths.delegate(
+    authority=mcp.allow_tools(["publish_report"]),
+    name="report-agent",
+    expires_in_seconds=300,
 )`,
     },
     result: `{
@@ -122,28 +130,35 @@ const sections: ReferenceSection[] = [
     title: "Execute through a closed gateway",
     description:
       "Authorize the exact command, reserve its bounded use, and submit it through an application-owned gateway. The result preserves denied, indeterminate, recoverable, and completed outcomes.",
+    symbols: {
+      rust: "ProofExchangeService::submit_action",
+      typescript: "Auths.execute",
+      python: "Auths.execute",
+    },
     parameters: [
-      { name: "authority", requirement: "required", type: "Authority", description: "Authority that covers the exact command." },
       { name: "action", requirement: "required", type: "Action", description: "The effect requested from the gateway." },
-      { name: "gateway", requirement: "required", type: "Gateway", description: "Application-owned access to provider credentials." },
-      { name: "idempotencyKey", requirement: "optional", type: "string", description: "Stable key for safe observation and resume." },
+      { name: "provider", requirement: "required", type: "closed provider", description: "Application-owned access to provider credentials." },
+      { name: "requestId", requirement: "optional", type: "string", description: "Stable identity for observation, exact replay, and resume." },
     ],
     examples: {
-      rust: `let outcome = auths
-    .execute(authority, action, gateway)
-    .idempotency_key("incident-842:restart:1")
+      rust: `let outcome = service
+    .submit_action(&peer, submission)
     .await?;`,
       typescript: `const outcome = await auths.execute({
-  authority,
-  action,
-  gateway,
-  idempotencyKey: "incident-842:restart:1",
+  action: mcp.callTool({
+    name: "publish_report",
+    arguments: { report: "weekly" },
+  }),
+  provider,
+  requestId: "report:weekly:1",
 });`,
       python: `outcome = await auths.execute(
-    authority=authority,
-    action=action,
-    gateway=gateway,
-    idempotency_key="incident-842:restart:1",
+    action=mcp.call_tool(
+        name="publish_report",
+        arguments={"report": "weekly"},
+    ),
+    provider=provider,
+    request_id="report:weekly:1",
 )`,
     },
     result: `{
@@ -155,52 +170,111 @@ const sections: ReferenceSection[] = [
     scenario: "auths.scenario.rest-effect/1",
   },
   {
+    id: "resume",
+    navLabel: "Resume an execution",
+    operation: "resume",
+    title: "Resume without repeating the effect",
+    description:
+      "Continue the exact recoverable execution represented by an SDK-minted reference. Resume preserves the original authority, command, reservation, and provider observation.",
+    symbols: {
+      rust: "McpSession::resume",
+      typescript: "Auths.resume",
+      python: "Auths.resume",
+    },
+    parameters: [
+      { name: "reference", requirement: "required", type: "ExecutionReference", description: "Opaque reference minted for the original recoverable execution." },
+      { name: "provider", requirement: "required", type: "closed provider", description: "The same closed provider boundary used by the original execution." },
+    ],
+    examples: {
+      rust: `let outcome = session.resume(
+    reference,
+    state,
+    provider,
+).await?;`,
+      typescript: `const outcome = await auths.resume({
+  reference,
+  provider,
+});`,
+      python: `outcome = await auths.resume(
+    reference=reference,
+    provider=provider,
+)`,
+    },
+    result: `{
+  "kind": "completed",
+  "receiptId": "rcpt_018f2e",
+  "resumed": true
+}`,
+    scenario: "auths.scenario.rest-effect/1",
+  },
+  {
     id: "verify",
-    navLabel: "Verify a receipt",
+    navLabel: "Verify authority",
     operation: "verify",
     title: "Verify the proof locally",
     description:
-      "Verify a receipt without executing an effect or trusting transport success. The default projection is bounded and inert: it answers what was authorized and what outcome was observed.",
+      "Verify a proof, canonical action, and explicit trust context without executing an effect or treating transport success as authority.",
+    symbols: {
+      rust: "Verifier::verify",
+      typescript: "loadVerifier",
+      python: "auths.verify.verify",
+    },
     parameters: [
-      { name: "receipt", requirement: "required", type: "Receipt", description: "The signed decision or execution receipt." },
-      { name: "trust", requirement: "required", type: "TrustContext", description: "Accepted verification material and identity evidence." },
-      { name: "disclosure", requirement: "optional", type: "summary | full", description: "Authorized projection returned to the caller." },
+      { name: "proof", requirement: "required", type: "Proof", description: "The signed authority proof to evaluate." },
+      { name: "action", requirement: "required", type: "Action", description: "The exact canonical operation and resource requested." },
+      { name: "context", requirement: "required", type: "TrustedContext", description: "Accepted roots, verification material, and identity evidence." },
     ],
     examples: {
-      rust: `let proof = auths.verify(receipt, trust)?
-    .disclose(Disclosure::Summary)?;
+      rust: `let result = verifier.verify(
+    &proof,
+    &canonical_action,
+    &request,
+    &profile,
+)?;`,
+      typescript: `import { loadVerifier } from "@auths-dev/sdk/verify";
 
-assert_eq!(proof.outcome(), Outcome::Completed);`,
-      typescript: `const proof = auths.verify({ receipt, trust })
-  .disclose("summary");
+const verifier = await loadVerifier();
+const result = verifier.verify(proof, action, context);`,
+      python: `from auths.verify import verify
 
-assert.equal(proof.outcome, "completed");`,
-      python: `proof = auths.verify(receipt=receipt, trust=trust) \\
-    .disclose("summary")
-
-assert proof.outcome == "completed"`,
+result = verify(proof, action, context)`,
     },
     result: `{
-  "authorized": true,
-  "outcome": "completed",
-  "actor": "remediation-agent",
-  "effect": "one exact action",
-  "receiptId": "rcpt_018f2e"
+  "kind": "authorized",
+  "profile": "auths.mcp/1",
+  "command": "publish_report"
 }`,
     scenario: "auths.scenario.receipt-verification/1",
   },
 ];
 
-const installExamples = Object.fromEntries(
-  sdkLibraries.map((library) => [library.language, library.install]),
-) as Record<SdkLanguage, string>;
+const installExamples: Record<SdkLanguage, string> = sdkInstallCommands;
+
+const navigationGroups: readonly ReferenceNavGroup[] = [
+  {
+    label: "OVERVIEW",
+    items: [
+      { id: "introduction", label: "Introduction" },
+      { label: "Errors" },
+      { label: "Outcomes" },
+    ],
+  },
+  {
+    label: "AUTHORITY",
+    items: sections.slice(0, 2).map((section) => ({ id: section.id, label: section.navLabel })),
+  },
+  {
+    label: "EXECUTION",
+    items: sections.slice(2, 4).map((section) => ({ id: section.id, label: section.navLabel })),
+  },
+  {
+    label: "VERIFICATION",
+    items: sections.slice(4).map((section) => ({ id: section.id, label: section.navLabel })),
+  },
+];
 
 export function SdkReference() {
   const [language, setLanguage] = useState<SdkLanguage>("typescript");
-  const [activeSection, setActiveSection] = useState("introduction");
-  const [navCollapsed, setNavCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [query, setQuery] = useState("");
 
   useEffect(() => {
     const stored = window.localStorage.getItem(sdkLanguageStorageKey);
@@ -215,97 +289,20 @@ export function SdkReference() {
     };
   }, []);
 
-  useEffect(() => {
-    const observed = Array.from(document.querySelectorAll<HTMLElement>("[data-sdk-section]"));
-    const updateActiveSection = () => {
-      const current = observed.reduce(
-        (active, section) => section.getBoundingClientRect().top <= 220 ? section.id : active,
-        observed[0]?.id ?? "introduction",
-      );
-      setActiveSection(current);
-    };
-    updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    return () => window.removeEventListener("scroll", updateActiveSection);
-  }, []);
-
   function chooseLanguage(next: SdkLanguage) {
     setLanguage(next);
     window.localStorage.setItem(sdkLanguageStorageKey, next);
     window.dispatchEvent(new CustomEvent(sdkLanguageEvent, { detail: next }));
   }
 
-  const matches = (label: string) => label.toLowerCase().includes(query.trim().toLowerCase());
-
   return (
-    <div
-      className={[
-        "sdk-reference-shell",
-        navCollapsed ? "sdk-nav-collapsed" : "",
-        mobileOpen ? "sdk-nav-mobile-open" : "",
-      ].filter(Boolean).join(" ")}
-    >
-      <aside className="sdk-reference-nav" aria-label="SDK reference navigation">
-        <div className="sdk-nav-head">
-          <strong>SDK reference</strong>
-          <button
-            aria-label="Collapse SDK navigation"
-            onClick={() => {
-              setNavCollapsed(true);
-              setMobileOpen(false);
-            }}
-            type="button"
-          >
-            <span aria-hidden="true">‹</span>
-          </button>
-        </div>
-        <label className="sdk-nav-search">
-          <span aria-hidden="true">⌕</span>
-          <input
-            aria-label="Filter SDK reference"
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Find an operation"
-            value={query}
-          />
-        </label>
-        <p>OVERVIEW</p>
-        {matches("Introduction") && <a className={activeSection === "introduction" ? "active" : ""} href="#introduction">Introduction</a>}
-        {matches("Errors") && <span>Errors</span>}
-        {matches("Outcomes") && <span>Outcomes</span>}
-        <p>AUTHORITY</p>
-        {sections.slice(0, 2).filter((section) => matches(section.navLabel)).map((section) => (
-          <a className={activeSection === section.id ? "active" : ""} href={`#${section.id}`} key={section.id}>{section.navLabel}</a>
-        ))}
-        <p>EXECUTION</p>
-        {matches("Execute an effect") && <a className={activeSection === "execute" ? "active" : ""} href="#execute">Execute an effect</a>}
-        <p>RECEIPTS</p>
-        {matches("Verify a receipt") && <a className={activeSection === "verify" ? "active" : ""} href="#verify">Verify a receipt</a>}
-      </aside>
-
-      <button
-        aria-expanded={mobileOpen}
-        className="sdk-nav-restore"
-        onClick={() => {
-          if (window.matchMedia("(max-width: 980px)").matches) {
-            setMobileOpen((current) => !current);
-          } else {
-            setNavCollapsed(false);
-            setMobileOpen(false);
-          }
-        }}
-        type="button"
-      >
-        <span aria-hidden="true">☰</span>
-        SDK navigation
-      </button>
-
-      <main className="sdk-reference-main">
-        <section className="sdk-reference-section sdk-introduction" id="introduction" data-sdk-section>
+    <ReferenceShell filterLabel="Find an operation" groups={navigationGroups} title="SDK reference">
+        <section className="sdk-reference-section sdk-introduction" id="introduction" data-reference-section>
           <div className="sdk-copy-column">
             <p className="sdk-version">AUTHS SDK · 1.0.0-rc.1</p>
             <h1>SDK Reference</h1>
             <p className="sdk-lede">
-              Create, delegate, execute, and verify precise authority using the same semantics from Rust, TypeScript, or Python.
+              Create, delegate, execute, resume, and verify precise authority. Each language panel names the actual installed symbol for that SDK surface.
             </p>
             <PageActions source="/sdk/sections/introduction.md" />
             <div className="sdk-note">
@@ -328,9 +325,9 @@ export function SdkReference() {
         </section>
 
         {sections.map((section) => (
-          <section className="sdk-reference-section" id={section.id} data-sdk-section key={section.id}>
+          <section className="sdk-reference-section" id={section.id} data-reference-section key={section.id}>
             <div className="sdk-copy-column">
-              <div className="sdk-operation"><span>{section.operation}</span><code>auths.{section.operation}()</code></div>
+              <div className="sdk-operation"><span>{section.operation}</span><code>{section.symbols[language]}</code></div>
               <h2>{section.title}</h2>
               <p>{section.description}</p>
               <SectionActions source={`/sdk/sections/${section.id}.md`} title={section.title} />
@@ -364,7 +361,6 @@ export function SdkReference() {
             </div>
           </section>
         ))}
-      </main>
-    </div>
+    </ReferenceShell>
   );
 }

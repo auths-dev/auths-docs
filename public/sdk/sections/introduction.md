@@ -1,6 +1,7 @@
 # Auths SDK Reference
 
-Create, delegate, execute, and verify precise authority using the same semantics from Rust, TypeScript, or Python.
+Create, delegate, execute, resume, and verify precise authority. Each language
+panel names the actual installed symbol for that SDK surface.
 
 The language changes. The meaning of authority does not.
 
@@ -9,17 +10,20 @@ The language changes. The meaning of authority does not.
 ### Rust
 
 ```sh
+# Install the Rust SDK
 cargo add auths-sdk
 ```
 
 ### TypeScript
 
 ```sh
+# Install the TypeScript SDK
 npm install @auths-dev/sdk
 ```
 
 ### Python
 
 ```sh
+# Install the Python SDK
 python -m pip install auths
 ```

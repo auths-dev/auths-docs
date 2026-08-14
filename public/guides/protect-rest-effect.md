@@ -9,18 +9,21 @@ Choose the language used by your application.
 ### Rust
 
 ```sh
+# Install the Rust SDK
 cargo add auths-sdk
 ```
 
 ### TypeScript
 
 ```sh
+# Install the TypeScript SDK
 npm install @auths-dev/sdk
 ```
 
 ### Python
 
 ```sh
+# Install the Python SDK
 python -m pip install auths
 ```
 
