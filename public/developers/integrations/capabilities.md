@@ -1,10 +1,34 @@
-# Capability integrations
+# Capabilities
 
-Import UCAN, Biscuit, or macaroon authority through explicit application profiles.
+Import or compose UCAN, Biscuit, macaroons, or another capability result without conflating semantics.
 
-## Preserve the source capability's legitimate role
+## Ownership boundary
 
-An import profile states which external claims map into Auths authority and which require external state. It must reject any mapping that silently invents stronger bounds or execution guarantees.
+The capability protocol and its verifier remains authoritative for its domain. Auths owns only the portable bounded authority and native execution or verification semantics at the composition boundary.
+
+## Data flow
+
+A verified, bounded capability projection with its original evidence identity is parsed into an explicit typed input. Auths commits only what its decision or command needs, then returns a stable outcome and bounded evidence.
+
+## Secrets
+
+Private identity keys, OAuth tokens, policy data, cloud credentials, transport secrets, and provider credentials remain behind their existing ports. They are never copied into Auths authority.
+
+## State
+
+Each adjacent system retains its native lifecycle. Auths stores only uses, budgets, replay, plan, execution, recovery, and receipt state for protected effects.
+
+## Failure ownership
+
+Malformed input, stale evidence, adapter uncertainty, authority mismatch, replay, and provider ambiguity remain separate closed outcomes with one named owner.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+## Limitations
+
+Auths does not claim identical semantics or silently translate unsupported caveats; applications must profile the exact overlap and external state.
 
 _Page identity: auths.page.integrations.capabilities/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

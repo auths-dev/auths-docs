@@ -135,3 +135,20 @@ export const runbook = (input: Readonly<{
   narrative("escalation", "Escalation", input.escalation),
 ]);
 
+export const referencePage = (input: Readonly<{
+  id: string;
+  description: string;
+  factKind: "operation" | "endpoint";
+  fact: string;
+  orientation: string;
+  usage: string;
+  source: string;
+}>) => base(input.id, input.description, "inspect", {
+  operations: input.factKind === "operation" ? [input.fact] : [],
+  endpoints: input.factKind === "endpoint" ? [input.fact] : [],
+}, [
+  narrative("orientation", "Orientation", input.orientation),
+  { id: "contract", title: "Generated contract anchor", provenance: "generated-fact", factKind: input.factKind, fact: input.fact },
+  narrative("usage", "Use this surface", input.usage),
+  narrative("source", "Source at release", input.source),
+]);

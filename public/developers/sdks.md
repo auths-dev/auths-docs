@@ -1,16 +1,17 @@
-# Choose an Auths SDK
+# SDKs
 
-Use Rust, TypeScript, or Python without changing Auths semantics.
+Choose Rust, TypeScript, or Python without changing Auths semantics.
 
-## Choose for your application, not for semantics
+## Recommended: [Rust](/developers/sdks/rust)
 
-TypeScript and Python expose the same product workflow. Rust owns the protocol meaning and also exposes lower-level components for native applications.
+Install the maintained Rust SDK and use the same five Auths operations idiomatically.
 
-Start with the product facade. Descend into profile, verification, inspection, and runtime surfaces only when the application needs that control.
+## SDKs
 
-## One lifecycle in every language
+- [Rust](/developers/sdks/rust) — Install the maintained Rust SDK and use the same five Auths operations idiomatically.
+- [TypeScript](/developers/sdks/typescript) — Install the maintained TypeScript SDK and use the same five Auths operations idiomatically.
+- [Python](/developers/sdks/python) — Install the maintained Python SDK and use the same five Auths operations idiomatically.
+- [SDK parity](/developers/sdks/parity) — Inspect maintained operation, outcome, fixture, and packaging parity across Rust, TypeScript, and Python.
 
-Generated operation: `auths.operation.create/1`.
-
-_Page identity: auths.page.developers.sdks/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+_Page identity: auths.page.developers.sdks/1 · Product contract: auths.page.developers.sdks/1_
 

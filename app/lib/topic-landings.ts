@@ -55,3 +55,7 @@ export function topicLandingByPage(page: string): TopicLanding {
   if (!landing) throw new TypeError(`unknown topic landing ${page}`);
   return landing;
 }
+
+export function hasTopicLanding(page: string): boolean {
+  return topicLandings.some((candidate) => candidate.page === page);
+}

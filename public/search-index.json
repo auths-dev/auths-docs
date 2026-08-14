@@ -287,98 +287,154 @@
       "id": "auths.page.developers/1",
       "path": "/developers",
       "title": "Developers",
-      "description": "Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.",
+      "description": "Choose an SDK, call the runtime, use the CLI, test failures, compose adjacent systems, and build application profiles.",
       "section": "developers"
     },
     {
       "id": "auths.page.developers.cli/1",
       "path": "/developers/cli",
-      "title": "Auths CLI",
-      "description": "Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.",
+      "title": "CLI",
+      "description": "Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.",
       "section": "developers"
     },
     {
       "id": "auths.page.developers.errors/1",
       "path": "/developers/errors",
       "title": "Outcomes and errors",
-      "description": "Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.",
+      "description": "Handle the complete closed outcome and error surface without collapsing uncertainty into exceptions or booleans.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.examples/1",
+      "path": "/developers/examples",
+      "title": "Examples",
+      "description": "Find complete examples by outcome, boundary, and deployment maturity.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.extensions/1",
+      "path": "/developers/extension-kits",
+      "title": "Extension kits",
+      "description": "Implement identity, suite, trust, status, approval, custody, state, transport, gateway, or profile ports.",
       "section": "developers"
     },
     {
       "id": "auths.page.integrations.composition/1",
       "path": "/developers/integrations",
       "title": "Integrations",
-      "description": "Compose Auths with identity, policy, cloud, and capability systems.",
+      "description": "Compose Auths with identity, policy, cloud, transport, and capability systems through explicit ports.",
       "section": "developers"
     },
     {
       "id": "auths.page.integrations.capabilities/1",
       "path": "/developers/integrations/capabilities",
-      "title": "Capability integrations",
-      "description": "Import UCAN, Biscuit, or macaroon authority through explicit application profiles.",
+      "title": "Capabilities",
+      "description": "Import or compose UCAN, Biscuit, macaroons, or another capability result without conflating semantics.",
       "section": "developers"
     },
     {
       "id": "auths.page.integrations.cloud/1",
       "path": "/developers/integrations/cloud-iam",
-      "title": "Cloud IAM integrations",
-      "description": "Keep short-lived cloud credentials behind a closed provider gateway.",
+      "title": "Cloud IAM",
+      "description": "Acquire short-lived cloud credentials only inside a closed gateway after Auths authorization.",
       "section": "developers"
     },
     {
       "id": "auths.page.integrations.identity-trust/1",
       "path": "/developers/integrations/identity-and-trust",
-      "title": "Identity and trust integrations",
-      "description": "Compose OIDC, SPIFFE, raw keys, or application resolvers without coupling identity to authority.",
+      "title": "Identity and trust",
+      "description": "Compose raw keys, OIDC, SPIFFE, or application identity resolvers.",
       "section": "developers"
     },
     {
       "id": "auths.page.integrations.policy/1",
       "path": "/developers/integrations/policy",
-      "title": "Policy engine integrations",
-      "description": "Use Cedar, OPA, or ReBAC decisions as explicit context rather than hidden authority.",
+      "title": "Policy",
+      "description": "Use Cedar, OPA, or relationship-based authorization as explicit policy context.",
       "section": "developers"
     },
     {
       "id": "auths.page.integrations.profile-kit/1",
       "path": "/developers/integrations/profile-kit",
-      "title": "Build an application profile",
-      "description": "Own canonical domain actions without forking the Auths semantic core.",
+      "title": "Profile kit",
+      "description": "Build an application-owned profile for actions, resources, commands, budgets, and safe receipt fields.",
       "section": "developers"
     },
     {
       "id": "auths.page.integrations.transport/1",
       "path": "/developers/integrations/transport",
-      "title": "Transport integrations",
-      "description": "Carry bounded Auths bytes over HTTPS, Iroh, queues, or application transports.",
+      "title": "Transport",
+      "description": "Carry bounded Auths bytes over HTTPS, Iroh, queues, files, or application transports.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.quickstarts/1",
+      "path": "/developers/quickstarts",
+      "title": "Quickstarts",
+      "description": "Choose a qualified installed-artifact project and continue in Get started.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.releases/1",
+      "path": "/developers/releases",
+      "title": "Releases",
+      "description": "Inspect release notes, package support, contracts, evidence, and known limitations for one Auths release.",
       "section": "developers"
     },
     {
       "id": "auths.page.developers.runtime-api/1",
       "path": "/developers/runtime-api",
-      "title": "Use the Runtime API",
-      "description": "Move custody, durable state, and provider execution behind an HTTPS boundary.",
+      "title": "Runtime API",
+      "description": "Call the production HTTPS runtime from any language or service boundary.",
       "section": "developers"
     },
     {
       "id": "auths.page.developers.sdks/1",
       "path": "/developers/sdks",
-      "title": "Choose an Auths SDK",
-      "description": "Use Rust, TypeScript, or Python without changing Auths semantics.",
+      "title": "SDKs",
+      "description": "Choose Rust, TypeScript, or Python without changing Auths semantics.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.sdks.parity/1",
+      "path": "/developers/sdks/parity",
+      "title": "SDK parity",
+      "description": "Inspect maintained operation, outcome, fixture, and packaging parity across Rust, TypeScript, and Python.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.sdks.python/1",
+      "path": "/developers/sdks/python",
+      "title": "Python",
+      "description": "Install the maintained Python SDK and use the same five Auths operations idiomatically.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.sdks.rust/1",
+      "path": "/developers/sdks/rust",
+      "title": "Rust",
+      "description": "Install the maintained Rust SDK and use the same five Auths operations idiomatically.",
+      "section": "developers"
+    },
+    {
+      "id": "auths.page.developers.sdks.typescript/1",
+      "path": "/developers/sdks/typescript",
+      "title": "TypeScript",
+      "description": "Install the maintained TypeScript SDK and use the same five Auths operations idiomatically.",
       "section": "developers"
     },
     {
       "id": "auths.page.developers.testing/1",
       "path": "/developers/testing",
-      "title": "Test Auths outcomes",
-      "description": "Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.",
+      "title": "Testing",
+      "description": "Test success, denial, mutation, replay, recovery, and cross-language parity with deterministic fixtures.",
       "section": "developers"
     },
     {
       "id": "auths.page.developers.versioning/1",
       "path": "/developers/versioning",
-      "title": "Versions and compatibility",
-      "description": "Understand prelaunch release identities, semantic versions, and generated contract changes.",
+      "title": "Versioning",
+      "description": "Pin semantic identities, SDK packages, Runtime contracts, profiles, schemas, and evidence to a release.",
       "section": "developers"
     },
     {

@@ -1,32 +1,39 @@
 # Developers
 
-Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.
+Choose an SDK, call the runtime, use the CLI, test failures, compose adjacent systems, and build application profiles.
 
-## Recommended: [Integrations](/developers/integrations)
+## Recommended: [Quickstarts](/developers/quickstarts)
 
-Compose Auths with identity, policy, cloud, and capability systems.
+Choose a qualified installed-artifact project and continue in Get started.
 
-## Integrate and extend
+## Start building
 
-- [Integrations](/developers/integrations) — Compose Auths with identity, policy, cloud, and capability systems.
+- [Quickstarts](/developers/quickstarts) — Choose a qualified installed-artifact project and continue in Get started.
 
 ## SDKs
 
-- [Choose an Auths SDK](/developers/sdks) — Use Rust, TypeScript, or Python without changing Auths semantics.
+- [SDKs](/developers/sdks) — Choose Rust, TypeScript, or Python without changing Auths semantics.
 
 ## Runtime and CLI
 
-- [Use the Runtime API](/developers/runtime-api) — Move custody, durable state, and provider execution behind an HTTPS boundary.
-- [Auths CLI](/developers/cli) — Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.
+- [Runtime API](/developers/runtime-api) — Call the production HTTPS runtime from any language or service boundary.
+- [CLI](/developers/cli) — Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.
 
 ## Test and debug
 
-- [Test Auths outcomes](/developers/testing) — Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.
-- [Outcomes and errors](/developers/errors) — Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.
+- [Testing](/developers/testing) — Test success, denial, mutation, replay, recovery, and cross-language parity with deterministic fixtures.
+- [Outcomes and errors](/developers/errors) — Handle the complete closed outcome and error surface without collapsing uncertainty into exceptions or booleans.
 
 ## Releases
 
-- [Versions and compatibility](/developers/versioning) — Understand prelaunch release identities, semantic versions, and generated contract changes.
+- [Versioning](/developers/versioning) — Pin semantic identities, SDK packages, Runtime contracts, profiles, schemas, and evidence to a release.
+- [Releases](/developers/releases) — Inspect release notes, package support, contracts, evidence, and known limitations for one Auths release.
+
+## Integrate and extend
+
+- [Integrations](/developers/integrations) — Compose Auths with identity, policy, cloud, transport, and capability systems through explicit ports.
+- [Extension kits](/developers/extension-kits) — Implement identity, suite, trust, status, approval, custody, state, transport, gateway, or profile ports.
+- [Examples](/developers/examples) — Find complete examples by outcome, boundary, and deployment maturity.
 
 ## Related topics
 

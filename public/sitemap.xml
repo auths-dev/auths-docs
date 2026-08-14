@@ -40,6 +40,8 @@
   <url><loc>https://docs.auths.dev/developers</loc></url>
   <url><loc>https://docs.auths.dev/developers/cli</loc></url>
   <url><loc>https://docs.auths.dev/developers/errors</loc></url>
+  <url><loc>https://docs.auths.dev/developers/examples</loc></url>
+  <url><loc>https://docs.auths.dev/developers/extension-kits</loc></url>
   <url><loc>https://docs.auths.dev/developers/integrations</loc></url>
   <url><loc>https://docs.auths.dev/developers/integrations/capabilities</loc></url>
   <url><loc>https://docs.auths.dev/developers/integrations/cloud-iam</loc></url>
@@ -47,8 +49,14 @@
   <url><loc>https://docs.auths.dev/developers/integrations/policy</loc></url>
   <url><loc>https://docs.auths.dev/developers/integrations/profile-kit</loc></url>
   <url><loc>https://docs.auths.dev/developers/integrations/transport</loc></url>
+  <url><loc>https://docs.auths.dev/developers/quickstarts</loc></url>
+  <url><loc>https://docs.auths.dev/developers/releases</loc></url>
   <url><loc>https://docs.auths.dev/developers/runtime-api</loc></url>
   <url><loc>https://docs.auths.dev/developers/sdks</loc></url>
+  <url><loc>https://docs.auths.dev/developers/sdks/parity</loc></url>
+  <url><loc>https://docs.auths.dev/developers/sdks/python</loc></url>
+  <url><loc>https://docs.auths.dev/developers/sdks/rust</loc></url>
+  <url><loc>https://docs.auths.dev/developers/sdks/typescript</loc></url>
   <url><loc>https://docs.auths.dev/developers/testing</loc></url>
   <url><loc>https://docs.auths.dev/developers/versioning</loc></url>
   <url><loc>https://docs.auths.dev/get-started</loc></url>

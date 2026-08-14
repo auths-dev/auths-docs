@@ -4,6 +4,7 @@ import { QuickstartPage } from "../components/QuickstartPage";
 import { TopicShell } from "../components/TopicShell";
 import { contentPageByPath, verifiedPageGraph } from "../lib/content-graph";
 import { quickstartByScenario } from "../lib/quickstarts";
+import { hasTopicLanding } from "../lib/topic-landings";
 
 export function generateStaticParams() {
   return verifiedPageGraph.pages
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export default async function Page({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params;
   const page = contentPageByPath(`/${slug.join("/")}`);
-  if (page.pageType === "landing") return <TopicLandingPage pageId={page.id} />;
+  if (page.pageType === "landing" && hasTopicLanding(page.id)) return <TopicLandingPage pageId={page.id} />;
   if (page.pageType === "quickstart") {
     const scenario = page.uses.scenarios[0];
     const quickstart = scenario ? quickstartByScenario(scenario) : null;

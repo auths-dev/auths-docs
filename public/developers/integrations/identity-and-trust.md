@@ -1,10 +1,34 @@
-# Identity and trust integrations
+# Identity and trust
 
-Compose OIDC, SPIFFE, raw keys, or application resolvers without coupling identity to authority.
+Compose raw keys, OIDC, SPIFFE, or application identity resolvers.
 
-## Your trust policy owns who is accepted
+## Ownership boundary
 
-Auths supplies bounded evidence parsing and suite-labelled verification. Your application supplies accepted roots and resolver policy. The identity system supplies authentication evidence; none of these alone grants an effect.
+The identity and trust system remains authoritative for its domain. Auths owns only the portable bounded authority and native execution or verification semantics at the composition boundary.
+
+## Data flow
+
+Validated method-, suite-, issuer-, subject-, audience-, and freshness-labelled evidence is parsed into an explicit typed input. Auths commits only what its decision or command needs, then returns a stable outcome and bounded evidence.
+
+## Secrets
+
+Private identity keys, OAuth tokens, policy data, cloud credentials, transport secrets, and provider credentials remain behind their existing ports. They are never copied into Auths authority.
+
+## State
+
+Each adjacent system retains its native lifecycle. Auths stores only uses, budgets, replay, plan, execution, recovery, and receipt state for protected effects.
+
+## Failure ownership
+
+Malformed input, stale evidence, adapter uncertainty, authority mismatch, replay, and provider ambiguity remain separate closed outcomes with one named owner.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.identity-swap/1`.
+
+## Limitations
+
+Authentication remains independent from authority and Auths does not become the directory or identity provider.
 
 _Page identity: auths.page.integrations.identity-trust/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

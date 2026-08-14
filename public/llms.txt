@@ -39,20 +39,28 @@
 - [Bounded disclosure](/authority/receipts/disclosure.md) — Reveal an opaque, summary, or full receipt view only when disclosure authority permits it.
 - [Resume](/authority/resume.md) — Continue an existing execution from its opaque reference without repeating a possibly completed effect.
 - [Verify](/authority/verify.md) — Verify authority, decisions, or receipts without acquiring an effect-capable execution handle.
-- [Developers](/developers.md) — Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.
-- [Auths CLI](/developers/cli.md) — Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.
-- [Outcomes and errors](/developers/errors.md) — Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.
-- [Integrations](/developers/integrations.md) — Compose Auths with identity, policy, cloud, and capability systems.
-- [Capability integrations](/developers/integrations/capabilities.md) — Import UCAN, Biscuit, or macaroon authority through explicit application profiles.
-- [Cloud IAM integrations](/developers/integrations/cloud-iam.md) — Keep short-lived cloud credentials behind a closed provider gateway.
-- [Identity and trust integrations](/developers/integrations/identity-and-trust.md) — Compose OIDC, SPIFFE, raw keys, or application resolvers without coupling identity to authority.
-- [Policy engine integrations](/developers/integrations/policy.md) — Use Cedar, OPA, or ReBAC decisions as explicit context rather than hidden authority.
-- [Build an application profile](/developers/integrations/profile-kit.md) — Own canonical domain actions without forking the Auths semantic core.
-- [Transport integrations](/developers/integrations/transport.md) — Carry bounded Auths bytes over HTTPS, Iroh, queues, or application transports.
-- [Use the Runtime API](/developers/runtime-api.md) — Move custody, durable state, and provider execution behind an HTTPS boundary.
-- [Choose an Auths SDK](/developers/sdks.md) — Use Rust, TypeScript, or Python without changing Auths semantics.
-- [Test Auths outcomes](/developers/testing.md) — Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.
-- [Versions and compatibility](/developers/versioning.md) — Understand prelaunch release identities, semantic versions, and generated contract changes.
+- [Developers](/developers.md) — Choose an SDK, call the runtime, use the CLI, test failures, compose adjacent systems, and build application profiles.
+- [CLI](/developers/cli.md) — Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.
+- [Outcomes and errors](/developers/errors.md) — Handle the complete closed outcome and error surface without collapsing uncertainty into exceptions or booleans.
+- [Examples](/developers/examples.md) — Find complete examples by outcome, boundary, and deployment maturity.
+- [Extension kits](/developers/extension-kits.md) — Implement identity, suite, trust, status, approval, custody, state, transport, gateway, or profile ports.
+- [Integrations](/developers/integrations.md) — Compose Auths with identity, policy, cloud, transport, and capability systems through explicit ports.
+- [Capabilities](/developers/integrations/capabilities.md) — Import or compose UCAN, Biscuit, macaroons, or another capability result without conflating semantics.
+- [Cloud IAM](/developers/integrations/cloud-iam.md) — Acquire short-lived cloud credentials only inside a closed gateway after Auths authorization.
+- [Identity and trust](/developers/integrations/identity-and-trust.md) — Compose raw keys, OIDC, SPIFFE, or application identity resolvers.
+- [Policy](/developers/integrations/policy.md) — Use Cedar, OPA, or relationship-based authorization as explicit policy context.
+- [Profile kit](/developers/integrations/profile-kit.md) — Build an application-owned profile for actions, resources, commands, budgets, and safe receipt fields.
+- [Transport](/developers/integrations/transport.md) — Carry bounded Auths bytes over HTTPS, Iroh, queues, files, or application transports.
+- [Quickstarts](/developers/quickstarts.md) — Choose a qualified installed-artifact project and continue in Get started.
+- [Releases](/developers/releases.md) — Inspect release notes, package support, contracts, evidence, and known limitations for one Auths release.
+- [Runtime API](/developers/runtime-api.md) — Call the production HTTPS runtime from any language or service boundary.
+- [SDKs](/developers/sdks.md) — Choose Rust, TypeScript, or Python without changing Auths semantics.
+- [SDK parity](/developers/sdks/parity.md) — Inspect maintained operation, outcome, fixture, and packaging parity across Rust, TypeScript, and Python.
+- [Python](/developers/sdks/python.md) — Install the maintained Python SDK and use the same five Auths operations idiomatically.
+- [Rust](/developers/sdks/rust.md) — Install the maintained Rust SDK and use the same five Auths operations idiomatically.
+- [TypeScript](/developers/sdks/typescript.md) — Install the maintained TypeScript SDK and use the same five Auths operations idiomatically.
+- [Testing](/developers/testing.md) — Test success, denial, mutation, replay, recovery, and cross-language parity with deterministic fixtures.
+- [Versioning](/developers/versioning.md) — Pin semantic identities, SDK packages, Runtime contracts, profiles, schemas, and evidence to a release.
 - [Get started](/get-started.md) — Choose one concrete outcome and reach a verified, fail-closed result.
 - [Adopt incrementally](/get-started/adoption.md) — Adopt Auths around one effect while existing identity, policy, approval, and provider systems continue to operate.
 - [API keys](/get-started/adoption/api-keys.md) — Move a broad API key behind a closed gateway and expose only bounded Auths authority.

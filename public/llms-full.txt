@@ -1206,33 +1206,40 @@ _Page identity: auths.page.authority.verify/1 · Contract digest: 14b2d443912991
 
 # Developers
 
-Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.
+Choose an SDK, call the runtime, use the CLI, test failures, compose adjacent systems, and build application profiles.
 
-## Recommended: [Integrations](/developers/integrations)
+## Recommended: [Quickstarts](/developers/quickstarts)
 
-Compose Auths with identity, policy, cloud, and capability systems.
+Choose a qualified installed-artifact project and continue in Get started.
 
-## Integrate and extend
+## Start building
 
-- [Integrations](/developers/integrations) — Compose Auths with identity, policy, cloud, and capability systems.
+- [Quickstarts](/developers/quickstarts) — Choose a qualified installed-artifact project and continue in Get started.
 
 ## SDKs
 
-- [Choose an Auths SDK](/developers/sdks) — Use Rust, TypeScript, or Python without changing Auths semantics.
+- [SDKs](/developers/sdks) — Choose Rust, TypeScript, or Python without changing Auths semantics.
 
 ## Runtime and CLI
 
-- [Use the Runtime API](/developers/runtime-api) — Move custody, durable state, and provider execution behind an HTTPS boundary.
-- [Auths CLI](/developers/cli) — Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.
+- [Runtime API](/developers/runtime-api) — Call the production HTTPS runtime from any language or service boundary.
+- [CLI](/developers/cli) — Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.
 
 ## Test and debug
 
-- [Test Auths outcomes](/developers/testing) — Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.
-- [Outcomes and errors](/developers/errors) — Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.
+- [Testing](/developers/testing) — Test success, denial, mutation, replay, recovery, and cross-language parity with deterministic fixtures.
+- [Outcomes and errors](/developers/errors) — Handle the complete closed outcome and error surface without collapsing uncertainty into exceptions or booleans.
 
 ## Releases
 
-- [Versions and compatibility](/developers/versioning) — Understand prelaunch release identities, semantic versions, and generated contract changes.
+- [Versioning](/developers/versioning) — Pin semantic identities, SDK packages, Runtime contracts, profiles, schemas, and evidence to a release.
+- [Releases](/developers/releases) — Inspect release notes, package support, contracts, evidence, and known limitations for one Auths release.
+
+## Integrate and extend
+
+- [Integrations](/developers/integrations) — Compose Auths with identity, policy, cloud, transport, and capability systems through explicit ports.
+- [Extension kits](/developers/extension-kits) — Implement identity, suite, trust, status, approval, custody, state, transport, gateway, or profile ports.
+- [Examples](/developers/examples) — Find complete examples by outcome, boundary, and deployment maturity.
 
 ## Related topics
 
@@ -1244,17 +1251,37 @@ _Page identity: auths.page.developers/1 · Product contract: auths.page.develope
 
 ---
 
-# Auths CLI
+# CLI
 
-Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.
+Use the CLI for local evaluation, fixture verification, runtime inspection, and operator-owned recovery.
 
-## The CLI is an interface, not ambient permission
+## Outcome
 
-CLI commands parse explicit inputs and use the same native semantic owners as the SDKs. A successful command invocation does not bypass trust, authority, state, or gateway checks.
+A terminal user can verify evidence and inspect a configured runtime without reconstructing requests manually.
 
-## Verification remains effect-free
+## Before you begin
 
-Generated operation: `auths.operation.verify/1`.
+Install the CLI for the selected release, provide explicit input files or standard input, and configure trust or runtime endpoints through bounded documented options.
+
+## Build the bounded path
+
+Print version, verify a known receipt, inspect a bounded summary, check runtime health, and exercise resume against an isolated recovery scenario.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.offline-verification/1`.
+
+## Success means
+
+Commands return stable machine-readable outcomes, safe human summaries, and non-zero status for every closed failure.
+
+## Fail closed
+
+Unknown flags, interactive secret leakage, ambiguous config, full disclosure without authority, or automatic provider retry is prohibited.
+
+## Continue
+
+Use generated CLI reference for exact flags and shell completion.
 
 _Page identity: auths.page.developers.cli/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
@@ -1264,45 +1291,22 @@ _Page identity: auths.page.developers.cli/1 · Contract digest: 14b2d44391299152
 
 # Outcomes and errors
 
-Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.
+Handle the complete closed outcome and error surface without collapsing uncertainty into exceptions or booleans.
 
-## Closed outcomes preserve what is known
+## Orientation
 
-Denied means the request must change. Indeterminate means a required decision input was unavailable. Recoverable means resume the same opaque reference. Provider-unknown means reconcile before retrying.
+Parse errors, denials, indeterminate lifecycle results, provider failures, provider-unknown outcomes, and terminal successes mean different things. SDKs use typed results; the Runtime API uses closed response schemas.
 
-## Never flatten uncertainty into an exception retry
+## Generated contract anchor
 
-Blind retry can repeat a real-world effect. Keep outcome class, correlation evidence, and the permitted next action together.
+Generated endpoint: `auths.endpoint.executions/1`.
 
-_Page identity: auths.page.developers.errors/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+## Use this surface
 
+Switch exhaustively on the generated union. Retry only transport failures known to precede reservation; Resume an existing reference after reservation; reconcile provider unknown; treat unknown future variants as closed.
 
+## Source at release
 
----
+Outcome identities and shapes are generated from the release Runtime contract and SDK declarations.
 
-# Integrations
-
-Compose Auths with identity, policy, cloud, and capability systems.
-
-## Recommended: [Identity and trust integrations](/developers/integrations/identity-and-trust)
-
-Compose OIDC, SPIFFE, raw keys, or application resolvers without coupling identity to authority.
-
-## Integrate and extend
-
-- [Identity and trust integrations](/developers/integrations/identity-and-trust) — Compose OIDC, SPIFFE, raw keys, or application resolvers without coupling identity to authority.
-- [Policy engine integrations](/developers/integrations/policy) — Use Cedar, OPA, or ReBAC decisions as explicit context rather than hidden authority.
-- [Cloud IAM integrations](/developers/integrations/cloud-iam) — Keep short-lived cloud credentials behind a closed provider gateway.
-- [Transport integrations](/developers/integrations/transport) — Carry bounded Auths bytes over HTTPS, Iroh, queues, or application transports.
-- [Capability integrations](/developers/integrations/capabilities) — Import UCAN, Biscuit, or macaroon authority through explicit application profiles.
-- [Build an application profile](/developers/integrations/profile-kit) — Own canonical domain actions without forking the Auths semantic core.
-
-_Page identity: auths.page.integrations.composition/1 · Product contract: auths.page.integrations.composition/1_
-
-
-
----
-
-# Capability integrations
-
-Import UCAN, Biscuit, or macaroon authority through explicit application profiles.
+_Page identity: auths.page.developers.errors/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef0076

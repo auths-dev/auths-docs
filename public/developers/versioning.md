@@ -1,14 +1,22 @@
-# Versions and compatibility
+# Versioning
 
-Understand prelaunch release identities, semantic versions, and generated contract changes.
+Pin semantic identities, SDK packages, Runtime contracts, profiles, schemas, and evidence to a release.
 
-## Prelaunch means one clean surface
+## Orientation
 
-Auths does not carry deprecated entry points, migration shims, or compatibility aliases before launch. Breaking changes replace the preview contract and are reported explicitly.
+Auths versions wire meaning and public surfaces explicitly. A package version alone is not permission to mix contracts, profiles, or generated documentation from another release.
 
-## Semantic changes receive new identities
+## Generated contract anchor
 
-A release bundle binds documentation to exact operations, scenarios, endpoints, and evidence. Contract drift either regenerates the affected page or fails qualification.
+Generated endpoint: `auths.endpoint.version/1`.
+
+## Use this surface
+
+Check the Runtime version endpoint, compare its contract digest with installed artifacts, and qualify state plus fixtures before upgrade or rollback.
+
+## Source at release
+
+Version and digest data come from the immutable release bundle selected by the documentation build.
 
 _Page identity: auths.page.developers.versioning/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 
