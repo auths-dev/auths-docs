@@ -470,5 +470,89 @@
     "sections": [
       { "id": "views", "title": "Evidence has disclosure levels", "provenance": "editorial-narrative", "body": ["Opaque, summary, and authorized full views let applications prove integrity without publishing sensitive business detail by default."] }
     ]
+  },
+  {
+    "id": "auths.page.quickstart.local-rest-effect/1",
+    "path": "/quickstarts/local-rest-effect",
+    "kind": "guide",
+    "title": "Protect one REST effect locally",
+    "description": "Complete one exact REST-shaped effect and prove changed bytes fail closed.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.execute/1"], "scenarios": ["auths.scenario.local-rest-effect/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "outcome", "title": "One bounded local effect", "provenance": "tested-scenario", "scenario": "auths.scenario.local-rest-effect/1" }]
+  },
+  {
+    "id": "auths.page.quickstart.runtime-effect/1",
+    "path": "/quickstarts/runtime-effect",
+    "kind": "guide",
+    "title": "Execute through the open runtime",
+    "description": "Complete one runtime effect and prove exact replay is denied.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1"], "scenarios": ["auths.scenario.runtime-effect/1"], "endpoints": ["auths.endpoint.executions/1"], "profiles": [], "claims": [] },
+    "sections": [{ "id": "outcome", "title": "One runtime effect", "provenance": "tested-scenario", "scenario": "auths.scenario.runtime-effect/1" }]
+  },
+  {
+    "id": "auths.page.quickstart.agent-delegation/1",
+    "path": "/quickstarts/agent-delegation",
+    "kind": "guide",
+    "title": "Delegate one tool to an agent",
+    "description": "Give an agent one narrow tool and reject widening.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.delegate/1", "auths.operation.execute/1"], "scenarios": ["auths.scenario.agent-delegation/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "outcome", "title": "One delegated tool", "provenance": "tested-scenario", "scenario": "auths.scenario.agent-delegation/1" }]
+  },
+  {
+    "id": "auths.page.quickstart.approved-plan/1",
+    "path": "/quickstarts/approved-plan",
+    "kind": "guide",
+    "title": "Run one approved plan",
+    "description": "Bind approval to an exact ordered plan and reject substitution.",
+    "depth": "build",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1"], "scenarios": ["auths.scenario.approved-plan/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "outcome", "title": "One exact approved plan", "provenance": "tested-scenario", "scenario": "auths.scenario.approved-plan/1" }]
+  },
+  {
+    "id": "auths.page.quickstart.offline-verification/1",
+    "path": "/quickstarts/offline-verification",
+    "kind": "guide",
+    "title": "Verify authority offline",
+    "description": "Verify proof and receipt bytes without a network dependency.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": ["auths.scenario.offline-verification/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "outcome", "title": "Local deterministic verification", "provenance": "tested-scenario", "scenario": "auths.scenario.offline-verification/1" }]
+  },
+  {
+    "id": "auths.page.quickstart.recovery/1",
+    "path": "/quickstarts/recovery",
+    "kind": "guide",
+    "title": "Resume uncertain execution safely",
+    "description": "Resume an opaque execution reference and prohibit a fresh retry.",
+    "depth": "operate",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.resume/1"], "scenarios": ["auths.scenario.recovery/1"], "endpoints": ["auths.endpoint.execution-resume/1"], "profiles": [], "claims": [] },
+    "sections": [{ "id": "outcome", "title": "Recover without repeating", "provenance": "tested-scenario", "scenario": "auths.scenario.recovery/1" }]
+  },
+  {
+    "id": "auths.page.quickstart.identity-swap/1",
+    "path": "/quickstarts/identity-swap",
+    "kind": "guide",
+    "title": "Swap identity suites",
+    "description": "Keep authority semantics stable across identity suites.",
+    "depth": "build",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": ["auths.scenario.identity-swap/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "outcome", "title": "Cryptographic agility without semantic drift", "provenance": "tested-scenario", "scenario": "auths.scenario.identity-swap/1" }]
   }
 ]

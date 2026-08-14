@@ -2805,6 +2805,22 @@ pre {
   max-width: 760px;
 }
 
+.quickstart-page { max-width: 1280px; margin: 0 auto; padding: 64px 48px 120px; }
+.quickstart-hero { max-width: 820px; }
+.quickstart-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 22px; color: var(--muted); font-size: 13px; }
+.quickstart-meta a, .quickstart-links a { color: var(--accent); text-decoration: none; }
+.quickstart-language { position: sticky; top: 64px; z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 44px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); }
+.quickstart-language > span { font-size: 13px; color: var(--muted); }
+.quickstart-steps > section { display: grid; grid-template-columns: minmax(0, .92fr) minmax(380px, 1.08fr); gap: 72px; align-items: start; padding: 72px 0; border-bottom: 1px solid var(--line); }
+.quickstart-steps > section > div:first-child > b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 12px; margin-bottom: 22px; }
+.quickstart-steps h2 { margin: 6px 0 14px; font-size: clamp(28px, 3vw, 40px); letter-spacing: -.035em; }
+.quickstart-steps p { max-width: 620px; color: var(--muted); line-height: 1.7; }
+.quickstart-boundary { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 54px; }
+.quickstart-boundary span { padding: 11px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.quickstart-boundary span:not(:last-child)::after { content: " →"; color: var(--accent); margin-left: 10px; }
+.quickstart-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 24px; }
+@media (max-width: 860px) { .quickstart-page { padding: 44px 20px 80px; } .quickstart-steps > section { grid-template-columns: 1fr; gap: 28px; padding: 52px 0; } .quickstart-language { align-items: flex-start; flex-direction: column; } }
+
 .generated-fact-reference {
   align-items: center;
   background: var(--paper-deep);

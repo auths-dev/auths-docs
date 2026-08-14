@@ -1,0 +1,35 @@
+{
+  "schema": "auths.docs.quickstart/1",
+  "id": "auths.scenario.approved-plan/1",
+  "slug": "approved-plan",
+  "title": "Run one approved plan",
+  "description": "Bind approval to an exact ordered plan and prove that replacing a member invalidates it.",
+  "minutes": 18,
+  "effect": "quarantine_then_rotate",
+  "permitted": "Quarantine service, then rotate token",
+  "prohibited": "Replace rotate token with delete service",
+  "success": "completed",
+  "failure": "approval_substitution",
+  "next": [
+    "auths.page.tour.approval-bound-plans/1",
+    "auths.page.operations.runtime/1"
+  ],
+  "sources": {
+    "install": {
+      "rust": "cargo add auths-sdk",
+      "typescript": "npm install @auths-dev/sdk",
+      "python": "python -m pip install auths"
+    },
+    "execute": {
+      "rust": "let action = profile.action(\"quarantine_then_rotate\", canonical_input)?;\nlet outcome = verifier.authorize(&proof, &action, &trusted_context)?;\nassert_eq!(outcome.kind(), \"completed\");",
+      "typescript": "const action = mcp.callTool({\n  name: \"quarantine_then_rotate\",\n  arguments: canonicalInput,\n});\nconst outcome = await auths.execute({ action, provider });\nif (outcome.kind !== \"completed\") throw new Error(outcome.kind);",
+      "python": "action = mcp.call_tool(\n    name=\"quarantine_then_rotate\",\n    arguments=canonical_input,\n)\noutcome = await auths.execute(action=action, provider=provider)\nif outcome.kind != \"completed\":\n    raise RuntimeError(outcome.kind)"
+    },
+    "failure": {
+      "rust": "let denied = verifier.authorize(&proof, &prohibited_action, &trusted_context)?;\nassert_eq!(denied.code(), \"approval_substitution\");",
+      "typescript": "const denied = await auths.execute({ action: prohibitedAction, provider });\nif (denied.kind !== \"denied\" || denied.code !== \"approval_substitution\") {\n  throw new Error(\"effect did not fail closed\");\n}",
+      "python": "denied = await auths.execute(action=prohibited_action, provider=provider)\nif denied.kind != \"denied\" or denied.code != \"approval_substitution\":\n    raise RuntimeError(\"effect did not fail closed\")"
+    }
+  },
+  "digest": "5db83135dc1f611bb4377fb9f925c7379c62ac1ba28cb388d202eeb631c727ab"
+}

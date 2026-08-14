@@ -1,0 +1,35 @@
+{
+  "schema": "auths.docs.quickstart/1",
+  "id": "auths.scenario.local-rest-effect/1",
+  "slug": "local-rest-effect",
+  "title": "Protect one REST effect locally",
+  "description": "Complete one exact REST-shaped effect and prove that changed application bytes fail closed.",
+  "minutes": 8,
+  "effect": "publish_report",
+  "permitted": "Publish report weekly",
+  "prohibited": "Publish report monthly",
+  "success": "completed",
+  "failure": "action_mismatch",
+  "next": [
+    "auths.page.operations.runtime/1",
+    "auths.page.reference.sdk/1"
+  ],
+  "sources": {
+    "install": {
+      "rust": "cargo add auths-sdk",
+      "typescript": "npm install @auths-dev/sdk",
+      "python": "python -m pip install auths"
+    },
+    "execute": {
+      "rust": "let action = profile.action(\"publish_report\", canonical_input)?;\nlet outcome = verifier.authorize(&proof, &action, &trusted_context)?;\nassert_eq!(outcome.kind(), \"completed\");",
+      "typescript": "const action = mcp.callTool({\n  name: \"publish_report\",\n  arguments: canonicalInput,\n});\nconst outcome = await auths.execute({ action, provider });\nif (outcome.kind !== \"completed\") throw new Error(outcome.kind);",
+      "python": "action = mcp.call_tool(\n    name=\"publish_report\",\n    arguments=canonical_input,\n)\noutcome = await auths.execute(action=action, provider=provider)\nif outcome.kind != \"completed\":\n    raise RuntimeError(outcome.kind)"
+    },
+    "failure": {
+      "rust": "let denied = verifier.authorize(&proof, &prohibited_action, &trusted_context)?;\nassert_eq!(denied.code(), \"action_mismatch\");",
+      "typescript": "const denied = await auths.execute({ action: prohibitedAction, provider });\nif (denied.kind !== \"denied\" || denied.code !== \"action_mismatch\") {\n  throw new Error(\"effect did not fail closed\");\n}",
+      "python": "denied = await auths.execute(action=prohibited_action, provider=provider)\nif denied.kind != \"denied\" or denied.code != \"action_mismatch\":\n    raise RuntimeError(\"effect did not fail closed\")"
+    }
+  },
+  "digest": "df24cd1f8736e53ae2d3ca9d2f0c3d43184ed5012a9fc4689815be2b59d8f4ff"
+}

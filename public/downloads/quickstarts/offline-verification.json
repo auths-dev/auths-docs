@@ -1,0 +1,35 @@
+{
+  "schema": "auths.docs.quickstart/1",
+  "id": "auths.scenario.offline-verification/1",
+  "slug": "offline-verification",
+  "title": "Verify authority offline",
+  "description": "Verify proof and receipt bytes locally and prove that the wrong trusted context is denied.",
+  "minutes": 7,
+  "effect": "verify_receipt",
+  "permitted": "Verify with the committed trusted context",
+  "prohibited": "Verify under an unrelated trust root",
+  "success": "authorized",
+  "failure": "untrusted_context",
+  "next": [
+    "auths.page.tour.receipts-disclosure/1",
+    "auths.page.reference.sdk/1"
+  ],
+  "sources": {
+    "install": {
+      "rust": "cargo add auths-sdk",
+      "typescript": "npm install @auths-dev/sdk",
+      "python": "python -m pip install auths"
+    },
+    "execute": {
+      "rust": "let action = profile.action(\"verify_receipt\", canonical_input)?;\nlet outcome = verifier.authorize(&proof, &action, &trusted_context)?;\nassert_eq!(outcome.kind(), \"authorized\");",
+      "typescript": "const action = mcp.callTool({\n  name: \"verify_receipt\",\n  arguments: canonicalInput,\n});\nconst outcome = await auths.execute({ action, provider });\nif (outcome.kind !== \"authorized\") throw new Error(outcome.kind);",
+      "python": "action = mcp.call_tool(\n    name=\"verify_receipt\",\n    arguments=canonical_input,\n)\noutcome = await auths.execute(action=action, provider=provider)\nif outcome.kind != \"authorized\":\n    raise RuntimeError(outcome.kind)"
+    },
+    "failure": {
+      "rust": "let denied = verifier.authorize(&proof, &prohibited_action, &trusted_context)?;\nassert_eq!(denied.code(), \"untrusted_context\");",
+      "typescript": "const denied = await auths.execute({ action: prohibitedAction, provider });\nif (denied.kind !== \"denied\" || denied.code !== \"untrusted_context\") {\n  throw new Error(\"effect did not fail closed\");\n}",
+      "python": "denied = await auths.execute(action=prohibited_action, provider=provider)\nif denied.kind != \"denied\" or denied.code != \"untrusted_context\":\n    raise RuntimeError(\"effect did not fail closed\")"
+    }
+  },
+  "digest": "c9503d96108a4cf9805287c5613a6e14521013ad3b7f312096438db4c3dccd87"
+}

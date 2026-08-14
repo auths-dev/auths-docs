@@ -18,5 +18,5 @@ The Runtime API requires HTTPS and durable state. Provider credentials stay behi
 
 A provider-unknown outcome requires observation and reconciliation before any retry. Resume the same execution identity rather than creating a fresh request.
 
-_Page identity: auths.page.start.runtime/1 · Contract digest: 748877813ac4250d18cb846bb1c751182796c10967cc92b73c5f56f0295169a4_
+_Page identity: auths.page.start.runtime/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

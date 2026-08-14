@@ -86,5 +86,7 @@ export function affectedPages(semanticIdentities: readonly string[]): readonly A
 }
 
 export const runtimeOutcomes: readonly string[] = Object.freeze([...new Set(
-  (rawContract.runtimeFacts.endpoints as readonly Readonly<{ outcomes?: readonly string[] }>[]) .flatMap((endpoint) => endpoint.outcomes ?? []),
+  (rawContract.runtimeFacts.endpoints as readonly Readonly<{ outcomes?: readonly string[] }>[]).flatMap((endpoint) => endpoint.outcomes ?? []),
 )].sort());
+
+export const contractScenarioIds: ReadonlySet<string> = identitySet(rawContract.scenarios);

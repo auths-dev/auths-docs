@@ -1,6 +1,6 @@
 {
   "schema": "auths.docs.contract/1",
-  "digest": "748877813ac4250d18cb846bb1c751182796c10967cc92b73c5f56f0295169a4",
+  "digest": "14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3",
   "operations": [
     { "id": "auths.operation.create/1" },
     { "id": "auths.operation.delegate/1" },
@@ -11,7 +11,14 @@
   "scenarios": [
     { "id": "auths.scenario.delegation/1" },
     { "id": "auths.scenario.receipt-verification/1" },
-    { "id": "auths.scenario.rest-effect/1" }
+    { "id": "auths.scenario.rest-effect/1" },
+    { "id": "auths.scenario.local-rest-effect/1" },
+    { "id": "auths.scenario.runtime-effect/1" },
+    { "id": "auths.scenario.agent-delegation/1" },
+    { "id": "auths.scenario.approved-plan/1" },
+    { "id": "auths.scenario.offline-verification/1" },
+    { "id": "auths.scenario.recovery/1" },
+    { "id": "auths.scenario.identity-swap/1" }
   ],
   "runtimeFacts": {
     "endpoints": [
