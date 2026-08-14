@@ -11,11 +11,25 @@
   <url><loc>https://docs.auths.dev/agents/skills-and-plugins</loc></url>
   <url><loc>https://docs.auths.dev/assurance</loc></url>
   <url><loc>https://docs.auths.dev/authority</loc></url>
+  <url><loc>https://docs.auths.dev/authority/constraints</loc></url>
+  <url><loc>https://docs.auths.dev/authority/create</loc></url>
+  <url><loc>https://docs.auths.dev/authority/delegate</loc></url>
+  <url><loc>https://docs.auths.dev/authority/delegate/depth-and-chain</loc></url>
+  <url><loc>https://docs.auths.dev/authority/delegate/widening-failures</loc></url>
   <url><loc>https://docs.auths.dev/authority/execute</loc></url>
   <url><loc>https://docs.auths.dev/authority/lifecycle</loc></url>
+  <url><loc>https://docs.auths.dev/authority/lifecycle/budgets</loc></url>
+  <url><loc>https://docs.auths.dev/authority/lifecycle/revocation-and-status</loc></url>
+  <url><loc>https://docs.auths.dev/authority/lifecycle/uses-and-replay</loc></url>
+  <url><loc>https://docs.auths.dev/authority/lifecycle/validity-and-expiry</loc></url>
   <url><loc>https://docs.auths.dev/authority/model</loc></url>
+  <url><loc>https://docs.auths.dev/authority/plans</loc></url>
   <url><loc>https://docs.auths.dev/authority/plans/approvals</loc></url>
+  <url><loc>https://docs.auths.dev/authority/profiles</loc></url>
+  <url><loc>https://docs.auths.dev/authority/receipts</loc></url>
   <url><loc>https://docs.auths.dev/authority/receipts/disclosure</loc></url>
+  <url><loc>https://docs.auths.dev/authority/resume</loc></url>
+  <url><loc>https://docs.auths.dev/authority/verify</loc></url>
   <url><loc>https://docs.auths.dev/developers</loc></url>
   <url><loc>https://docs.auths.dev/developers/cli</loc></url>
   <url><loc>https://docs.auths.dev/developers/errors</loc></url>

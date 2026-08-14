@@ -31,7 +31,7 @@ See the independent boundaries between identity evidence, cryptographic suites, 
 
 ## Related topics
 
-- [Authority](/authority) — Create, narrow, execute, recover, and verify exact permission for an application effect.
+- [Authority](/authority) — Create, delegate, execute, resume, and verify exact authority with progressively deeper controls.
 
 _Page identity: auths.page.identity-trust/1 · Product contract: auths.page.identity-trust/1_
 

@@ -98,42 +98,140 @@
       "id": "auths.page.authority/1",
       "path": "/authority",
       "title": "Authority",
-      "description": "Create, narrow, execute, recover, and verify exact permission for an application effect.",
+      "description": "Create, delegate, execute, resume, and verify exact authority with progressively deeper controls.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.constraints/1",
+      "path": "/authority/constraints",
+      "title": "Constraints",
+      "description": "Control action, resource, time, use, budget, depth, audience, and critical extensions.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.create/1",
+      "path": "/authority/create",
+      "title": "Create",
+      "description": "Create one bounded authority artifact from parsed application intent.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.delegate/1",
+      "path": "/authority/delegate",
+      "title": "Delegate",
+      "description": "Pass a strictly narrower subset of authority to another person, workload, or agent.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.delegate.depth/1",
+      "path": "/authority/delegate/depth-and-chain",
+      "title": "Depth and chain",
+      "description": "Reason about delegation depth and the complete signed chain.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.delegate.widening/1",
+      "path": "/authority/delegate/widening-failures",
+      "title": "Widening failures",
+      "description": "Exercise every way a child might attempt to gain power its parent did not pass down.",
       "section": "authority"
     },
     {
       "id": "auths.page.architecture.trust-boundaries/1",
       "path": "/authority/execute",
-      "title": "Trust boundaries",
-      "description": "Authorization before provider entry.",
+      "title": "Execute",
+      "description": "Execute a sealed command through a closed gateway that alone can reach provider credentials.",
       "section": "authority"
     },
     {
       "id": "auths.page.authority.lifecycle/1",
       "path": "/authority/lifecycle",
-      "title": "Authority lifecycle",
-      "description": "Follow authority through authoring, attenuation, use, expiry, revocation, and exhaustion.",
+      "title": "Lifecycle",
+      "description": "Track when authority is valid, revoked, consumed, replayed, exhausted, or over budget.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.lifecycle.budgets/1",
+      "path": "/authority/lifecycle/budgets",
+      "title": "Budgets",
+      "description": "Reserve and consume numeric or profile-defined budgets with the same atomic boundary as uses.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.lifecycle.revocation/1",
+      "path": "/authority/lifecycle/revocation-and-status",
+      "title": "Revocation and status",
+      "description": "Apply issuer-owned status without pretending it is an offline cryptographic fact.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.lifecycle.replay/1",
+      "path": "/authority/lifecycle/uses-and-replay",
+      "title": "Uses and replay",
+      "description": "Consume bounded uses atomically and reject exact replay.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.lifecycle.validity/1",
+      "path": "/authority/lifecycle/validity-and-expiry",
+      "title": "Validity and expiry",
+      "description": "Evaluate not-before and expiry bounds at an explicit observation time.",
       "section": "authority"
     },
     {
       "id": "auths.page.concepts.tour/1",
       "path": "/authority/model",
-      "title": "Auths in fifteen minutes",
-      "description": "Understand five nouns, five verbs, and one complete bounded-effect lifecycle.",
+      "title": "Authority model",
+      "description": "Understand proof-carrying, bounded authority before choosing advanced controls.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.plans/1",
+      "path": "/authority/plans",
+      "title": "Plans",
+      "description": "Commit multiple ordered operations as one reviewable plan.",
       "section": "authority"
     },
     {
       "id": "auths.page.authority.approval-plans/1",
       "path": "/authority/plans/approvals",
-      "title": "Approval-bound plans",
-      "description": "Bind threshold or ordered approval to the exact operations, bytes, and order under review.",
+      "title": "Transaction-bound approvals",
+      "description": "Bind one or more approvals to the exact bytes and order of a plan.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.profiles/1",
+      "path": "/authority/profiles",
+      "title": "Profiles",
+      "description": "Map application actions, resources, inputs, budgets, commands, and receipts without coupling adjacent components.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.receipts/1",
+      "path": "/authority/receipts",
+      "title": "Receipts",
+      "description": "Use signed decision and execution receipts as portable integrity evidence.",
       "section": "authority"
     },
     {
       "id": "auths.page.authority.receipts-disclosure/1",
       "path": "/authority/receipts/disclosure",
-      "title": "Receipts and disclosure",
-      "description": "Verify outcome evidence while revealing only what the viewer is authorized to inspect.",
+      "title": "Bounded disclosure",
+      "description": "Reveal an opaque, summary, or full receipt view only when disclosure authority permits it.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.resume/1",
+      "path": "/authority/resume",
+      "title": "Resume",
+      "description": "Continue an existing execution from its opaque reference without repeating a possibly completed effect.",
+      "section": "authority"
+    },
+    {
+      "id": "auths.page.authority.verify/1",
+      "path": "/authority/verify",
+      "title": "Verify",
+      "description": "Verify authority, decisions, or receipts without acquiring an effect-capable execution handle.",
       "section": "authority"
     },
     {

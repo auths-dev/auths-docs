@@ -12,12 +12,26 @@
 - [Delegate one tool](/agents/quickstart.md) — Give an agent exactly one tool and one bounded use.
 - [Agent skills and plugins](/agents/skills-and-plugins.md) — Use versioned Auths tooling without putting credentials or policy meaning in prompts.
 - [Assurance](/assurance.md) — Claims linked to bounded evidence and limitations.
-- [Authority](/authority.md) — Create, narrow, execute, recover, and verify exact permission for an application effect.
-- [Trust boundaries](/authority/execute.md) — Authorization before provider entry.
-- [Authority lifecycle](/authority/lifecycle.md) — Follow authority through authoring, attenuation, use, expiry, revocation, and exhaustion.
-- [Auths in fifteen minutes](/authority/model.md) — Understand five nouns, five verbs, and one complete bounded-effect lifecycle.
-- [Approval-bound plans](/authority/plans/approvals.md) — Bind threshold or ordered approval to the exact operations, bytes, and order under review.
-- [Receipts and disclosure](/authority/receipts/disclosure.md) — Verify outcome evidence while revealing only what the viewer is authorized to inspect.
+- [Authority](/authority.md) — Create, delegate, execute, resume, and verify exact authority with progressively deeper controls.
+- [Constraints](/authority/constraints.md) — Control action, resource, time, use, budget, depth, audience, and critical extensions.
+- [Create](/authority/create.md) — Create one bounded authority artifact from parsed application intent.
+- [Delegate](/authority/delegate.md) — Pass a strictly narrower subset of authority to another person, workload, or agent.
+- [Depth and chain](/authority/delegate/depth-and-chain.md) — Reason about delegation depth and the complete signed chain.
+- [Widening failures](/authority/delegate/widening-failures.md) — Exercise every way a child might attempt to gain power its parent did not pass down.
+- [Execute](/authority/execute.md) — Execute a sealed command through a closed gateway that alone can reach provider credentials.
+- [Lifecycle](/authority/lifecycle.md) — Track when authority is valid, revoked, consumed, replayed, exhausted, or over budget.
+- [Budgets](/authority/lifecycle/budgets.md) — Reserve and consume numeric or profile-defined budgets with the same atomic boundary as uses.
+- [Revocation and status](/authority/lifecycle/revocation-and-status.md) — Apply issuer-owned status without pretending it is an offline cryptographic fact.
+- [Uses and replay](/authority/lifecycle/uses-and-replay.md) — Consume bounded uses atomically and reject exact replay.
+- [Validity and expiry](/authority/lifecycle/validity-and-expiry.md) — Evaluate not-before and expiry bounds at an explicit observation time.
+- [Authority model](/authority/model.md) — Understand proof-carrying, bounded authority before choosing advanced controls.
+- [Plans](/authority/plans.md) — Commit multiple ordered operations as one reviewable plan.
+- [Transaction-bound approvals](/authority/plans/approvals.md) — Bind one or more approvals to the exact bytes and order of a plan.
+- [Profiles](/authority/profiles.md) — Map application actions, resources, inputs, budgets, commands, and receipts without coupling adjacent components.
+- [Receipts](/authority/receipts.md) — Use signed decision and execution receipts as portable integrity evidence.
+- [Bounded disclosure](/authority/receipts/disclosure.md) — Reveal an opaque, summary, or full receipt view only when disclosure authority permits it.
+- [Resume](/authority/resume.md) — Continue an existing execution from its opaque reference without repeating a possibly completed effect.
+- [Verify](/authority/verify.md) — Verify authority, decisions, or receipts without acquiring an effect-capable execution handle.
 - [Developers](/developers.md) — Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.
 - [Auths CLI](/developers/cli.md) — Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.
 - [Outcomes and errors](/developers/errors.md) — Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.
