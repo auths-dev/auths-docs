@@ -18,8 +18,8 @@ const starts = [
     title: "Delegate without widening",
     description:
       "Let an agent do less than its parent—bounded by action, time, uses, and depth.",
-    href: "#model",
-    cta: "See the authority model",
+    href: "/start/delegate-agent",
+    cta: "Delegate to an agent",
   },
   {
     number: "03",
@@ -27,8 +27,8 @@ const starts = [
     title: "Verify what happened",
     description:
       "Read a safe receipt summary, then disclose details only to an authorized viewer.",
-    href: "#receipts",
-    cta: "Explore receipts",
+    href: "/start/verify-receipt",
+    cta: "Verify a receipt",
   },
 ];
 

@@ -32,16 +32,14 @@ export function DocsLayout({ children }: { children: ReactNode }) {
         </div>
         <p>START</p>
         <Link className="active" href="/guides/protect-rest-effect">Protect a REST effect</Link>
-        <span>Delegate to an agent</span>
-        <span>Verify a receipt</span>
+        <Link href="/start/delegate-agent">Delegate to an agent</Link>
+        <Link href="/start/verify-receipt">Verify a receipt</Link>
         <p>CONCEPTS</p>
-        <span>Exact effects</span>
-        <span>Identity vs authority</span>
-        <span>Outcomes</span>
+        <Link href="/concepts">Five nouns</Link>
+        <Link href="/architecture">Identity vs authority</Link>
+        <Link href="/operations">Outcomes and recovery</Link>
         <p>REFERENCE</p>
-        <span>Rust SDK</span>
-        <span>TypeScript SDK</span>
-        <span>Python SDK</span>
+        <Link href="/sdk">SDK reference</Link>
       </aside>
 
       <button

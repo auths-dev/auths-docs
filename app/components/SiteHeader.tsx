@@ -15,8 +15,8 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
         <nav className="header-nav" aria-label="Primary navigation">
           <Link href="/guides/protect-rest-effect">Start</Link>
           <Link href="/sdk">SDK</Link>
-          <Link href="/#model">Concepts</Link>
-          <Link href="/#receipts">Architecture</Link>
+          <Link href="/concepts">Concepts</Link>
+          <Link href="/architecture">Architecture</Link>
         </nav>
         <div className="header-search">
           <SearchDialog />
