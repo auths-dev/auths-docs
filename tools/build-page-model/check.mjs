@@ -9,5 +9,5 @@ for (const id of ["auths.page.home/1", "auths.page.start.rest-effect/1", "auths.
 }
 assert.deepEqual(
   affectedPages(["auths.operation.delegate/1"]).map((page) => page.id).sort(),
-  ["auths.page.reference.sdk/1", "auths.page.start.delegate-agent/1"],
+  ["auths.page.agents/1", "auths.page.authority/1", "auths.page.reference.sdk/1", "auths.page.start.delegate-agent/1"],
 );

@@ -169,5 +169,89 @@
     "sections": [
       { "id": "claims", "title": "Show what the evidence proves", "provenance": "editorial-narrative", "body": ["Every claim names its evidence, release, scope, and limitation."] }
     ]
+  },
+  {
+    "id": "auths.page.start/1",
+    "path": "/get-started",
+    "kind": "landing",
+    "title": "Get started",
+    "description": "Choose the shortest safe path from an outcome to working Auths authority.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "choose", "title": "Start with what you need to protect", "provenance": "editorial-narrative", "body": ["Choose an application effect, delegated agent action, production runtime, or verification-only path before learning the deeper machinery."] }
+    ]
+  },
+  {
+    "id": "auths.page.identity-trust/1",
+    "path": "/identity-trust",
+    "kind": "landing",
+    "title": "Identity & trust",
+    "description": "Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.",
+    "depth": "understand",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "separation", "title": "Identity says who; authority says what", "provenance": "editorial-narrative", "body": ["Authentication evidence can inform authorization, but it never becomes permission merely by arriving successfully."] }
+    ]
+  },
+  {
+    "id": "auths.page.authority/1",
+    "path": "/authority",
+    "kind": "landing",
+    "title": "Authority",
+    "description": "Create, narrow, execute, recover, and verify exact permission for an application effect.",
+    "depth": "understand",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.delegate/1", "auths.operation.execute/1", "auths.operation.resume/1", "auths.operation.verify/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "verbs", "title": "Five verbs, one authority lifecycle", "provenance": "editorial-narrative", "body": ["Create, delegate, execute, resume, and verify without changing vocabulary as the workflow becomes more sophisticated."] }
+    ]
+  },
+  {
+    "id": "auths.page.agents/1",
+    "path": "/agents",
+    "kind": "landing",
+    "title": "Agents",
+    "description": "Give an agent narrow, inspectable authority instead of ambient credentials.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.delegate/1", "auths.operation.execute/1"], "scenarios": ["auths.scenario.delegation/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "boundary", "title": "Agents propose; closed gateways execute", "provenance": "editorial-narrative", "body": ["An agent cannot manufacture broader authority or reach provider credentials merely because it can call a tool."] }
+    ]
+  },
+  {
+    "id": "auths.page.developers/1",
+    "path": "/developers",
+    "kind": "landing",
+    "title": "Developers",
+    "description": "Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.",
+    "depth": "build",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "tools", "title": "Choose the surface for your application", "provenance": "editorial-narrative", "body": ["Use an idiomatic SDK in process or call the production Runtime API while preserving the same Rust-owned semantics."] }
+    ]
+  },
+  {
+    "id": "auths.page.reference/1",
+    "path": "/reference",
+    "kind": "landing",
+    "title": "APIs & SDKs",
+    "description": "Inspect exact installed SDK operations and production Runtime API contracts.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "surfaces", "title": "Reference meaning before mechanism", "provenance": "editorial-narrative", "body": ["Begin with the product operation, then descend into its Rust, TypeScript, Python, or Runtime API projection."] }
+    ]
   }
 ]

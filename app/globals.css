@@ -2631,6 +2631,132 @@ pre {
   display: inline-flex;
 }
 
+.header-utility-link {
+  border-left: 1px solid var(--line-strong);
+  margin-left: auto;
+  padding-left: 28px;
+}
+
+.topic-landing {
+  padding-bottom: 110px;
+  padding-top: 72px;
+}
+
+.topic-hero {
+  max-width: 780px;
+}
+
+.topic-hero h1 {
+  font-size: clamp(44px, 6vw, 72px);
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  margin: 15px 0 22px;
+}
+
+.topic-hero > p:not(.kicker) {
+  color: var(--ink-soft);
+  font-size: 19px;
+  line-height: 1.65;
+  max-width: 720px;
+}
+
+.topic-recommendation {
+  align-items: center;
+  background: var(--forest);
+  border-radius: 12px;
+  color: var(--surface);
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  margin: 54px 0 72px;
+  padding: 28px 32px;
+}
+
+.topic-recommendation > span {
+  color: var(--mint-bright);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topic-recommendation h2 {
+  color: var(--surface);
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.topic-recommendation p {
+  color: rgb(255 255 255 / 72%);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.topic-recommendation > strong {
+  color: var(--mint-bright);
+  font-size: 26px;
+}
+
+.topic-groups {
+  display: grid;
+  gap: 68px;
+}
+
+.topic-groups > section > h2 {
+  font-size: 25px;
+  letter-spacing: -0.025em;
+  margin: 0 0 22px;
+}
+
+.topic-card-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.topic-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 205px;
+  padding: 25px;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.topic-card:hover {
+  border-color: var(--forest);
+  transform: translateY(-2px);
+}
+
+.topic-card h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.topic-card p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.topic-card > span {
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 650;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.content-provenance {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 @media (max-width: 1200px) {
   .sdk-reference-shell {
     grid-template-columns: 244px minmax(0, 1fr);
@@ -2654,6 +2780,19 @@ pre {
 }
 
 @media (max-width: 980px) {
+  .header-nav {
+    gap: 18px;
+    overflow-x: auto;
+  }
+
+  .header-nav a {
+    white-space: nowrap;
+  }
+
+  .topic-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .sdk-reference-shell {
     display: block;
   }
@@ -2684,6 +2823,24 @@ pre {
 }
 
 @media (max-width: 760px) {
+  .topic-landing {
+    padding-inline: 22px;
+    padding-top: 48px;
+  }
+
+  .topic-recommendation {
+    align-items: start;
+    grid-template-columns: 1fr auto;
+  }
+
+  .topic-recommendation > span {
+    grid-column: 1 / -1;
+  }
+
+  .topic-card-grid {
+    grid-template-columns: 1fr;
+  }
+
   .sdk-reference-section {
     display: block;
     min-height: 0;

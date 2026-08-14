@@ -1,0 +1,13 @@
+{
+  "primary": [
+    "auths.page.start/1",
+    "auths.page.identity-trust/1",
+    "auths.page.authority/1",
+    "auths.page.agents/1",
+    "auths.page.operations.runtime/1",
+    "auths.page.developers/1"
+  ],
+  "utilities": [
+    "auths.page.reference/1"
+  ]
+}

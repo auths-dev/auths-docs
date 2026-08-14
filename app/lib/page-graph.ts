@@ -1,5 +1,5 @@
-import type { PageModel } from "../../schemas/docs-contract";
-import { verifiedPageGraph } from "./content-graph";
+import type { PageModel } from "../../schemas/docs-contract.ts";
+import { verifiedPageGraph } from "./content-graph.ts";
 
 export const pages: readonly PageModel[] = Object.freeze(verifiedPageGraph.pages.map((page) => Object.freeze({
   id: page.id,

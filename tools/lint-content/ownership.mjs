@@ -3,6 +3,8 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildVerifiedPageGraph } from "../../app/lib/content-graph.ts";
+import { primaryNavigation, utilityNavigation } from "../../app/lib/navigation.ts";
+import { topicLandings } from "../../app/lib/topic-landings.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const pages = JSON.parse(await readFile(path.join(root, "content/pages.json"), "utf8"));
@@ -10,6 +12,9 @@ const contract = JSON.parse(await readFile(path.join(root, "contracts/product-co
 const graph = buildVerifiedPageGraph(pages, contract);
 assert.equal(graph.pages.length, pages.length);
 assert.equal(new Set(graph.pages.flatMap((page) => page.sections.map((section) => section.provenance))).size, 3);
+assert.equal(primaryNavigation.length, 6);
+assert.equal(utilityNavigation.length, 1);
+assert.equal(topicLandings.length, 8);
 
 async function walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
