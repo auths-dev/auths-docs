@@ -1,0 +1,66 @@
+[
+  {
+    "id": "auths.page.start.adopt/1", "path": "/get-started/adopt", "kind": "guide", "title": "Adopt Auths incrementally", "description": "Protect one high-value effect beside the systems you already operate.", "depth": "start", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1"], "scenarios": ["auths.scenario.local-rest-effect/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "path", "title": "Compose before replacing", "provenance": "editorial-narrative", "body": ["Keep your identity provider, policy engine, cloud IAM, transport, and provider gateway. Add Auths to one exact effect, compare decisions without effects, then enforce at the existing gateway.", "Expand one dimension at a time only after success, denial, uncertainty, and rollback are observable."] }]
+  },
+  {
+    "id": "auths.page.adopt.plan/1", "path": "/adopt/plan", "kind": "guide", "title": "Plan an Auths adoption", "description": "Inventory effects and boundaries without collecting credentials or unnecessary business data.", "depth": "build", "status": "preview", "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "inventory", "title": "Inventory ownership, not secret values", "provenance": "editorial-narrative", "body": ["Record the effect entry point, actor source, existing roles or scopes, credential location, approval owner, replay behavior, audit evidence, and unknown-outcome handling. Record classifications and references—not tokens, private keys, raw payloads, or full receipts."] },
+      { "id": "sequence", "title": "Move through reversible phases", "provenance": "editorial-narrative", "body": ["Inventory, model, verify in shadow, compare, enforce one effect, observe, then expand. Every phase names a rollback and a stop condition."] }
+    ]
+  },
+  {
+    "id": "auths.page.adopt.signed-requests/1", "path": "/adopt/signed-requests", "kind": "integration", "title": "Add Auths to signed requests", "description": "Keep request authentication while binding authority to exact application bytes.", "depth": "build", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": ["auths.scenario.offline-verification/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "compose", "title": "Authentication and authority answer different questions", "provenance": "editorial-narrative", "body": ["The existing signature proves who controlled a key and protects its signed fields. Auths adds attenuated authority, exact action commitment, lifecycle state, approvals, closed execution, and receipts only where needed."] }]
+  },
+  {
+    "id": "auths.page.adopt.oauth-oidc/1", "path": "/adopt/oauth-oidc", "kind": "integration", "title": "Keep OAuth and OIDC", "description": "Retain login and session identity while adding bounded effect authority.", "depth": "build", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.execute/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "compose", "title": "The session identifies the actor", "provenance": "editorial-narrative", "body": ["Continue using OAuth or OIDC for login, consent, session management, and identity claims. Translate accepted session evidence into explicit Auths trust context; do not treat a broad scope as proof of one exact effect."] }]
+  },
+  {
+    "id": "auths.page.adopt.api-keys/1", "path": "/adopt/api-keys", "kind": "integration", "title": "Move beyond ambient API keys", "description": "Keep provider keys inside the gateway and give callers exact authority instead.", "depth": "build", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1"], "scenarios": ["auths.scenario.local-rest-effect/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "boundary", "title": "Do not send the provider key to the caller", "provenance": "editorial-narrative", "body": ["Wrap the existing provider client in a closed gateway. The caller presents bounded authority and an exact command; the gateway acquires the key only after native authorization and durable reservation."] }]
+  },
+  {
+    "id": "auths.page.adopt.cloud-iam/1", "path": "/adopt/cloud-iam", "kind": "integration", "title": "Compose with cloud IAM", "description": "Use workload identity and short-lived credentials without making IAM the application-effect model.", "depth": "build", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": ["auths.scenario.recovery/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "compose", "title": "IAM authorizes provider access; Auths authorizes the exact effect", "provenance": "editorial-narrative", "body": ["Keep workload federation, roles, and restricted credentials. Add Auths where the application must commit exact resources, order, approvals, use limits, recovery state, and receipts across organizational boundaries."] }]
+  },
+  {
+    "id": "auths.page.adopt.policy-engines/1", "path": "/adopt/policy-engines", "kind": "integration", "title": "Compose with policy engines", "description": "Use Cedar, OPA, or ReBAC decisions as explicit bounded context.", "depth": "build", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "compose", "title": "Keep rich policy evaluation where it belongs", "provenance": "editorial-narrative", "body": ["The policy engine continues to answer relationship and attribute questions. Record the bounded decision input or commitment that Auths actually relied on; never imply Auths replaced the policy model."] }]
+  },
+  {
+    "id": "auths.page.adopt.capabilities/1", "path": "/adopt/capabilities", "kind": "integration", "title": "Bridge existing capabilities", "description": "Import UCAN, Biscuit, or macaroon authority without inventing properties they do not provide.", "depth": "build", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.delegate/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "honesty", "title": "Map protocol, profile, and state responsibilities separately", "provenance": "editorial-narrative", "body": ["Document which attenuation properties come from the source capability, which exact-effect rules come from an application profile, and which replay or budget properties require durable external state."] }]
+  },
+  {
+    "id": "auths.page.adopt.approvals/1", "path": "/adopt/approvals", "kind": "integration", "title": "Bind existing approvals", "description": "Turn approval evidence into exact transaction context, never reusable ambient permission.", "depth": "build", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1"], "scenarios": ["auths.scenario.approved-plan/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [{ "id": "binding", "title": "Approve the bytes that will execute", "provenance": "tested-scenario", "scenario": "auths.scenario.approved-plan/1" }]
+  },
+  {
+    "id": "auths.page.adopt.shadow-mode/1", "path": "/adopt/shadow-mode", "kind": "guide", "title": "Verify in shadow mode", "description": "Compare Auths decisions with current enforcement without authorizing or executing effects.", "depth": "build", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": ["auths.scenario.offline-verification/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "inert", "title": "Shadow mode is cryptographically inert", "provenance": "editorial-narrative", "body": ["It may parse, verify, classify, and compare bounded decisions. It cannot mint an opaque executable authorization object, reserve a use, acquire provider credentials, or call a provider."] },
+      { "id": "records", "title": "Store bounded comparisons", "provenance": "editorial-narrative", "body": ["Record commitments, decision classes, stable reason codes, timing, and correlation identifiers. Exclude credentials, raw business payloads, sealed commands, and full receipt contents."] }
+    ]
+  },
+  {
+    "id": "auths.page.adopt.cutover/1", "path": "/adopt/cutover", "kind": "guide", "title": "Cut over one protected effect", "description": "Enforce, observe, reconcile, and roll back through one existing gateway.", "depth": "operate", "status": "preview", "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1", "auths.operation.resume/1"], "scenarios": ["auths.scenario.runtime-effect/1", "auths.scenario.recovery/1"], "endpoints": ["auths.endpoint.executions/1", "auths.endpoint.execution-resume/1"], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "preconditions", "title": "Cut over only with reversible evidence", "provenance": "editorial-narrative", "body": ["Require shadow agreement, durable state, provider idempotency or reconciliation, custody readiness, telemetry, explicit stop conditions, and a tested rollback switch before enforcement."] },
+      { "id": "rollback", "title": "Rollback preserves evidence", "provenance": "editorial-narrative", "body": ["Return traffic to the previous gateway without erasing Auths decision comparisons, reservations, recovery references, or receipts. Reconcile any provider-unknown work before another attempt."] }
+    ]
+  }
+]
