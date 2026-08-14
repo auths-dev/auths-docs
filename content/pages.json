@@ -1,0 +1,173 @@
+[
+  {
+    "id": "auths.page.home/1",
+    "path": "/",
+    "kind": "landing",
+    "title": "Auths documentation",
+    "description": "Precise, portable authority for people and agents.",
+    "depth": "understand",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "promise", "title": "Authority for the exact thing", "provenance": "editorial-narrative", "body": ["Auths gives people and agents precise, portable permission to do one bounded thing—and leaves cryptographic evidence of what happened."] }
+    ]
+  },
+  {
+    "id": "auths.page.start.rest-effect/1",
+    "path": "/guides/protect-rest-effect",
+    "kind": "guide",
+    "title": "Protect a REST effect",
+    "description": "Authorize one exact application effect.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.execute/1"], "scenarios": ["auths.scenario.rest-effect/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "outcome", "title": "Outcome", "provenance": "editorial-narrative", "body": ["Protect one application effect and see replay or changed bytes fail closed."] },
+      { "id": "example", "title": "Run the scenario", "provenance": "tested-scenario", "scenario": "auths.scenario.rest-effect/1" }
+    ]
+  },
+  {
+    "id": "auths.page.reference.sdk/1",
+    "path": "/reference/sdk",
+    "kind": "sdk-reference",
+    "title": "SDK reference",
+    "description": "The five Auths verbs across Rust, TypeScript, and Python.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "generated",
+    "uses": { "operations": ["auths.operation.create/1", "auths.operation.delegate/1", "auths.operation.execute/1", "auths.operation.resume/1", "auths.operation.verify/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "operations", "title": "Operations", "provenance": "generated-fact", "factKind": "operation", "fact": "auths.operation.create/1" }
+    ]
+  },
+  {
+    "id": "auths.page.reference.runtime-api/1",
+    "path": "/reference/runtime-api",
+    "kind": "runtime-api-reference",
+    "title": "Runtime API reference",
+    "description": "The HTTPS production runtime contract.",
+    "depth": "inspect",
+    "status": "preview",
+    "owner": "generated",
+    "uses": { "operations": [], "scenarios": [], "endpoints": ["auths.endpoint.health/1", "auths.endpoint.authorities/1", "auths.endpoint.executions/1", "auths.endpoint.execution-resume/1", "auths.endpoint.receipt-summary/1"], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "endpoints", "title": "Endpoints", "provenance": "generated-fact", "factKind": "endpoint", "fact": "auths.endpoint.health/1" }
+    ]
+  },
+  {
+    "id": "auths.page.start.delegate-agent/1",
+    "path": "/start/delegate-agent",
+    "kind": "guide",
+    "title": "Delegate to an agent",
+    "description": "Pass on narrower authority without widening.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.delegate/1"], "scenarios": ["auths.scenario.delegation/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "meaning", "title": "Delegation only gets narrower", "provenance": "editorial-narrative", "body": ["An agent receives less authority than its parent, never more."] },
+      { "id": "example", "title": "Run the scenario", "provenance": "tested-scenario", "scenario": "auths.scenario.delegation/1" }
+    ]
+  },
+  {
+    "id": "auths.page.start.verify-receipt/1",
+    "path": "/start/verify-receipt",
+    "kind": "guide",
+    "title": "Verify a receipt",
+    "description": "Verify portable evidence and disclose it safely.",
+    "depth": "start",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.verify/1"], "scenarios": ["auths.scenario.receipt-verification/1"], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "meaning", "title": "Evidence without oversharing", "provenance": "editorial-narrative", "body": ["Begin with a bounded summary and require authorization before revealing sensitive detail."] },
+      { "id": "example", "title": "Run the scenario", "provenance": "tested-scenario", "scenario": "auths.scenario.receipt-verification/1" }
+    ]
+  },
+  {
+    "id": "auths.page.concepts.five-nouns/1",
+    "path": "/concepts",
+    "kind": "architecture",
+    "title": "Five nouns",
+    "description": "Actor, action, authority, outcome, and receipt.",
+    "depth": "understand",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "model", "title": "One durable vocabulary", "provenance": "editorial-narrative", "body": ["The same five nouns remain useful from a first integration through protocol inspection."] }
+    ]
+  },
+  {
+    "id": "auths.page.architecture.system-map/1",
+    "path": "/architecture",
+    "kind": "architecture",
+    "title": "System map",
+    "description": "The native waist, replaceable adapters, and closed gateways.",
+    "depth": "understand",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "waist", "title": "Meaning stays in the native waist", "provenance": "editorial-narrative", "body": ["Identity, transport, custody, state, and providers remain replaceable around one semantic core."] }
+    ]
+  },
+  {
+    "id": "auths.page.operations.runtime/1",
+    "path": "/operations",
+    "kind": "operations",
+    "title": "Production operations",
+    "description": "Durable state, custody, observability, and recovery.",
+    "depth": "operate",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": ["auths.endpoint.health/1"], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "boundary", "title": "Operate the closed gateway", "provenance": "editorial-narrative", "body": ["Keep provider credentials behind the runtime boundary and preserve durable recovery state."] }
+    ]
+  },
+  {
+    "id": "auths.page.architecture.trust-boundaries/1",
+    "path": "/architecture/trust-boundaries",
+    "kind": "architecture",
+    "title": "Trust boundaries",
+    "description": "Authorization before provider entry.",
+    "depth": "verify",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": ["auths.operation.execute/1"], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "boundary", "title": "Transport is not authority", "provenance": "editorial-narrative", "body": ["Successful delivery never authorizes an effect."] }
+    ]
+  },
+  {
+    "id": "auths.page.integrations.composition/1",
+    "path": "/integrations",
+    "kind": "integration",
+    "title": "Integrations",
+    "description": "Compose Auths with identity, policy, cloud, and capability systems.",
+    "depth": "build",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "composition", "title": "Auths with your existing systems", "provenance": "editorial-narrative", "body": ["Keep identity, policy, transport, and cloud systems in their legitimate roles while adding exact effect authority."] }
+    ]
+  },
+  {
+    "id": "auths.page.assurance.evidence/1",
+    "path": "/assurance",
+    "kind": "assurance",
+    "title": "Assurance",
+    "description": "Claims linked to bounded evidence and limitations.",
+    "depth": "verify",
+    "status": "preview",
+    "owner": "editorial",
+    "uses": { "operations": [], "scenarios": [], "endpoints": [], "profiles": [], "claims": [] },
+    "sections": [
+      { "id": "claims", "title": "Show what the evidence proves", "provenance": "editorial-narrative", "body": ["Every claim names its evidence, release, scope, and limitation."] }
+    ]
+  }
+]

@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { affectedPages, verifiedPageGraph } from "../../app/lib/content-graph.ts";
 
-const source = await readFile(new URL("../../app/lib/page-graph.ts", import.meta.url), "utf8");
+assert.ok(verifiedPageGraph.pages.length >= 12);
+assert.equal(new Set(verifiedPageGraph.pages.map((page) => page.id)).size, verifiedPageGraph.pages.length);
+assert.equal(new Set(verifiedPageGraph.pages.map((page) => page.path)).size, verifiedPageGraph.pages.length);
 for (const id of ["auths.page.home/1", "auths.page.start.rest-effect/1", "auths.page.reference.sdk/1"]) {
-  assert.match(source, new RegExp(id.replaceAll(".", "\\.")));
+  assert.ok(verifiedPageGraph.pages.some((page) => page.id === id));
 }
+assert.deepEqual(
+  affectedPages(["auths.operation.delegate/1"]).map((page) => page.id).sort(),
+  ["auths.page.reference.sdk/1", "auths.page.start.delegate-agent/1"],
+);

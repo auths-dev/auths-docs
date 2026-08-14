@@ -1,0 +1,80 @@
+import rawPages from "../../content/pages.json" with { type: "json" };
+import rawContract from "../../contracts/product-contract.fixture.json" with { type: "json" };
+import { parseAuthoredPageSource, type AuthoredPageSource } from "../../schemas/content.ts";
+
+type ProductContract = Readonly<{
+  schema: string;
+  digest: string;
+  operations: readonly Readonly<{ id: string }>[];
+  scenarios: readonly Readonly<{ id: string }>[];
+  runtimeFacts: Readonly<{ endpoints: readonly Readonly<{ id: string }>[] }>;
+}>;
+
+export type VerifiedPageGraph = Readonly<{
+  contractDigest: string;
+  pages: readonly AuthoredPageSource[];
+}>;
+
+function identitySet(values: readonly Readonly<{ id: string }>[]): ReadonlySet<string> {
+  return new Set(values.map((value) => value.id));
+}
+
+export function buildVerifiedPageGraph(pagesInput: unknown, contractInput: unknown): VerifiedPageGraph {
+  if (!Array.isArray(pagesInput)) throw new TypeError("page graph input must be an array");
+  const contract = contractInput as ProductContract;
+  if (contract?.schema !== "auths.docs.contract/1" || !/^[a-f0-9]{64}$/.test(contract.digest)) {
+    throw new TypeError("product contract is invalid");
+  }
+  const pages = pagesInput.map(parseAuthoredPageSource);
+  const pageIds = new Set<string>();
+  const paths = new Set<string>();
+  const operations = identitySet(contract.operations);
+  const scenarios = identitySet(contract.scenarios);
+  const endpoints = identitySet(contract.runtimeFacts.endpoints);
+  for (const page of pages) {
+    if (pageIds.has(page.id)) throw new TypeError(`duplicate page identity ${page.id}`);
+    if (paths.has(page.path)) throw new TypeError(`duplicate page path ${page.path}`);
+    pageIds.add(page.id);
+    paths.add(page.path);
+    for (const id of page.uses.operations) if (!operations.has(id)) throw new TypeError(`${page.id} references unknown operation ${id}`);
+    for (const id of page.uses.scenarios) if (!scenarios.has(id)) throw new TypeError(`${page.id} references unknown scenario ${id}`);
+    for (const id of page.uses.endpoints) if (!endpoints.has(id)) throw new TypeError(`${page.id} references unknown endpoint ${id}`);
+    if (page.uses.profiles.length > 0 || page.uses.claims.length > 0) throw new TypeError(`${page.id} references facts absent from this fixture bundle`);
+    for (const section of page.sections) {
+      if (section.provenance === "tested-scenario" && !page.uses.scenarios.includes(section.scenario)) {
+        throw new TypeError(`${page.id} does not declare scenario ${section.scenario}`);
+      }
+      if (section.provenance === "generated-fact") {
+        const declared = section.factKind === "operation"
+          ? page.uses.operations
+          : section.factKind === "endpoint"
+            ? page.uses.endpoints
+            : section.factKind === "profile"
+              ? page.uses.profiles
+              : page.uses.claims;
+        if (!declared.includes(section.fact)) throw new TypeError(`${page.id} does not declare fact ${section.fact}`);
+      }
+    }
+  }
+  return Object.freeze({ contractDigest: contract.digest, pages: Object.freeze(pages) });
+}
+
+export const verifiedPageGraph = buildVerifiedPageGraph(rawPages, rawContract);
+
+export function contentPageByPath(path: string): AuthoredPageSource {
+  const normalized = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+  const page = verifiedPageGraph.pages.find((candidate) => candidate.path === normalized);
+  if (!page) throw new TypeError(`unknown content path ${normalized}`);
+  return page;
+}
+
+export function affectedPages(semanticIdentities: readonly string[]): readonly AuthoredPageSource[] {
+  const changed = new Set(semanticIdentities);
+  return verifiedPageGraph.pages.filter((page) => [
+    ...page.uses.operations,
+    ...page.uses.scenarios,
+    ...page.uses.endpoints,
+    ...page.uses.profiles,
+    ...page.uses.claims,
+  ].some((identity) => changed.has(identity)));
+}

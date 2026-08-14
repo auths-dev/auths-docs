@@ -1,0 +1,27 @@
+{
+  "schema": "auths.docs.contract/1",
+  "digest": "748877813ac4250d18cb846bb1c751182796c10967cc92b73c5f56f0295169a4",
+  "operations": [
+    { "id": "auths.operation.create/1" },
+    { "id": "auths.operation.delegate/1" },
+    { "id": "auths.operation.execute/1" },
+    { "id": "auths.operation.resume/1" },
+    { "id": "auths.operation.verify/1" }
+  ],
+  "scenarios": [
+    { "id": "auths.scenario.delegation/1" },
+    { "id": "auths.scenario.receipt-verification/1" },
+    { "id": "auths.scenario.rest-effect/1" }
+  ],
+  "runtimeFacts": {
+    "endpoints": [
+      { "id": "auths.endpoint.health/1" },
+      { "id": "auths.endpoint.version/1" },
+      { "id": "auths.endpoint.authorities/1" },
+      { "id": "auths.endpoint.executions/1" },
+      { "id": "auths.endpoint.execution-resume/1" },
+      { "id": "auths.endpoint.receipt-summary/1" },
+      { "id": "auths.endpoint.receipt-disclosure/1" }
+    ]
+  }
+}
