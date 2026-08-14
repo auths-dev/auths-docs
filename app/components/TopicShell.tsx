@@ -20,10 +20,9 @@ export function TopicShell({ children, pageId }: { children: ReactNode; pageId: 
     label,
     items: sectionNodes
       .filter((page) => page.id !== sectionRoot.id && page.navGroup === label)
-      .sort((left, right) => left.path.localeCompare(right.path))
       .map((page) => ({ id: page.id, href: page.path, label: page.title, depth: depth(page.id, sectionRoot.id) })),
   }));
-  const sequence = sectionNodes.filter((page) => page.id !== sectionRoot.id).sort((left, right) => left.path.localeCompare(right.path));
+  const sequence = sectionNodes.filter((page) => page.id !== sectionRoot.id);
   const index = sequence.findIndex((page) => page.id === current.id);
   const previous = index > 0 ? sequence[index - 1] : null;
   const next = index >= 0 && index < sequence.length - 1 ? sequence[index + 1] : null;
@@ -47,4 +46,3 @@ export function TopicShell({ children, pageId }: { children: ReactNode; pageId: 
     <SiteFooter />
   </div>;
 }
-

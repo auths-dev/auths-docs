@@ -16,11 +16,11 @@ type Choice = Readonly<{ effect: Effect; actor: Actor; trust: Trust; authority: 
 const initial: Choice = { effect: "in-process", actor: "person", trust: "raw-key", authority: "direct", state: "replay", custody: "development", posture: "evaluation" };
 
 function recommendation(choice: Choice): Readonly<{ path: string; title: string; reasons: readonly string[] }> {
-  if (choice.authority === "verification" || choice.effect === "evidence") return { path: "/get-started/verify", title: "Verify without executing", reasons: ["You need an inert verification result", "No provider credential or lifecycle mutation is required"] };
-  if (choice.actor === "organization") return { path: "/get-started/cross-company", title: "Authorize across companies", reasons: ["Independent organizations keep separate identity systems", "Portable authority and receipts cross the boundary"] };
-  if (choice.actor === "agent" || choice.authority === "delegated" || choice.authority === "approved-plan") return { path: "/get-started/agent", title: "Delegate one action to an agent", reasons: ["The actor needs attenuated authority", "Credentials remain behind a closed gateway"] };
-  if (choice.effect !== "in-process" || choice.state === "recovery" || choice.custody === "kms-hsm" || choice.posture === "self-hosted") return { path: "/get-started/runtime", title: "Protect a service effect", reasons: ["The effect crosses a service or provider boundary", "Durable state and operational recovery are part of the path"] };
-  return { path: "/get-started/local", title: "Protect one local effect", reasons: ["The effect can remain in process", "Development custody and local replay protection are enough to begin"] };
+  if (choice.authority === "verification" || choice.effect === "evidence") return { path: "/get-started/paths/verification", title: "Verify without executing", reasons: ["You need an inert verification result", "No provider credential or lifecycle mutation is required"] };
+  if (choice.actor === "organization") return { path: "/get-started/paths/cross-company", title: "Authorize across companies", reasons: ["Independent organizations keep separate identity systems", "Portable authority and receipts cross the boundary"] };
+  if (choice.actor === "agent" || choice.authority === "delegated" || choice.authority === "approved-plan") return { path: "/get-started/paths/agent", title: "Delegate one action to an agent", reasons: ["The actor needs attenuated authority", "Credentials remain behind a closed gateway"] };
+  if (choice.effect !== "in-process" || choice.state === "recovery" || choice.custody === "kms-hsm" || choice.posture === "self-hosted") return { path: "/get-started/paths/runtime", title: "Protect a service effect", reasons: ["The effect crosses a service or provider boundary", "Durable state and operational recovery are part of the path"] };
+  return { path: "/get-started/paths/application", title: "Protect one local effect", reasons: ["The effect can remain in process", "Development custody and local replay protection are enough to begin"] };
 }
 
 const fields = [

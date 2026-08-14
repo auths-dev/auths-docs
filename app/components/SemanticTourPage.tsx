@@ -3,15 +3,13 @@ import { contentPageById, runtimeOutcomes } from "../lib/content-graph";
 import { pageById } from "../lib/page-graph";
 import { tourByPage } from "../lib/tours";
 import { PageActions } from "./PageActions";
-import { SiteFooter } from "./SiteFooter";
-import { SiteHeader } from "./SiteHeader";
+import { TopicShell } from "./TopicShell";
 
 export function SemanticTourPage({ pageId }: { pageId: string }) {
   const page = contentPageById(pageId);
   const tour = tourByPage(pageId);
   return (
-    <div className="site-frame tour-site">
-      <SiteHeader compact />
+    <TopicShell pageId={page.id}>
       <main className="tour-page">
         <header className="editorial-hero">
           <p className="kicker">Concept tour</p>
@@ -40,7 +38,6 @@ export function SemanticTourPage({ pageId }: { pageId: string }) {
         <section className="tour-use-grid"><div><span>Use this when</span><p>{tour.useWhen}</p></div><div><span>Do not use this when</span><p>{tour.avoidWhen}</p></div></section>
         <section className="tour-related"><h2>Continue from here</h2><div>{tour.related.map((id) => { const related = pageById(id); return <Link href={related.path} key={id}><strong>{related.title}</strong><span>{related.description}</span><b aria-hidden="true">→</b></Link>; })}</div></section>
       </main>
-      <SiteFooter />
-    </div>
+    </TopicShell>
   );
 }
