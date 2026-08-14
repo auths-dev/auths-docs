@@ -1,10 +1,34 @@
-# Compose with cloud IAM
+# Cloud IAM
 
-Use workload identity and short-lived credentials without making IAM the application-effect model.
+Use short-lived cloud credentials behind a provider gateway without turning IAM into portable authority.
 
-## IAM authorizes provider access; Auths authorizes the exact effect
+## Ownership boundary
 
-Keep workload federation, roles, and restricted credentials. Add Auths where the application must commit exact resources, order, approvals, use limits, recovery state, and receipts across organizational boundaries.
+Cloud IAM continues to own its existing decision. Auths owns only the bounded authority and execution evidence added at the effect boundary.
+
+## Data flow
+
+The authorized Auths command mapped to a least-privilege provider session becomes an explicit input to Auths. The application creates or selects narrow authority, executes through the protected boundary, and retains the resulting receipt.
+
+## Secrets
+
+Keep existing provider and identity credentials in their current custody boundary. Auths artifacts carry commitments and public verification material, never ambient provider credentials.
+
+## State
+
+The existing system remains authoritative for its records. Auths state tracks uses, budgets, lifecycle, reservations, recovery, and receipts for the protected effect.
+
+## Failure ownership
+
+A valid existing credential or approval is not sufficient by itself. Missing, expired, replayed, widened, or mismatched Auths authority fails before the provider is reached.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.runtime-effect/1`.
+
+## Limitations
+
+This composition does not replace the adjacent system or silently translate all of its policy. Begin with one effect whose inputs and failure behavior can be stated exactly.
 
 _Page identity: auths.page.adopt.cloud-iam/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

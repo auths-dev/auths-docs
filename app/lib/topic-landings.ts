@@ -1,9 +1,34 @@
-import rawLandings from "../../content/topic-landings.json" with { type: "json" };
-import { parseTopicLanding, type TopicLanding } from "../../schemas/topic-landing.ts";
+import type { TopicLanding } from "../../schemas/topic-landing.ts";
 import { verifiedPageGraph } from "./content-graph.ts";
+import { siteNodeById } from "./site-tree.ts";
 
 const pageIds = new Set(verifiedPageGraph.pages.map((page) => page.id));
-export const topicLandings: readonly TopicLanding[] = Object.freeze(rawLandings.map(parseTopicLanding));
+const landingPages = verifiedPageGraph.pages.filter((page) => page.pageType === "landing"
+  && page.section !== "home"
+  && verifiedPageGraph.pages.some((candidate) => candidate.parent === page.id));
+
+export const topicLandings: readonly TopicLanding[] = Object.freeze(landingPages.map((page) => {
+  const descendants = verifiedPageGraph.pages.filter((candidate) => candidate.parent === page.id);
+  const groups = [...new Set(descendants.map((candidate) => candidate.navGroup))].map((title) => ({
+    title,
+    cards: descendants.filter((candidate) => candidate.navGroup === title).map((candidate) => ({
+      target: candidate.id,
+      title: candidate.title,
+      description: candidate.description,
+    })),
+  }));
+  const recommendation = descendants[0];
+  return Object.freeze({
+    page: page.id,
+    eyebrow: siteNodeById(page.id).section === "get-started" ? "Get started" : page.title,
+    recommendation: Object.freeze({
+      target: recommendation.id,
+      label: recommendation.title,
+      description: recommendation.description,
+    }),
+    groups: Object.freeze(groups.map((group) => Object.freeze({ ...group, cards: Object.freeze(group.cards.map((card) => Object.freeze(card))) }))),
+  });
+}));
 
 for (const landing of topicLandings) {
   if (!pageIds.has(landing.page)) throw new TypeError(`unknown topic landing page ${landing.page}`);

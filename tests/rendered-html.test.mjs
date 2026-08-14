@@ -101,5 +101,5 @@ test("renders topic-local navigation and location context", async () => {
   assert.match(html, /Agents navigation/);
   assert.match(html, /Agents navigation/);
   assert.match(html, /aria-label="Breadcrumb"/);
-  assert.match(html, /Related topics/);
+  assert.match(html, /href="\/agents\/how-auths-works"/);
 });

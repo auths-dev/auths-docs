@@ -1,22 +1,34 @@
-# Delegate one action to an agent
+# Delegate to an agent
 
-Give an agent exact authority for one tool without exposing ambient credentials.
+Give an agent one narrow tool without placing a broad credential in its process.
 
 ## Outcome
 
-The agent can invoke one allowed action within its time, use, and delegation bounds. It cannot manufacture wider authority.
+The agent receives delegable proof for one permitted operation and cannot widen it.
 
-## Build
+## Before you begin
 
-Tested scenario: `auths.scenario.delegation/1`.
+Identify the tool effect and place its real provider credential behind a trusted executor.
 
-## Agent boundary
+## Build the bounded path
 
-The agent proposes or presents authority. A closed application gateway verifies and performs the effect.
+Create authority at the application boundary, delegate a narrower child to the agent, then send a sealed command to the executor.
 
-## Failure path
+## Run the qualified path
 
-Increase the child action set or use count and observe delegation fail before execution.
+Tested scenario: `auths.scenario.agent-delegation/1`.
+
+## Success means
+
+The delegated action succeeds and returns evidence that can be verified independently of the agent's narrative.
+
+## Fail closed
+
+Widening the action, resource, time, use count, budget, audience, or delegation depth fails closed.
+
+## Continue
+
+Add approved plans if a human or second organization must review exact work before execution.
 
 _Page identity: auths.page.start.agent/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

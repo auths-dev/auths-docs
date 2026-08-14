@@ -1,22 +1,34 @@
-# Protect one local effect
+# Protect an application effect
 
-Create, execute, and verify one bounded application action in process.
+Protect a REST handler, job, or application function with one-use authority.
 
 ## Outcome
 
-One caller can perform one exact route-shaped action once. Replaying it or changing its bytes fails closed.
+A caller can perform one exact application effect and receives a decision and execution receipt.
 
-## Build
+## Before you begin
 
-Tested scenario: `auths.scenario.rest-effect/1`.
+Isolate the effect behind one function and keep its service credential outside untrusted caller code.
 
-## What Auths proved
+## Build the bounded path
 
-The actor held authority for the committed action and the closed gateway returned a bounded outcome. Transport success alone proved nothing.
+Create authority for the exact action and resource, execute it through the SDK boundary, and verify the returned receipt before reporting success.
 
-## Failure path
+## Run the qualified path
 
-Run the same action again to receive a replay denial, then change one application byte to receive a commitment mismatch.
+Tested scenario: `auths.scenario.local-rest-effect/1`.
+
+## Success means
+
+The permitted request succeeds once and its receipt binds the authority, command, context, and outcome.
+
+## Fail closed
+
+A changed resource, replayed authority, or mutated command is denied before the protected function runs.
+
+## Continue
+
+Add durable runtime state when the effect must survive process or host failure.
 
 _Page identity: auths.page.start.local/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

@@ -44,7 +44,7 @@ You need to perform an effect; receipt verification is intentionally inert.
 
 ## Continue from here
 
-- [Verify without executing](/get-started/paths/verification) — Check authority or a receipt locally without provider access or lifecycle mutation.
+- [Verify without executing](/get-started/paths/verification) — Verify a receipt or signed identity without performing an effect.
 - [Assurance](/assurance) — Claims linked to bounded evidence and limitations.
 
 _Page identity: auths.page.authority.receipts-disclosure/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_

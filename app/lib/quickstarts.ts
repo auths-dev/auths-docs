@@ -14,3 +14,7 @@ export function quickstartBySlug(slug: string): Quickstart {
   if (!quickstart) throw new TypeError(`unknown quickstart ${slug}`);
   return quickstart;
 }
+
+export function quickstartByScenario(id: string): Quickstart | null {
+  return quickstarts.find((candidate) => candidate.id === id) ?? null;
+}

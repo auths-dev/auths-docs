@@ -44,12 +44,14 @@
   <url><loc>https://docs.auths.dev/get-started/adoption/signed-requests</loc></url>
   <url><loc>https://docs.auths.dev/get-started/choose</loc></url>
   <url><loc>https://docs.auths.dev/get-started/evaluate</loc></url>
+  <url><loc>https://docs.auths.dev/get-started/paths</loc></url>
   <url><loc>https://docs.auths.dev/get-started/paths/agent</loc></url>
   <url><loc>https://docs.auths.dev/get-started/paths/application</loc></url>
   <url><loc>https://docs.auths.dev/get-started/paths/cross-company</loc></url>
   <url><loc>https://docs.auths.dev/get-started/paths/runtime</loc></url>
   <url><loc>https://docs.auths.dev/get-started/paths/verification</loc></url>
   <url><loc>https://docs.auths.dev/get-started/prerequisites</loc></url>
+  <url><loc>https://docs.auths.dev/get-started/quickstarts</loc></url>
   <url><loc>https://docs.auths.dev/get-started/quickstarts/agent-delegation</loc></url>
   <url><loc>https://docs.auths.dev/get-started/quickstarts/approved-plan</loc></url>
   <url><loc>https://docs.auths.dev/get-started/quickstarts/identity-swap</loc></url>

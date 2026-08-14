@@ -36,7 +36,7 @@ A reusable human-approved flag or broad role is sufficient for the actual risk m
 
 ## Continue from here
 
-- [Authorize across companies](/get-started/paths/cross-company) — Delegate one bounded operation across independent identity and cloud boundaries.
+- [Cross-company authority](/get-started/paths/cross-company) — Authorize one cross-company operation without a shared identity provider, root key, or cloud account.
 - [Authority](/authority) — Create, narrow, execute, recover, and verify exact permission for an application effect.
 
 _Page identity: auths.page.authority.approval-plans/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_

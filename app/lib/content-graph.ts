@@ -3,6 +3,7 @@ import rawDeveloperPages from "../../content/developer-pages.json" with { type: 
 import rawAgentIntegrationPages from "../../content/agent-integration-pages.json" with { type: "json" };
 import rawAdoptionPages from "../../content/adoption-pages.json" with { type: "json" };
 import rawOperationsPages from "../../content/operations-pages.json" with { type: "json" };
+import { getStartedPages } from "../../content/get-started-pages.ts";
 import rawContract from "../../contracts/product-contract.fixture.json" with { type: "json" };
 import { parseAuthoredPageContent, type AuthoredPageSource } from "../../schemas/content.ts";
 import { assertPageContract } from "../../schemas/page-contract.ts";
@@ -84,7 +85,13 @@ export function buildVerifiedPageGraph(pagesInput: unknown, contractInput: unkno
   return Object.freeze({ contractDigest: contract.digest, pages: Object.freeze(pages) });
 }
 
-export const authoredPageInputs: readonly unknown[] = Object.freeze([...rawPages, ...rawDeveloperPages, ...rawAgentIntegrationPages, ...rawAdoptionPages, ...rawOperationsPages]);
+function replacePages(base: readonly unknown[], replacements: readonly unknown[]): readonly unknown[] {
+  const replacementIds = new Set(replacements.map((input) => (input as { id: string }).id));
+  return [...base.filter((input) => !replacementIds.has((input as { id: string }).id)), ...replacements];
+}
+
+const legacyPageInputs: readonly unknown[] = [...rawPages, ...rawDeveloperPages, ...rawAgentIntegrationPages, ...rawAdoptionPages, ...rawOperationsPages];
+export const authoredPageInputs: readonly unknown[] = Object.freeze(replacePages(legacyPageInputs, getStartedPages));
 export const verifiedPageGraph = buildVerifiedPageGraph(authoredPageInputs, rawContract);
 
 export function contentPageByPath(path: string): AuthoredPageSource {

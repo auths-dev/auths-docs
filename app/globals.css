@@ -2714,6 +2714,14 @@ pre {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.quickstart-comparison { margin: 42px 0; }
+.quickstart-comparison > h2 { font-size: 1.35rem; margin-bottom: 14px; }
+.quickstart-comparison-scroll { overflow-x: auto; }
+.quickstart-comparison table { border-collapse: collapse; font-size: .82rem; min-width: 980px; width: 100%; }
+.quickstart-comparison th, .quickstart-comparison td { border-bottom: 1px solid var(--line); padding: 12px 10px; text-align: left; vertical-align: top; }
+.quickstart-comparison thead th { color: var(--muted); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+.quickstart-comparison tbody th { font-weight: 600; min-width: 180px; }
+
 .topic-card {
   border: 1px solid var(--line);
   border-radius: 10px;

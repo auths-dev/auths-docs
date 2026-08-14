@@ -1,12 +1,23 @@
-# Adopt Auths incrementally
+# Adopt incrementally
 
-Protect one high-value effect beside the systems you already operate.
+Adopt Auths around one effect while existing identity, policy, approval, and provider systems continue to operate.
 
-## Compose before replacing
+## Recommended: [Plan adoption](/get-started/adoption/plan)
 
-Keep your identity provider, policy engine, cloud IAM, transport, and provider gateway. Add Auths to one exact effect, compare decisions without effects, then enforce at the existing gateway.
+Choose one effect and map the ownership boundaries before writing integration code.
 
-Expand one dimension at a time only after success, denial, uncertainty, and rollback are observable.
+## Adopt incrementally
 
-_Page identity: auths.page.start.adopt/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
+- [Plan adoption](/get-started/adoption/plan) — Choose one effect and map the ownership boundaries before writing integration code.
+- [Signed requests](/get-started/adoption/signed-requests) — Bind an existing signed request to narrower authority and execution state.
+- [OAuth and OIDC](/get-started/adoption/oauth-oidc) — Keep OAuth or OIDC authentication while adding effect-specific machine authority.
+- [API keys](/get-started/adoption/api-keys) — Move a broad API key behind a closed gateway and expose only bounded Auths authority.
+- [Cloud IAM](/get-started/adoption/cloud-iam) — Use short-lived cloud credentials behind a provider gateway without turning IAM into portable authority.
+- [Policy engines](/get-started/adoption/policy-engines) — Use a Cedar, OPA, or relationship decision as explicit context without duplicating the policy engine.
+- [Capability systems](/get-started/adoption/capabilities) — Compose an existing capability token with Auths lifecycle and execution boundaries.
+- [Approval systems](/get-started/adoption/approvals) — Bind an existing approval provider to exact Auths plan bytes.
+- [Shadow mode](/get-started/adoption/shadow-mode) — Compare Auths decisions with live traffic without authorizing provider effects.
+- [Cut over one effect](/get-started/adoption/cutover) — Move one effect behind Auths enforcement with a bounded rollback plan.
+
+_Page identity: auths.page.start.adopt/1 · Product contract: auths.page.start.adopt/1_
 

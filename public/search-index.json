@@ -238,189 +238,203 @@
       "id": "auths.page.start/1",
       "path": "/get-started",
       "title": "Get started",
-      "description": "Choose the shortest safe path from an outcome to working Auths authority.",
+      "description": "Choose one concrete outcome and reach a verified, fail-closed result.",
       "section": "get-started"
     },
     {
       "id": "auths.page.start.adopt/1",
       "path": "/get-started/adoption",
-      "title": "Adopt Auths incrementally",
-      "description": "Protect one high-value effect beside the systems you already operate.",
+      "title": "Adopt incrementally",
+      "description": "Adopt Auths around one effect while existing identity, policy, approval, and provider systems continue to operate.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.api-keys/1",
       "path": "/get-started/adoption/api-keys",
-      "title": "Move beyond ambient API keys",
-      "description": "Keep provider keys inside the gateway and give callers exact authority instead.",
+      "title": "API keys",
+      "description": "Move a broad API key behind a closed gateway and expose only bounded Auths authority.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.approvals/1",
       "path": "/get-started/adoption/approvals",
-      "title": "Bind existing approvals",
-      "description": "Turn approval evidence into exact transaction context, never reusable ambient permission.",
+      "title": "Approval systems",
+      "description": "Bind an existing approval provider to exact Auths plan bytes.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.capabilities/1",
       "path": "/get-started/adoption/capabilities",
-      "title": "Bridge existing capabilities",
-      "description": "Import UCAN, Biscuit, or macaroon authority without inventing properties they do not provide.",
+      "title": "Capability systems",
+      "description": "Compose an existing capability token with Auths lifecycle and execution boundaries.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.cloud-iam/1",
       "path": "/get-started/adoption/cloud-iam",
-      "title": "Compose with cloud IAM",
-      "description": "Use workload identity and short-lived credentials without making IAM the application-effect model.",
+      "title": "Cloud IAM",
+      "description": "Use short-lived cloud credentials behind a provider gateway without turning IAM into portable authority.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.cutover/1",
       "path": "/get-started/adoption/cutover",
-      "title": "Cut over one protected effect",
-      "description": "Enforce, observe, reconcile, and roll back through one existing gateway.",
+      "title": "Cut over one effect",
+      "description": "Move one effect behind Auths enforcement with a bounded rollback plan.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.oauth-oidc/1",
       "path": "/get-started/adoption/oauth-oidc",
-      "title": "Keep OAuth and OIDC",
-      "description": "Retain login and session identity while adding bounded effect authority.",
+      "title": "OAuth and OIDC",
+      "description": "Keep OAuth or OIDC authentication while adding effect-specific machine authority.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.plan/1",
       "path": "/get-started/adoption/plan",
-      "title": "Plan an Auths adoption",
-      "description": "Inventory effects and boundaries without collecting credentials or unnecessary business data.",
+      "title": "Plan adoption",
+      "description": "Choose one effect and map the ownership boundaries before writing integration code.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.policy-engines/1",
       "path": "/get-started/adoption/policy-engines",
-      "title": "Compose with policy engines",
-      "description": "Use Cedar, OPA, or ReBAC decisions as explicit bounded context.",
+      "title": "Policy engines",
+      "description": "Use a Cedar, OPA, or relationship decision as explicit context without duplicating the policy engine.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.shadow-mode/1",
       "path": "/get-started/adoption/shadow-mode",
-      "title": "Verify in shadow mode",
-      "description": "Compare Auths decisions with current enforcement without authorizing or executing effects.",
+      "title": "Shadow mode",
+      "description": "Compare Auths decisions with live traffic without authorizing provider effects.",
       "section": "get-started"
     },
     {
       "id": "auths.page.adopt.signed-requests/1",
       "path": "/get-started/adoption/signed-requests",
-      "title": "Add Auths to signed requests",
-      "description": "Keep request authentication while binding authority to exact application bytes.",
+      "title": "Signed requests",
+      "description": "Bind an existing signed request to narrower authority and execution state.",
       "section": "get-started"
     },
     {
       "id": "auths.page.start.choose/1",
       "path": "/get-started/choose",
-      "title": "Choose your Auths path",
-      "description": "Describe the boundary you need and get one deterministic starting recommendation.",
+      "title": "Choose your path",
+      "description": "Select the shortest journey for the effect, actor, and operating boundary you have.",
       "section": "get-started"
     },
     {
       "id": "auths.page.start.evaluate/1",
       "path": "/get-started/evaluate",
       "title": "Evaluate Auths",
-      "description": "Run deterministic success and failure fixtures before choosing an integration.",
+      "description": "Evaluate Auths with deterministic positive and adversarial fixtures before choosing a deployment.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.get-started.paths/1",
+      "path": "/get-started/paths",
+      "title": "Outcome paths",
+      "description": "Choose an outcome path before learning the complete Auths model.",
       "section": "get-started"
     },
     {
       "id": "auths.page.start.agent/1",
       "path": "/get-started/paths/agent",
-      "title": "Delegate one action to an agent",
-      "description": "Give an agent exact authority for one tool without exposing ambient credentials.",
+      "title": "Delegate to an agent",
+      "description": "Give an agent one narrow tool without placing a broad credential in its process.",
       "section": "get-started"
     },
     {
       "id": "auths.page.start.local/1",
       "path": "/get-started/paths/application",
-      "title": "Protect one local effect",
-      "description": "Create, execute, and verify one bounded application action in process.",
+      "title": "Protect an application effect",
+      "description": "Protect a REST handler, job, or application function with one-use authority.",
       "section": "get-started"
     },
     {
       "id": "auths.page.start.cross-company/1",
       "path": "/get-started/paths/cross-company",
-      "title": "Authorize across companies",
-      "description": "Delegate one bounded operation across independent identity and cloud boundaries.",
+      "title": "Cross-company authority",
+      "description": "Authorize one cross-company operation without a shared identity provider, root key, or cloud account.",
       "section": "get-started"
     },
     {
       "id": "auths.page.start.runtime/1",
       "path": "/get-started/paths/runtime",
-      "title": "Protect a service effect",
-      "description": "Submit exact authority to the open production Runtime API and preserve recovery state.",
+      "title": "Deploy the runtime",
+      "description": "Deploy the open runtime for durable reservations, recovery, and closed provider gateways.",
       "section": "get-started"
     },
     {
       "id": "auths.page.start.verify/1",
       "path": "/get-started/paths/verification",
       "title": "Verify without executing",
-      "description": "Check authority or a receipt locally without provider access or lifecycle mutation.",
+      "description": "Verify a receipt or signed identity without performing an effect.",
       "section": "get-started"
     },
     {
       "id": "auths.page.start.prerequisites/1",
       "path": "/get-started/prerequisites",
-      "title": "Before you begin",
-      "description": "Prepare only the runtime, trust, state, and custody inputs your chosen path actually needs.",
+      "title": "Prerequisites",
+      "description": "Prepare the smallest environment required by your chosen Auths path.",
+      "section": "get-started"
+    },
+    {
+      "id": "auths.page.get-started.quickstarts/1",
+      "path": "/get-started/quickstarts",
+      "title": "Quickstarts",
+      "description": "Compare seven installed-artifact projects by boundary, state, custody, success, and failure.",
       "section": "get-started"
     },
     {
       "id": "auths.page.quickstart.agent-delegation/1",
       "path": "/get-started/quickstarts/agent-delegation",
-      "title": "Delegate one tool to an agent",
-      "description": "Give an agent one narrow tool and reject widening.",
+      "title": "Agent delegation",
+      "description": "Delegate one narrower tool action and prove that a broader action is denied.",
       "section": "get-started"
     },
     {
       "id": "auths.page.quickstart.approved-plan/1",
       "path": "/get-started/quickstarts/approved-plan",
-      "title": "Run one approved plan",
-      "description": "Bind approval to an exact ordered plan and reject substitution.",
+      "title": "Approved plan",
+      "description": "Bind approval to the exact bytes and order of a multi-step plan.",
       "section": "get-started"
     },
     {
       "id": "auths.page.quickstart.identity-swap/1",
       "path": "/get-started/quickstarts/identity-swap",
-      "title": "Swap identity suites",
-      "description": "Keep authority semantics stable across identity suites.",
+      "title": "Identity swap",
+      "description": "Exchange and verify identity material while keeping the authority workflow unchanged.",
       "section": "get-started"
     },
     {
       "id": "auths.page.quickstart.local-rest-effect/1",
       "path": "/get-started/quickstarts/local-rest-effect",
-      "title": "Protect one REST effect locally",
-      "description": "Complete one exact REST-shaped effect and prove changed bytes fail closed.",
+      "title": "Local REST effect",
+      "description": "Protect one local application effect and receive verifiable evidence without deploying a runtime.",
       "section": "get-started"
     },
     {
       "id": "auths.page.quickstart.offline-verification/1",
       "path": "/get-started/quickstarts/offline-verification",
-      "title": "Verify authority offline",
-      "description": "Verify proof and receipt bytes without a network dependency.",
+      "title": "Offline verification",
+      "description": "Verify portable evidence without executing an effect or contacting a provider.",
       "section": "get-started"
     },
     {
       "id": "auths.page.quickstart.recovery/1",
       "path": "/get-started/quickstarts/recovery",
-      "title": "Resume uncertain execution safely",
-      "description": "Resume an opaque execution reference and prohibit a fresh retry.",
+      "title": "Recovery",
+      "description": "Resume or reconcile an interrupted execution without blindly repeating the provider effect.",
       "section": "get-started"
     },
     {
       "id": "auths.page.quickstart.runtime-effect/1",
       "path": "/get-started/quickstarts/runtime-effect",
-      "title": "Execute through the open runtime",
-      "description": "Complete one runtime effect and prove exact replay is denied.",
+      "title": "Runtime effect",
+      "description": "Execute one bounded effect through the production HTTPS runtime and durable state boundary.",
       "section": "get-started"
     },
     {

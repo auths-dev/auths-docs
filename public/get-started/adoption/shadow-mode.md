@@ -1,14 +1,34 @@
-# Verify in shadow mode
+# Shadow mode
 
-Compare Auths decisions with current enforcement without authorizing or executing effects.
+Compare Auths decisions with live traffic without authorizing provider effects.
 
-## Shadow mode is cryptographically inert
+## Outcome
 
-It may parse, verify, classify, and compare bounded decisions. It cannot mint an opaque executable authorization object, reserve a use, acquire provider credentials, or call a provider.
+The team can measure agreement, denial reasons, missing context, and potential blast-radius reduction before cutover.
 
-## Store bounded comparisons
+## Before you begin
 
-Record commitments, decision classes, stable reason codes, timing, and correlation identifiers. Exclude credentials, raw business payloads, sealed commands, and full receipt contents.
+Mirror only bounded request inputs and remove secrets. Keep the current production enforcement path authoritative.
+
+## Build the bounded path
+
+Create and verify Auths decisions without passing effect-capable handles to the gateway; record normalized outcomes alongside the current decision.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.local-rest-effect/1`.
+
+## Success means
+
+Expected requests agree and adversarial mutations are denied with stable reasons.
+
+## Fail closed
+
+Any ambiguity, sensitive-data leakage, or disagreement blocks cutover until ownership and mappings are corrected.
+
+## Continue
+
+Cut over exactly one effect once the observation window and failure criteria are satisfied.
 
 _Page identity: auths.page.adopt.shadow-mode/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

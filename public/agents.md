@@ -2,21 +2,23 @@
 
 Give an agent narrow, inspectable authority instead of ambient credentials.
 
-## Recommended: [Delegate one tool](/get-started/quickstarts/agent-delegation)
+## Recommended: [How Auths works for agents](/agents/how-auths-works)
 
-Give an agent one narrow ability without a broad API key.
+Separate proposing, approving, authorizing, executing, observing, and verifying.
 
-## Build agent authority
+## Start
 
-- [Delegate without widening](/get-started/quickstarts/agent-delegation) — Make each handoff narrower and independently verifiable.
-- [Protect an effect](/get-started/quickstarts/local-rest-effect) — Place the provider behind an authorization boundary.
-- [Verify what happened](/get-started/quickstarts/offline-verification) — Return portable evidence rather than trusting an agent report.
+- [How Auths works for agents](/agents/how-auths-works) — Separate proposing, approving, authorizing, executing, observing, and verifying.
+- [Delegate one tool](/agents/quickstart) — Give an agent exactly one tool and one bounded use.
 
-## Compose the stack
+## Delegate
 
-- [MCP and transports](/developers/integrations) — Delivery remains independent from authorization.
-- [Agent identity](/identity-trust) — Bring workload, user, or application trust evidence.
-- [Closed execution](/operations) — Keep real credentials outside the agent process.
+- [Require approval for an agent plan](/agents/approved-plans) — Bind human or organizational approval to exact ordered plan bytes.
+- [Handoff across agents](/agents/multi-agent) — Attenuate authority at every agent boundary.
+
+## Compose
+
+- [Agent skills and plugins](/agents/skills-and-plugins) — Use versioned Auths tooling without putting credentials or policy meaning in prompts.
 
 _Page identity: auths.page.agents/1 · Product contract: auths.page.agents/1_
 

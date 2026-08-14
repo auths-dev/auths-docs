@@ -3,6 +3,7 @@ import { pageById } from "../lib/page-graph";
 import { topicLandingByPage } from "../lib/topic-landings";
 import { siteNodeById } from "../lib/site-tree";
 import { PageActions } from "./PageActions";
+import { QuickstartComparison } from "./QuickstartComparison";
 import { TopicShell } from "./TopicShell";
 
 export function TopicLandingPage({ pageId }: { pageId: string }) {
@@ -25,6 +26,7 @@ export function TopicLandingPage({ pageId }: { pageId: string }) {
           <div><h2>{landing.recommendation.label}</h2><p>{landing.recommendation.description}</p></div>
           <strong aria-hidden="true">→</strong>
         </Link>
+        {page.id === "auths.page.get-started.quickstarts/1" && <QuickstartComparison />}
         <div className="topic-groups">
           {landing.groups.map((group) => (
             <section key={group.title}>

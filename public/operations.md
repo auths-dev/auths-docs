@@ -2,21 +2,33 @@
 
 Durable state, custody, observability, and recovery.
 
-## Recommended: [Inspect the Runtime API](/reference/runtime-api)
+## Recommended: [Execution lifecycle](/operations/execution-lifecycle)
 
-See the exact HTTPS boundary, outcomes, and recovery operations.
+Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.
 
-## Run the open runtime
+## Recover
 
-- [Runtime contract](/reference/runtime-api) — Endpoints, limits, trust boundaries, and closed outcomes.
-- [Deployment architecture](/identity-trust/how-it-works) — Separate durable state, custody, trust, and provider gateways.
-- [Receipts and disclosure](/get-started/quickstarts/offline-verification) — Preserve evidence while minimizing exposed detail.
+- [Execution lifecycle](/operations/execution-lifecycle) — Separate parsing, authorization, durable reservation, provider observation, recovery, and terminal evidence.
+- [Recover and reconcile](/operations/recovery-and-reconciliation) — Resume the same execution identity after uncertain provider outcomes.
 
-## Respond safely
+## Deploy
 
-- [Lifecycle and recovery](/operations/execution-lifecycle) — Know when to retry, resume, reconcile, or stop.
-- [Operational evidence](/assurance) — Trace procedures and claims to a qualified release.
-- [Testing tools](/developers) — Exercise denial, replay, mutation, and provider uncertainty.
+- [Evaluate the runtime locally](/operations/evaluate-locally) — Exercise the production boundary with development custody and state before deployment.
+- [Deploy the open runtime](/operations/deploy-runtime) — Place the Auths runtime behind TLS with explicit dependency ownership.
+
+## Observe
+
+- [Observe Auths safely](/operations/observability) — Measure liveness, readiness, dependencies, outcomes, and latency without leaking authority.
+
+## Maintain
+
+- [Back up and restore](/operations/backup-and-restore) — Restore state without reopening replay, budget, use, or recovery windows.
+- [Upgrade and roll back](/operations/upgrade-and-rollback) — Change runtime bytes without splitting semantic, state, or documentation identities.
+- [Retain and disclose receipts](/operations/receipt-retention) — Preserve evidence while minimizing sensitive operational detail.
+
+## Incident response
+
+- [Incident response runbooks](/operations/incidents) — Stop, preserve evidence, reconcile, recover, and escalate without widening authority.
 
 _Page identity: auths.page.operations.runtime/1 · Product contract: auths.page.operations.runtime/1_
 

@@ -1,18 +1,34 @@
-# Before you begin
+# Prerequisites
 
-Prepare only the runtime, trust, state, and custody inputs your chosen path actually needs.
+Prepare the smallest environment required by your chosen Auths path.
 
-## Smallest local path
+## Outcome
 
-Choose Rust, TypeScript, or Python; use development custody and in-memory state; and protect one deterministic local effect.
+You will have one maintained SDK, a supported runtime for that SDK, and an application effect that can be isolated behind a function or service boundary.
 
-## Production additions
+## Before you begin
 
-Add HTTPS, durable replay and recovery state, external custody, explicit trust resolution, observability, and a closed provider gateway only when moving beyond evaluation.
+Choose Rust, TypeScript, or Python. A local quickstart needs no hosted Auths runtime; production execution additionally needs an HTTPS runtime endpoint and its explicit trust configuration.
 
-## Know which path you own
+## Build the bounded path
 
-SDK consumers, runtime operators, agent builders, and profile authors have different prerequisites. Do not assemble every extension port for a normal integration.
+Install one SDK, identify the exact effect to protect, and keep provider credentials outside the caller. Use the tested local scenario to confirm the toolchain before adding identity providers, approvals, or remote transport.
+
+## Run the qualified path
+
+Tested scenario: `auths.scenario.local-rest-effect/1`.
+
+## Success means
+
+The installed consumer can create, execute, and verify the qualified local fixture, including its stable denial path.
+
+## Fail closed
+
+Stop if the SDK version, fixture release, or runtime contract does not match. Do not compensate by reconstructing Auths semantics in application code.
+
+## Continue
+
+Choose the shortest outcome path for your system, then move to production operations only when the local boundary is clear.
 
 _Page identity: auths.page.start.prerequisites/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
 

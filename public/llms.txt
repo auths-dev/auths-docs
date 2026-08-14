@@ -32,33 +32,35 @@
 - [Choose an Auths SDK](/developers/sdks.md) — Use Rust, TypeScript, or Python without changing Auths semantics.
 - [Test Auths outcomes](/developers/testing.md) — Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.
 - [Versions and compatibility](/developers/versioning.md) — Understand prelaunch release identities, semantic versions, and generated contract changes.
-- [Get started](/get-started.md) — Choose the shortest safe path from an outcome to working Auths authority.
-- [Adopt Auths incrementally](/get-started/adoption.md) — Protect one high-value effect beside the systems you already operate.
-- [Move beyond ambient API keys](/get-started/adoption/api-keys.md) — Keep provider keys inside the gateway and give callers exact authority instead.
-- [Bind existing approvals](/get-started/adoption/approvals.md) — Turn approval evidence into exact transaction context, never reusable ambient permission.
-- [Bridge existing capabilities](/get-started/adoption/capabilities.md) — Import UCAN, Biscuit, or macaroon authority without inventing properties they do not provide.
-- [Compose with cloud IAM](/get-started/adoption/cloud-iam.md) — Use workload identity and short-lived credentials without making IAM the application-effect model.
-- [Cut over one protected effect](/get-started/adoption/cutover.md) — Enforce, observe, reconcile, and roll back through one existing gateway.
-- [Keep OAuth and OIDC](/get-started/adoption/oauth-oidc.md) — Retain login and session identity while adding bounded effect authority.
-- [Plan an Auths adoption](/get-started/adoption/plan.md) — Inventory effects and boundaries without collecting credentials or unnecessary business data.
-- [Compose with policy engines](/get-started/adoption/policy-engines.md) — Use Cedar, OPA, or ReBAC decisions as explicit bounded context.
-- [Verify in shadow mode](/get-started/adoption/shadow-mode.md) — Compare Auths decisions with current enforcement without authorizing or executing effects.
-- [Add Auths to signed requests](/get-started/adoption/signed-requests.md) — Keep request authentication while binding authority to exact application bytes.
-- [Choose your Auths path](/get-started/choose.md) — Describe the boundary you need and get one deterministic starting recommendation.
-- [Evaluate Auths](/get-started/evaluate.md) — Run deterministic success and failure fixtures before choosing an integration.
-- [Delegate one action to an agent](/get-started/paths/agent.md) — Give an agent exact authority for one tool without exposing ambient credentials.
-- [Protect one local effect](/get-started/paths/application.md) — Create, execute, and verify one bounded application action in process.
-- [Authorize across companies](/get-started/paths/cross-company.md) — Delegate one bounded operation across independent identity and cloud boundaries.
-- [Protect a service effect](/get-started/paths/runtime.md) — Submit exact authority to the open production Runtime API and preserve recovery state.
-- [Verify without executing](/get-started/paths/verification.md) — Check authority or a receipt locally without provider access or lifecycle mutation.
-- [Before you begin](/get-started/prerequisites.md) — Prepare only the runtime, trust, state, and custody inputs your chosen path actually needs.
-- [Delegate one tool to an agent](/get-started/quickstarts/agent-delegation.md) — Give an agent one narrow tool and reject widening.
-- [Run one approved plan](/get-started/quickstarts/approved-plan.md) — Bind approval to an exact ordered plan and reject substitution.
-- [Swap identity suites](/get-started/quickstarts/identity-swap.md) — Keep authority semantics stable across identity suites.
-- [Protect one REST effect locally](/get-started/quickstarts/local-rest-effect.md) — Complete one exact REST-shaped effect and prove changed bytes fail closed.
-- [Verify authority offline](/get-started/quickstarts/offline-verification.md) — Verify proof and receipt bytes without a network dependency.
-- [Resume uncertain execution safely](/get-started/quickstarts/recovery.md) — Resume an opaque execution reference and prohibit a fresh retry.
-- [Execute through the open runtime](/get-started/quickstarts/runtime-effect.md) — Complete one runtime effect and prove exact replay is denied.
+- [Get started](/get-started.md) — Choose one concrete outcome and reach a verified, fail-closed result.
+- [Adopt incrementally](/get-started/adoption.md) — Adopt Auths around one effect while existing identity, policy, approval, and provider systems continue to operate.
+- [API keys](/get-started/adoption/api-keys.md) — Move a broad API key behind a closed gateway and expose only bounded Auths authority.
+- [Approval systems](/get-started/adoption/approvals.md) — Bind an existing approval provider to exact Auths plan bytes.
+- [Capability systems](/get-started/adoption/capabilities.md) — Compose an existing capability token with Auths lifecycle and execution boundaries.
+- [Cloud IAM](/get-started/adoption/cloud-iam.md) — Use short-lived cloud credentials behind a provider gateway without turning IAM into portable authority.
+- [Cut over one effect](/get-started/adoption/cutover.md) — Move one effect behind Auths enforcement with a bounded rollback plan.
+- [OAuth and OIDC](/get-started/adoption/oauth-oidc.md) — Keep OAuth or OIDC authentication while adding effect-specific machine authority.
+- [Plan adoption](/get-started/adoption/plan.md) — Choose one effect and map the ownership boundaries before writing integration code.
+- [Policy engines](/get-started/adoption/policy-engines.md) — Use a Cedar, OPA, or relationship decision as explicit context without duplicating the policy engine.
+- [Shadow mode](/get-started/adoption/shadow-mode.md) — Compare Auths decisions with live traffic without authorizing provider effects.
+- [Signed requests](/get-started/adoption/signed-requests.md) — Bind an existing signed request to narrower authority and execution state.
+- [Choose your path](/get-started/choose.md) — Select the shortest journey for the effect, actor, and operating boundary you have.
+- [Evaluate Auths](/get-started/evaluate.md) — Evaluate Auths with deterministic positive and adversarial fixtures before choosing a deployment.
+- [Outcome paths](/get-started/paths.md) — Choose an outcome path before learning the complete Auths model.
+- [Delegate to an agent](/get-started/paths/agent.md) — Give an agent one narrow tool without placing a broad credential in its process.
+- [Protect an application effect](/get-started/paths/application.md) — Protect a REST handler, job, or application function with one-use authority.
+- [Cross-company authority](/get-started/paths/cross-company.md) — Authorize one cross-company operation without a shared identity provider, root key, or cloud account.
+- [Deploy the runtime](/get-started/paths/runtime.md) — Deploy the open runtime for durable reservations, recovery, and closed provider gateways.
+- [Verify without executing](/get-started/paths/verification.md) — Verify a receipt or signed identity without performing an effect.
+- [Prerequisites](/get-started/prerequisites.md) — Prepare the smallest environment required by your chosen Auths path.
+- [Quickstarts](/get-started/quickstarts.md) — Compare seven installed-artifact projects by boundary, state, custody, success, and failure.
+- [Agent delegation](/get-started/quickstarts/agent-delegation.md) — Delegate one narrower tool action and prove that a broader action is denied.
+- [Approved plan](/get-started/quickstarts/approved-plan.md) — Bind approval to the exact bytes and order of a multi-step plan.
+- [Identity swap](/get-started/quickstarts/identity-swap.md) — Exchange and verify identity material while keeping the authority workflow unchanged.
+- [Local REST effect](/get-started/quickstarts/local-rest-effect.md) — Protect one local application effect and receive verifiable evidence without deploying a runtime.
+- [Offline verification](/get-started/quickstarts/offline-verification.md) — Verify portable evidence without executing an effect or contacting a provider.
+- [Recovery](/get-started/quickstarts/recovery.md) — Resume or reconcile an interrupted execution without blindly repeating the provider effect.
+- [Runtime effect](/get-started/quickstarts/runtime-effect.md) — Execute one bounded effect through the production HTTPS runtime and durable state boundary.
 - [Identity & trust](/identity-trust.md) — Bring your identity provider, workload identity, resolver, and cryptographic suites without coupling them to authority.
 - [How identity and trust fit](/identity-trust/how-it-works.md) — Authenticate a signer without turning identity, cryptography, or transport into authority.
 - [Production operations](/operations.md) — Durable state, custody, observability, and recovery.

@@ -44,7 +44,7 @@ You are performing effect-free offline verification.
 
 ## Continue from here
 
-- [Protect a service effect](/get-started/paths/runtime) — Submit exact authority to the open production Runtime API and preserve recovery state.
+- [Deploy the runtime](/get-started/paths/runtime) — Deploy the open runtime for durable reservations, recovery, and closed provider gateways.
 - [Production operations](/operations) — Durable state, custody, observability, and recovery.
 
 _Page identity: auths.page.operations.execution-lifecycle/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_

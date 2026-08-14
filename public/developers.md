@@ -2,21 +2,31 @@
 
 Find SDKs, Runtime APIs, tested examples, integrations, versioning, and extension contracts.
 
-## Recommended: [Choose an SDK](/reference/sdk)
+## Recommended: [Integrations](/developers/integrations)
 
-Use the same five operations from Rust, TypeScript, or Python.
+Compose Auths with identity, policy, cloud, and capability systems.
 
-## Build
+## Integrate and extend
 
-- [SDKs](/reference/sdk) — Language-aware operations, parameters, outcomes, and examples.
-- [Runtime API](/reference/runtime-api) — Integrate through the production HTTPS boundary.
-- [Quickstarts](/get-started/quickstarts/local-rest-effect) — Begin with a tested end-to-end outcome.
+- [Integrations](/developers/integrations) — Compose Auths with identity, policy, cloud, and capability systems.
 
-## Extend and evaluate
+## SDKs
 
-- [Integrations](/developers/integrations) — Compose identity, policy, transport, custody, and providers.
-- [Agents and MCP](/agents) — Propose, authorize, execute, observe, and verify separately.
-- [Testing and evidence](/assurance) — Use deterministic fixtures and inspect assurance scope.
+- [Choose an Auths SDK](/developers/sdks) — Use Rust, TypeScript, or Python without changing Auths semantics.
+
+## Runtime and CLI
+
+- [Use the Runtime API](/developers/runtime-api) — Move custody, durable state, and provider execution behind an HTTPS boundary.
+- [Auths CLI](/developers/cli) — Inspect, verify, and operate Auths artifacts without turning a shell into an authority boundary.
+
+## Test and debug
+
+- [Test Auths outcomes](/developers/testing) — Exercise successful, denied, indeterminate, recoverable, and provider-unknown paths deterministically.
+- [Outcomes and errors](/developers/errors) — Respond safely to denied, indeterminate, recoverable, provider-unknown, invalid, and internal results.
+
+## Releases
+
+- [Versions and compatibility](/developers/versioning) — Understand prelaunch release identities, semantic versions, and generated contract changes.
 
 _Page identity: auths.page.developers/1 · Product contract: auths.page.developers/1_
 

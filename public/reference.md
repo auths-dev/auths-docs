@@ -2,21 +2,25 @@
 
 Inspect exact installed SDK operations and production Runtime API contracts.
 
-## Recommended: [Open the SDK reference](/reference/sdk)
+## Recommended: [SDK reference](/reference/sdk)
 
-Switch Rust, TypeScript, and Python while staying on the same operation.
+The five Auths verbs across Rust, TypeScript, and Python.
 
-## Reference by surface
+## SDK
 
-- [SDK reference](/reference/sdk) — Exact installed symbols across maintained languages.
-- [Runtime API](/reference/runtime-api) — Exact methods, paths, limits, outcomes, and recovery.
-- [Developer resources](/developers) — Installation, testing, versioning, and extension paths.
+- [SDK reference](/reference/sdk) — The five Auths verbs across Rust, TypeScript, and Python.
 
-## Understand the contracts
+## Runtime
 
-- [Product vocabulary](/authority/model) — Connect symbols to the meaning they project.
-- [Trust boundaries](/authority/execute) — Know what each operation accepts and refuses to infer.
-- [Source and evidence](/assurance) — Trace generated reference facts to a release.
+- [Runtime API reference](/reference/runtime-api) — The HTTPS production runtime contract.
+
+## Lookup
+
+- [CLI reference](/reference/cli) — Command contracts generated from the compiled Auths command graph.
+- [Profiles](/reference/profiles) — Closed and application-owned profiles that map domain actions into Auths semantics.
+- [Stable error reference](/reference/errors) — Machine-stable error identities grouped by the caller's safe response.
+- [Schemas](/reference/schemas) — Canonical inputs, bounded wire forms, receipts, and disclosure views.
+- [Evidence manifest](/reference/evidence) — Resolve public claims to exact release evidence and limitations.
 
 _Page identity: auths.page.reference/1 · Product contract: auths.page.reference/1_
 

@@ -1,22 +1,28 @@
 # Get started
 
-Choose the shortest safe path from an outcome to working Auths authority.
+Choose one concrete outcome and reach a verified, fail-closed result.
 
-## Recommended: [Choose your Auths path](/get-started/choose)
+## Recommended: [Prerequisites](/get-started/prerequisites)
 
-Describe the effect and operating boundary, then follow one deterministic recommendation.
+Prepare the smallest environment required by your chosen Auths path.
 
-## Choose a first outcome
+## Choose a path
 
-- [Protect an application effect](/get-started/paths/application) — The shortest path from installation to a verified receipt.
-- [Delegate to an agent](/get-started/paths/agent) — Pass on narrower authority without ambient credentials.
-- [Verify evidence](/get-started/paths/verification) — Inspect a bounded receipt without performing an effect.
+- [Prerequisites](/get-started/prerequisites) — Prepare the smallest environment required by your chosen Auths path.
+- [Choose your path](/get-started/choose) — Select the shortest journey for the effect, actor, and operating boundary you have.
+- [Outcome paths](/get-started/paths) — Choose an outcome path before learning the complete Auths model.
 
-## Understand your options
+## Quickstarts
 
-- [Check prerequisites](/get-started/prerequisites) — Prepare only what your integration path needs.
-- [Cross company boundaries](/get-started/paths/cross-company) — Keep independent identity and cloud systems.
-- [Evaluate with fixtures](/get-started/evaluate) — Compare deterministic success and failure outcomes.
+- [Quickstarts](/get-started/quickstarts) — Compare seven installed-artifact projects by boundary, state, custody, success, and failure.
+
+## Next steps
+
+- [Evaluate Auths](/get-started/evaluate) — Evaluate Auths with deterministic positive and adversarial fixtures before choosing a deployment.
+
+## Adopt incrementally
+
+- [Adopt incrementally](/get-started/adoption) — Adopt Auths around one effect while existing identity, policy, approval, and provider systems continue to operate.
 
 _Page identity: auths.page.start/1 · Product contract: auths.page.start/1_
 

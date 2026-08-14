@@ -36,7 +36,7 @@ You only need an exact signature or endpoint field; open the generated reference
 
 ## Continue from here
 
-- [Protect one local effect](/get-started/paths/application) — Create, execute, and verify one bounded application action in process.
+- [Protect an application effect](/get-started/paths/application) — Protect a REST handler, job, or application function with one-use authority.
 - [SDK reference](/reference/sdk) — The five Auths verbs across Rust, TypeScript, and Python.
 
 _Page identity: auths.page.concepts.tour/1 · Contract digest: 14b2d4439129915287da91cf3d57783fef00766c00606e63f95e270ca8a342e3_
