@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import {
+  isSdkLanguage,
+  sdkLanguageEvent,
+  sdkLanguageStorageKey,
+  sdkLibraries,
+  type SdkLanguage,
+} from "../lib/sdk-languages";
 import { PageActions } from "./PageActions";
-
-type Language = "rust" | "typescript" | "python";
-
-type Library = {
-  language: Language;
-  label: string;
-  install: string;
-};
+import { SdkCodeExample } from "./SdkCodeExample";
 
 type Parameter = {
   name: string;
@@ -25,18 +25,9 @@ type ReferenceSection = {
   title: string;
   description: string;
   parameters: Parameter[];
-  examples: Record<Language, string>;
+  examples: Record<SdkLanguage, string>;
   result: string;
 };
-
-const storageKey = "auths-docs-language";
-const languageEvent = "auths-docs-language-change";
-
-const libraries: Library[] = [
-  { language: "rust", label: "Rust", install: "cargo add auths-sdk" },
-  { language: "typescript", label: "TypeScript", install: "npm install @auths-dev/sdk" },
-  { language: "python", label: "Python", install: "python -m pip install auths" },
-];
 
 const sections: ReferenceSection[] = [
   {
@@ -178,7 +169,7 @@ assert_eq!(proof.outcome(), Outcome::Completed);`,
   .disclose("summary");
 
 assert.equal(proof.outcome, "completed");`,
-      python: `proof = auths.verify(receipt=receipt, trust=trust) \
+      python: `proof = auths.verify(receipt=receipt, trust=trust) \\
     .disclose("summary")
 
 assert proof.outcome == "completed"`,
@@ -193,31 +184,32 @@ assert proof.outcome == "completed"`,
   },
 ];
 
-export function ApiReference() {
-  const [language, setLanguage] = useState<Language>("typescript");
+const installExamples = Object.fromEntries(
+  sdkLibraries.map((library) => [library.language, library.install]),
+) as Record<SdkLanguage, string>;
+
+export function SdkReference() {
+  const [language, setLanguage] = useState<SdkLanguage>("typescript");
   const [activeSection, setActiveSection] = useState("introduction");
   const [navCollapsed, setNavCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [copied, setCopied] = useState<string | null>(null);
   const [query, setQuery] = useState("");
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(storageKey) as Language | null;
-    const hydrationTimer = stored && libraries.some((library) => library.language === stored)
+    const stored = window.localStorage.getItem(sdkLanguageStorageKey);
+    const hydrationTimer = isSdkLanguage(stored)
       ? window.setTimeout(() => setLanguage(stored), 0)
       : null;
-    const sync = (event: Event) => setLanguage((event as CustomEvent<Language>).detail);
-    window.addEventListener(languageEvent, sync);
+    const sync = (event: Event) => setLanguage((event as CustomEvent<SdkLanguage>).detail);
+    window.addEventListener(sdkLanguageEvent, sync);
     return () => {
       if (hydrationTimer !== null) window.clearTimeout(hydrationTimer);
-      if (copyTimer.current) window.clearTimeout(copyTimer.current);
-      window.removeEventListener(languageEvent, sync);
+      window.removeEventListener(sdkLanguageEvent, sync);
     };
   }, []);
 
   useEffect(() => {
-    const observed = Array.from(document.querySelectorAll<HTMLElement>("[data-api-section]"));
+    const observed = Array.from(document.querySelectorAll<HTMLElement>("[data-sdk-section]"));
     const updateActiveSection = () => {
       const current = observed.reduce(
         (active, section) => section.getBoundingClientRect().top <= 220 ? section.id : active,
@@ -230,35 +222,27 @@ export function ApiReference() {
     return () => window.removeEventListener("scroll", updateActiveSection);
   }, []);
 
-  function chooseLanguage(next: Language) {
+  function chooseLanguage(next: SdkLanguage) {
     setLanguage(next);
-    window.localStorage.setItem(storageKey, next);
-    window.dispatchEvent(new CustomEvent(languageEvent, { detail: next }));
+    window.localStorage.setItem(sdkLanguageStorageKey, next);
+    window.dispatchEvent(new CustomEvent(sdkLanguageEvent, { detail: next }));
   }
 
-  async function copyCode(id: string, code: string) {
-    await navigator.clipboard.writeText(code);
-    setCopied(id);
-    if (copyTimer.current) window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopied(null), 1600);
-  }
-
-  const library = libraries.find((candidate) => candidate.language === language) ?? libraries[1];
   const matches = (label: string) => label.toLowerCase().includes(query.trim().toLowerCase());
 
   return (
     <div
       className={[
-        "api-reference-shell",
-        navCollapsed ? "api-nav-collapsed" : "",
-        mobileOpen ? "api-nav-mobile-open" : "",
+        "sdk-reference-shell",
+        navCollapsed ? "sdk-nav-collapsed" : "",
+        mobileOpen ? "sdk-nav-mobile-open" : "",
       ].filter(Boolean).join(" ")}
     >
-      <aside className="api-reference-nav" aria-label="API reference navigation">
-        <div className="api-nav-head">
-          <strong>API reference</strong>
+      <aside className="sdk-reference-nav" aria-label="SDK reference navigation">
+        <div className="sdk-nav-head">
+          <strong>SDK reference</strong>
           <button
-            aria-label="Collapse API navigation"
+            aria-label="Collapse SDK navigation"
             onClick={() => {
               setNavCollapsed(true);
               setMobileOpen(false);
@@ -268,10 +252,10 @@ export function ApiReference() {
             <span aria-hidden="true">‹</span>
           </button>
         </div>
-        <label className="api-nav-search">
+        <label className="sdk-nav-search">
           <span aria-hidden="true">⌕</span>
           <input
-            aria-label="Filter API reference"
+            aria-label="Filter SDK reference"
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Find an operation"
             value={query}
@@ -293,7 +277,7 @@ export function ApiReference() {
 
       <button
         aria-expanded={mobileOpen}
-        className="api-nav-restore"
+        className="sdk-nav-restore"
         onClick={() => {
           if (window.matchMedia("(max-width: 980px)").matches) {
             setMobileOpen((current) => !current);
@@ -305,66 +289,47 @@ export function ApiReference() {
         type="button"
       >
         <span aria-hidden="true">☰</span>
-        API navigation
+        SDK navigation
       </button>
 
-      <main className="api-reference-main">
-        <section className="api-reference-section api-introduction" id="introduction" data-api-section>
-          <div className="api-copy-column">
-            <p className="api-version">AUTHs SDK · 1.0.0-rc.1</p>
-            <h1>API Reference</h1>
-            <p className="api-lede">
+      <main className="sdk-reference-main">
+        <section className="sdk-reference-section sdk-introduction" id="introduction" data-sdk-section>
+          <div className="sdk-copy-column">
+            <p className="sdk-version">AUTHS SDK · 1.0.0-rc.1</p>
+            <h1>SDK Reference</h1>
+            <p className="sdk-lede">
               Create, delegate, execute, and verify precise authority using the same semantics from Rust, TypeScript, or Python.
             </p>
-            <PageActions source="/api.md" />
-            <div className="api-note">
+            <PageActions source="/sdk/sections/introduction.md" />
+            <div className="sdk-note">
               <strong>One semantic core</strong>
               <p>The language changes. The meaning of authority does not.</p>
             </div>
           </div>
-          <div className="api-code-column">
-            <div className="api-code-sticky api-install-card">
-              <div className="api-base-url">
-                <span>PACKAGE</span>
-                <code>auths</code>
-              </div>
-              <div className="api-library-picker">
-                <span>Client Libraries</span>
-                <div role="tablist" aria-label="Choose client library">
-                  {libraries.map((candidate) => (
-                    <button
-                      aria-selected={candidate.language === language}
-                      className={candidate.language === language ? "active" : ""}
-                      key={candidate.language}
-                      onClick={() => chooseLanguage(candidate.language)}
-                      role="tab"
-                      type="button"
-                    >
-                      {candidate.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <CodeSurface
-                code={library.install}
-                copied={copied === "install"}
+          <div className="sdk-code-column">
+            <div className="sdk-code-sticky">
+              <p className="sdk-code-eyebrow">INSTALL THE SDK</p>
+              <SdkCodeExample
+                examples={installExamples}
                 label="Install"
-                onCopy={() => copyCode("install", library.install)}
+                language={language}
+                onLanguageChange={chooseLanguage}
               />
             </div>
           </div>
         </section>
 
         {sections.map((section) => (
-          <section className="api-reference-section" id={section.id} data-api-section key={section.id}>
-            <div className="api-copy-column">
-              <div className="api-operation"><span>{section.operation}</span><code>auths.{section.operation}()</code></div>
+          <section className="sdk-reference-section" id={section.id} data-sdk-section key={section.id}>
+            <div className="sdk-copy-column">
+              <div className="sdk-operation"><span>{section.operation}</span><code>auths.{section.operation}()</code></div>
               <h2>{section.title}</h2>
               <p>{section.description}</p>
-              <div className="api-parameters">
+              <PageActions source={`/sdk/sections/${section.id}.md`} />
+              <div className="sdk-parameters">
                 <h3>Parameters</h3>
                 {section.parameters.map((parameter) => (
-                  <div className="api-parameter" key={parameter.name}>
+                  <div className="sdk-parameter" key={parameter.name}>
                     <div>
                       <code>{parameter.name}</code>
                       <span>{parameter.requirement}</span>
@@ -375,35 +340,20 @@ export function ApiReference() {
                 ))}
               </div>
             </div>
-            <div className="api-code-column">
-              <div className="api-code-sticky">
-                <CodeSurface
-                  code={section.examples[language]}
-                  copied={copied === section.id}
-                  label={`${section.operation} · ${library.label}`}
-                  onCopy={() => copyCode(section.id, section.examples[language])}
+            <div className="sdk-code-column">
+              <div className="sdk-code-sticky">
+                <SdkCodeExample
+                  examples={section.examples}
+                  label={section.operation}
+                  language={language}
+                  onLanguageChange={chooseLanguage}
+                  result={section.result}
                 />
-                <div className="api-response">
-                  <span>RESULT</span>
-                  <pre><code>{section.result}</code></pre>
-                </div>
               </div>
             </div>
           </section>
         ))}
       </main>
-    </div>
-  );
-}
-
-function CodeSurface({ code, copied, label, onCopy }: { code: string; copied: boolean; label: string; onCopy: () => void }) {
-  return (
-    <div className="api-code-surface">
-      <div className="api-code-head">
-        <span>{label}</span>
-        <button aria-label={`Copy ${label} example`} onClick={onCopy} type="button">{copied ? "Copied" : "Copy"}</button>
-      </div>
-      <pre><code>{code}</code></pre>
     </div>
   );
 }

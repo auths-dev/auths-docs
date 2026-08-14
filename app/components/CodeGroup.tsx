@@ -1,48 +1,49 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-
-type Language = "rust" | "typescript" | "python";
+import {
+  isSdkLanguage,
+  sdkLanguageEvent,
+  sdkLanguageStorageKey,
+  type SdkLanguage,
+} from "../lib/sdk-languages";
 
 type Snippet = {
   label: string;
-  language: Language;
+  language: SdkLanguage;
   code: string;
 };
 
-const preferenceKey = "auths-docs-language";
-const preferenceEvent = "auths-docs-language-change";
-
 export function CodeGroup({ snippets, filename }: { snippets: Snippet[]; filename?: string }) {
   const available = useMemo(() => snippets.map((snippet) => snippet.language), [snippets]);
-  const [selected, setSelected] = useState<Language>(snippets[0]?.language ?? "typescript");
+  const [selected, setSelected] = useState<SdkLanguage>(snippets[0]?.language ?? "typescript");
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(preferenceKey) as Language | null;
-    const hydrationTimer = stored && available.includes(stored)
+    const stored = window.localStorage.getItem(sdkLanguageStorageKey);
+    const hydrationTimer = isSdkLanguage(stored) && available.includes(stored)
       ? window.setTimeout(() => setSelected(stored), 0)
       : null;
 
     const sync = (event: Event) => {
-      const language = (event as CustomEvent<Language>).detail;
+      const language = (event as CustomEvent<SdkLanguage>).detail;
       if (available.includes(language)) setSelected(language);
     };
-    window.addEventListener(preferenceEvent, sync);
+    window.addEventListener(sdkLanguageEvent, sync);
     return () => {
       if (hydrationTimer !== null) window.clearTimeout(hydrationTimer);
-      window.removeEventListener(preferenceEvent, sync);
+      window.removeEventListener(sdkLanguageEvent, sync);
       if (copyTimer.current) clearTimeout(copyTimer.current);
     };
   }, [available]);
 
   const snippet = snippets.find((item) => item.language === selected) ?? snippets[0];
 
-  function choose(language: Language) {
+  function choose(language: SdkLanguage) {
     setSelected(language);
-    window.localStorage.setItem(preferenceKey, language);
-    window.dispatchEvent(new CustomEvent(preferenceEvent, { detail: language }));
+    window.localStorage.setItem(sdkLanguageStorageKey, language);
+    window.dispatchEvent(new CustomEvent(sdkLanguageEvent, { detail: language }));
   }
 
   async function copy() {

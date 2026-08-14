@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { ApiReference } from "../components/ApiReference";
+import { SdkReference } from "../components/SdkReference";
 import { SiteHeader } from "../components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "API Reference",
+  title: "SDK Reference",
   description: "Reference the Auths create, delegate, execute, and verify operations across Rust, TypeScript, and Python.",
 };
 
-export default function ApiReferencePage() {
+export default function SdkReferencePage() {
   return (
-    <div className="site-frame api-site">
+    <div className="site-frame sdk-site">
       <SiteHeader compact />
-      <ApiReference />
+      <SdkReference />
     </div>
   );
 }
