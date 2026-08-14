@@ -1,5 +1,6 @@
 import rawPages from "../../content/pages.json" with { type: "json" };
 import rawDeveloperPages from "../../content/developer-pages.json" with { type: "json" };
+import rawAgentIntegrationPages from "../../content/agent-integration-pages.json" with { type: "json" };
 import rawContract from "../../contracts/product-contract.fixture.json" with { type: "json" };
 import { parseAuthoredPageSource, type AuthoredPageSource } from "../../schemas/content.ts";
 
@@ -60,7 +61,7 @@ export function buildVerifiedPageGraph(pagesInput: unknown, contractInput: unkno
   return Object.freeze({ contractDigest: contract.digest, pages: Object.freeze(pages) });
 }
 
-export const authoredPageInputs: readonly unknown[] = Object.freeze([...rawPages, ...rawDeveloperPages]);
+export const authoredPageInputs: readonly unknown[] = Object.freeze([...rawPages, ...rawDeveloperPages, ...rawAgentIntegrationPages]);
 export const verifiedPageGraph = buildVerifiedPageGraph(authoredPageInputs, rawContract);
 
 export function contentPageByPath(path: string): AuthoredPageSource {
