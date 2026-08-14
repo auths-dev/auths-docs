@@ -13,6 +13,6 @@ export default function OperationsPage() {
       { title: "Reconcile before retry", body: <p>Resume or recover using exact execution references. Never repeat an ambiguous external mutation as a fresh request.</p> },
     ]}
     security={<p>Health endpoints, logs, metrics, and support bundles expose bounded operational facts without leaking authority, receipt bodies, provider credentials, or key material.</p>}
-    next={{ href: "/sdk", label: "Open the SDK reference" }}
+    next={{ href: "/reference/sdk", label: "Open the SDK reference" }}
   />;
 }

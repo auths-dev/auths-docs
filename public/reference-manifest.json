@@ -1,0 +1,9 @@
+{
+  "schema": "auths.docs.reference-manifest/1",
+  "surfaces": [
+    { "id": "auths.page.reference.sdk/1", "kind": "sdk-reference", "path": "/reference/sdk", "source": "/sdk.md" },
+    { "id": "auths.page.reference.runtime-api/1", "kind": "runtime-api-reference", "path": "/reference/runtime-api", "source": "/reference/runtime-api.md" }
+  ],
+  "operations": ["auths.operation.create/1", "auths.operation.delegate/1", "auths.operation.execute/1", "auths.operation.resume/1", "auths.operation.verify/1"],
+  "endpoints": ["auths.endpoint.health/1", "auths.endpoint.authorities/1", "auths.endpoint.executions/1", "auths.endpoint.execution-resume/1", "auths.endpoint.receipt-summary/1"]
+}

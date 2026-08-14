@@ -39,7 +39,7 @@ export function DocsLayout({ children }: { children: ReactNode }) {
         <Link href="/architecture">Identity vs authority</Link>
         <Link href="/operations">Outcomes and recovery</Link>
         <p>REFERENCE</p>
-        <Link href="/sdk">SDK reference</Link>
+        <Link href="/reference/sdk">SDK reference</Link>
       </aside>
 
       <button

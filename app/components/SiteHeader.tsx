@@ -14,7 +14,7 @@ export function SiteHeader({ compact = false }: { compact?: boolean }) {
         </Link>
         <nav className="header-nav" aria-label="Primary navigation">
           <Link href="/guides/protect-rest-effect">Start</Link>
-          <Link href="/sdk">SDK</Link>
+          <Link href="/reference/sdk">SDK</Link>
           <Link href="/concepts">Concepts</Link>
           <Link href="/architecture">Architecture</Link>
         </nav>
