@@ -1,0 +1,8 @@
+{
+  "schema": "auths.docs.bundle/1",
+  "contractDigest": "45d10ec5590a27c699d861aeed78f6fa838093558701992902e9ebd2480f8f26",
+  "sourceCommit": "0000000000000000000000000000000000000000",
+  "files": [
+    { "path": "contract.json", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "bytes": 1 }
+  ]
+}

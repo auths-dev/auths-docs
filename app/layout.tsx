@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://auths-docs-prototype.brian-s-deely.chatgpt.site"),
+  metadataBase: new URL("https://docs.auths.dev"),
   title: {
     default: "Auths Documentation",
     template: "%s · Auths Documentation",

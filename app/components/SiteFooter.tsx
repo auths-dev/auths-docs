@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AuthsLogo } from "./AuthsLogo";
 
 export function SiteFooter() {
   return (
@@ -6,7 +7,7 @@ export function SiteFooter() {
       <div className="shell footer-inner">
         <div>
           <Link className="brand brand-footer" href="/">
-            <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+            <AuthsLogo />
             <span>auths</span>
           </Link>
           <p>Precise authority for an internet of people and agents.</p>

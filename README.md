@@ -1,16 +1,15 @@
-# Auths Documentation Prototype
+# Auths Documentation
 
-This repository is the visual and authoring prototype for `docs.auths.dev`.
-It deliberately stops before AP-SPEC-040 implementation: no generated SDK
-reference, release contract ingestion, cross-repository automation, search
-index, or deployment qualification exists yet.
+This repository builds the public `docs.auths.dev` experience from an immutable,
+checksum-addressed release bundle produced by `auths-dev/auths-proof`.
 
-The current template proves four things:
+The product contract is:
 
-- a concrete design language for Auths documentation;
-- a product-led landing page with progressive disclosure;
-- MDX as an authoring format for technical guides; and
-- synchronized Rust, TypeScript, and Python examples on one semantic page.
+- begin with outcomes and five stable verbs;
+- progressively disclose protocol and operational depth;
+- generate reference facts from installed SDK and runtime artifacts;
+- synchronize Rust, TypeScript, and Python examples by scenario identity; and
+- publish equivalent HTML and canonical Markdown for people and agents.
 
 ## Pages
 
@@ -34,15 +33,14 @@ npm run lint
 npm test
 ```
 
-## Prototype decisions
+## Architecture decisions
 
 Read:
 
 - [`docs/TOOLING.md`](docs/TOOLING.md)
 - [`docs/DESIGN_LANGUAGE.md`](docs/DESIGN_LANGUAGE.md)
 
-This prototype uses Vinext/Vite for a fast preview and deploy loop while using
-MDX for the representative guide. It does not silently replace AP-SPEC-040's
-Astro/Starlight implementation decision. Before the full epic work begins, use
-this prototype to decide which shell to carry forward; the design tokens,
-components, MDX content, and interaction contract are intentionally portable.
+The site is static-first and MDX-authored. Release facts enter only through a
+strict bounded bundle parser. The site has no production database, no provider
+credentials, and no runtime authority. Client JavaScript is reserved for search,
+navigation state, synchronized language selection, and copy actions.

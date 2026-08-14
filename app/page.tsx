@@ -59,7 +59,7 @@ export default function Home() {
           <div className="hero-copy">
             <div className="status-pill">
               <span aria-hidden="true" className="status-dot" />
-              Documentation prototype · v0.1
+              Open documentation · v1
             </div>
             <p className="kicker">Proof-carrying authority</p>
             <h1>

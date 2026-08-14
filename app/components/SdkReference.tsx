@@ -311,6 +311,7 @@ export function SdkReference() {
               <p className="sdk-code-eyebrow">INSTALL THE SDK</p>
               <SdkCodeExample
                 examples={installExamples}
+                isBash
                 label="Install"
                 language={language}
                 onLanguageChange={chooseLanguage}

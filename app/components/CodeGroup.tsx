@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   isSdkLanguage,
   sdkLanguageEvent,
   sdkLanguageStorageKey,
   type SdkLanguage,
 } from "../lib/sdk-languages";
+import { CodeBlock } from "./code";
 
 type Snippet = {
   label: string;
@@ -14,11 +15,17 @@ type Snippet = {
   code: string;
 };
 
-export function CodeGroup({ snippets, filename }: { snippets: Snippet[]; filename?: string }) {
+export function CodeGroup({
+  snippets,
+  filename,
+  isBash = false,
+}: {
+  snippets: Snippet[];
+  filename?: string;
+  isBash?: boolean;
+}) {
   const available = useMemo(() => snippets.map((snippet) => snippet.language), [snippets]);
   const [selected, setSelected] = useState<SdkLanguage>(snippets[0]?.language ?? "typescript");
-  const [copied, setCopied] = useState(false);
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(sdkLanguageStorageKey);
@@ -34,7 +41,6 @@ export function CodeGroup({ snippets, filename }: { snippets: Snippet[]; filenam
     return () => {
       if (hydrationTimer !== null) window.clearTimeout(hydrationTimer);
       window.removeEventListener(sdkLanguageEvent, sync);
-      if (copyTimer.current) clearTimeout(copyTimer.current);
     };
   }, [available]);
 
@@ -46,19 +52,15 @@ export function CodeGroup({ snippets, filename }: { snippets: Snippet[]; filenam
     window.dispatchEvent(new CustomEvent(sdkLanguageEvent, { detail: language }));
   }
 
-  async function copy() {
-    if (!snippet) return;
-    await navigator.clipboard.writeText(snippet.code);
-    setCopied(true);
-    if (copyTimer.current) clearTimeout(copyTimer.current);
-    copyTimer.current = setTimeout(() => setCopied(false), 1600);
-  }
-
   if (!snippet) return null;
 
   return (
-    <div className="code-group">
-      <div className="code-toolbar">
+    <CodeBlock
+      code={snippet.code}
+      isBash={isBash}
+      label={filename}
+      language={snippet.language}
+      languageControl={(
         <div className="language-tabs" role="tablist" aria-label="Choose SDK language">
           {snippets.map((item) => (
             <button
@@ -74,17 +76,8 @@ export function CodeGroup({ snippets, filename }: { snippets: Snippet[]; filenam
             </button>
           ))}
         </div>
-        <div className="code-actions">
-          {filename && <code>{filename}</code>}
-          <button onClick={copy} type="button" aria-label="Copy code">
-            {copied ? "Copied" : "Copy"}
-          </button>
-        </div>
-      </div>
-      <pre role="tabpanel" tabIndex={0}>
-        <code>{snippet.code}</code>
-      </pre>
-    </div>
+      )}
+    />
   );
 }
 

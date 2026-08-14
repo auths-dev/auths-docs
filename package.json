@@ -1,5 +1,5 @@
 {
-  "name": "auths-docs-prototype",
+  "name": "@auths-dev/docs",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -10,12 +10,16 @@
     "build": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "typecheck": "tsc --noEmit",
+    "test:contract": "node tools/fetch-release/verify-bundle.mjs && node tools/build-page-model/check.mjs",
+    "qualify": "npm run typecheck && npm run lint && npm run test:contract && npm test"
   },
   "dependencies": {
     "@mdx-js/react": "3.1.1",
     "@mdx-js/rollup": "3.1.1",
     "@phosphor-icons/react": "^2.1.10",
+    "prism-react-renderer": "^2.4.1",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "remark-gfm": "4.0.1"
