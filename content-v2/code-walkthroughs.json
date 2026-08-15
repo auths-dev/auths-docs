@@ -1,0 +1,100 @@
+{
+  "schema": "auths.docs.code-walkthroughs/1",
+  "recipes": {
+    "01-authenticate-identity": {
+      "typescript": [
+        { "id": "load-identity-tools", "title": "Load the identity adapters", "description": "Import the identity registry, raw-key method, and Ed25519 authentication suite used by this maintained recipe.", "startLine": 1, "endLine": 5 },
+        { "id": "exchange-public-identity", "title": "Exchange bounded public identity bytes", "description": "Generate a key, encode only its public material, then parse the received packet through the selected method.", "startLine": 7, "endLine": 13 },
+        { "id": "sign-and-authenticate", "title": "Authenticate the exact message", "description": "Sign the identity-owned preimage and authenticate the encoded message against the received identity.", "startLine": 14, "endLine": 27 },
+        { "id": "reject-changed-message", "title": "Reject changed application bytes", "description": "Reuse the signature with different message bytes and require the authentication attempt to fail closed.", "startLine": 28, "endLine": 39 },
+        { "id": "report-authentication", "title": "Report the asserted outcome", "description": "The recipe emits only its declared authentication result and mutation check.", "startLine": 40, "endLine": 40 }
+      ],
+      "python": [
+        { "id": "load-identity-tools", "title": "Load the identity adapters", "description": "Import the identity registry, verification types, and development-only method and signature suite.", "startLine": 1, "endLine": 13 },
+        { "id": "exchange-public-identity", "title": "Encode the verification relationship", "description": "Construct the bounded public verification relationship and encode it into an identity packet.", "startLine": 16, "endLine": 27 },
+        { "id": "sign-and-authenticate", "title": "Validate and authenticate", "description": "Resolve the packet through the explicit registry and authenticate the exact report-publishing bytes.", "startLine": 28, "endLine": 35 },
+        { "id": "reject-changed-message", "title": "Reject changed application bytes", "description": "Authenticate different bytes and require the development suite to reject the changed signature.", "startLine": 36, "endLine": 44 },
+        { "id": "report-authentication", "title": "Report the asserted outcome", "description": "Emit the declared result, then run the owned asynchronous entry point.", "startLine": 45, "endLine": 57 }
+      ]
+    },
+    "02-verify-authority": {
+      "typescript": [
+        { "id": "prepare-verifier", "title": "Prepare the verifier", "description": "Load the fixture reader and the effect-free verifier entry point.", "startLine": 1, "endLine": 5 },
+        { "id": "load-canonical-inputs", "title": "Load all three canonical inputs", "description": "Read proof, action, and trusted-context bytes independently; none is inferred from another.", "startLine": 6, "endLine": 10 },
+        { "id": "verify-authority", "title": "Require an authorized verdict", "description": "Verify the exact tuple and stop unless the result is explicitly authorized.", "startLine": 11, "endLine": 13 },
+        { "id": "mutate-and-deny", "title": "Prove changed bytes do not inherit authority", "description": "Flip one action byte, accept either bounded parse rejection or a non-authorized verdict, and assert fail-closed behavior.", "startLine": 14, "endLine": 23 }
+      ],
+      "python": [
+        { "id": "prepare-verifier", "title": "Prepare the verifier", "description": "Load the filesystem inputs and the effect-free Python verifier.", "startLine": 1, "endLine": 8 },
+        { "id": "load-canonical-inputs", "title": "Load all three canonical inputs", "description": "Read proof, action, and trusted-context bytes from the maintained fixture.", "startLine": 10, "endLine": 13 },
+        { "id": "verify-authority", "title": "Require an authorized verdict", "description": "Verify the exact tuple and stop unless the result is explicitly authorized.", "startLine": 14, "endLine": 16 },
+        { "id": "mutate-and-deny", "title": "Prove changed bytes do not inherit authority", "description": "Mutate the action, require rejection, and emit only the recipe's declared verdict and mutation result.", "startLine": 17, "endLine": 33 }
+      ]
+    },
+    "03-execute-exact-action": {
+      "typescript": [
+        { "id": "close-the-provider", "title": "Put one handler behind a closed provider", "description": "Register the only provider operation and create development authority for that exact tool name.", "startLine": 1, "endLine": 14 },
+        { "id": "execute-allowed-action", "title": "Execute and verify the allowed action", "description": "Send the exact profile-owned action, require completion, and verify its returned receipt.", "startLine": 15, "endLine": 22 },
+        { "id": "deny-undeclared-action", "title": "Deny an undeclared action before entry", "description": "Request a different tool and prove the provider-call counter did not advance.", "startLine": 23, "endLine": 28 },
+        { "id": "report-and-close", "title": "Report the trace and close owned state", "description": "Emit the declared result and close the development runtime even when the workflow throws.", "startLine": 29, "endLine": 32 }
+      ],
+      "python": [
+        { "id": "close-the-provider", "title": "Put one handler behind a closed provider", "description": "Register the only provider operation and count every entry into that effect boundary.", "startLine": 1, "endLine": 19 },
+        { "id": "execute-allowed-action", "title": "Execute and verify the allowed action", "description": "Open the owned development session, execute the exact action, and verify its receipt.", "startLine": 20, "endLine": 30 },
+        { "id": "deny-undeclared-action", "title": "Deny an undeclared action before entry", "description": "Request a different tool and prove the provider-call counter stayed at one.", "startLine": 31, "endLine": 37 },
+        { "id": "report-and-close", "title": "Report the trace through the owned entry point", "description": "Leave the session before emitting the declared result, then run the asynchronous entry point.", "startLine": 38, "endLine": 51 }
+      ]
+    },
+    "04-delegate-to-agent": {
+      "typescript": [
+        { "id": "prepare-parent-authority", "title": "Prepare the parent authority", "description": "The parent can publish or delete, while the provider exposes only the operation used in this proof.", "startLine": 1, "endLine": 8 },
+        { "id": "attenuate-agent", "title": "Delegate a narrower, expiring authority", "description": "Create an agent that can publish—but cannot inherit the parent's delete permission.", "startLine": 9, "endLine": 15 },
+        { "id": "exercise-boundaries", "title": "Exercise replay and widening boundaries", "description": "Repeat the same request identity, then ask the agent for the broader undelegated action.", "startLine": 16, "endLine": 22 },
+        { "id": "assert-and-close", "title": "Assert one provider entry and close", "description": "Require completed, exact-replay, and denied outcomes with exactly one provider call.", "startLine": 23, "endLine": 29 }
+      ],
+      "python": [
+        { "id": "prepare-parent-authority", "title": "Prepare the parent authority", "description": "Define the counted provider handler used to observe whether an effect boundary was entered.", "startLine": 1, "endLine": 18 },
+        { "id": "attenuate-agent", "title": "Delegate a narrower, expiring authority", "description": "Open the parent session and give the agent only publish authority for five minutes.", "startLine": 19, "endLine": 27 },
+        { "id": "exercise-boundaries", "title": "Exercise replay and widening boundaries", "description": "Repeat the same request identity, then ask the agent for the broader undelegated action.", "startLine": 28, "endLine": 38 },
+        { "id": "assert-and-close", "title": "Assert one provider entry and report", "description": "Require completed, exact-replay, and denied outcomes with exactly one provider call, then emit the trace.", "startLine": 39, "endLine": 58 }
+      ]
+    },
+    "05-cross-organization-plan": {
+      "typescript": [
+        { "id": "load-recovery-tools", "title": "Load recovery and approval tools", "description": "Import the filesystem, child-process, approval, profile, and receipt primitives used by the maintained scenario.", "startLine": 1, "endLine": 13 },
+        { "id": "route-restart-phases", "title": "Route the restart phases", "description": "The same source can verify a receipt, run either durable phase, or orchestrate both across process boundaries.", "startLine": 15, "endLine": 33 },
+        { "id": "model-provider-uncertainty", "title": "Model a provider-unknown outcome", "description": "The first runtime records that token rotation may have applied instead of claiming success or retrying.", "startLine": 35, "endLine": 47 },
+        { "id": "stop-and-persist", "title": "Stop the ordered plan and persist recovery state", "description": "Execute the exact two-member plan, require one completed member, then persist its reference and receipt.", "startLine": 48, "endLine": 62 },
+        { "id": "reconcile-without-reentry", "title": "Configure reconciliation without provider re-entry", "description": "After restart, direct handler entry is an error; only the provider-specific reconcile path may classify the prior attempt.", "startLine": 64, "endLine": 81 },
+        { "id": "resume-original-execution", "title": "Resume the original execution", "description": "Decode the persisted reference, reconcile to completion, verify the receipt, and never enter a provider handler twice.", "startLine": 82, "endLine": 91 },
+        { "id": "bind-threshold-approval", "title": "Bind two organizations to the exact plan", "description": "Require both organization-specific providers and cap the approval policy to the plan's two uses.", "startLine": 93, "endLine": 103 },
+        { "id": "echo-approval-commitment", "title": "Echo the approval commitment", "description": "Each approval response returns the exact request identifier, transaction digest, and policy it evaluated.", "startLine": 105, "endLine": 116 },
+        { "id": "enforce-child-success", "title": "Treat every phase as an owned process", "description": "Fail on an unsuccessful child phase and reject missing recovery paths.", "startLine": 118, "endLine": 126 }
+      ],
+      "python": [
+        { "id": "load-recovery-tools", "title": "Load recovery and approval tools", "description": "Import the process, persistence, approval, profile, and receipt primitives used by the maintained scenario.", "startLine": 1, "endLine": 17 },
+        { "id": "bind-threshold-approval", "title": "Bind two organizations to the exact plan", "description": "Each organization echoes the exact approval request, and the threshold policy requires both responses.", "startLine": 20, "endLine": 35 },
+        { "id": "model-provider-uncertainty", "title": "Model a provider-unknown outcome", "description": "The first provider records that rotation may have applied rather than claiming success or retrying.", "startLine": 38, "endLine": 51 },
+        { "id": "construct-ordered-plan", "title": "Construct the recoverable ordered plan", "description": "Open durable state and commit quarantine followed by rotation in one exact order.", "startLine": 52, "endLine": 65 },
+        { "id": "stop-and-persist", "title": "Stop and persist recovery state", "description": "Require one completed member, then persist the execution reference and completed receipt.", "startLine": 66, "endLine": 80 },
+        { "id": "define-reconciliation", "title": "Define reconciliation without provider re-entry", "description": "After restart, direct handler entry is an error; reconciliation inspects the provider-specific evidence.", "startLine": 83, "endLine": 95 },
+        { "id": "reopen-durable-runtime", "title": "Reopen the same durable runtime", "description": "Recreate the same authority and approval policy with handlers that must remain unreachable.", "startLine": 96, "endLine": 107 },
+        { "id": "resume-original-execution", "title": "Resume the original execution", "description": "Decode the persisted reference, reconcile to completion, verify the receipt, and persist it.", "startLine": 108, "endLine": 117 },
+        { "id": "route-restart-phases", "title": "Route each owned phase", "description": "Run either verification or a durable execution phase in a separate process invocation.", "startLine": 120, "endLine": 136 },
+        { "id": "orchestrate-restart", "title": "Orchestrate both sides of the restart", "description": "Use a configured durable directory or an isolated temporary one, then run both phases in order.", "startLine": 137, "endLine": 147 },
+        { "id": "report-recovery", "title": "Report the no-duplicate outcome", "description": "Emit the declared completed-after-restart result through the owned asynchronous entry point.", "startLine": 148, "endLine": 160 }
+      ]
+    }
+  },
+  "repositoryExamples": {
+    "demos/offline-verification": {
+      "rust": [
+        { "id": "load-inputs", "title": "Load the verifier and canonical inputs", "description": "Import the verifier ports and embed the proof, action, and trusted-context fixture bytes.", "startLine": 1, "endLine": 7 },
+        { "id": "build-trusted-context", "title": "Build the verifier-owned context", "description": "Register accepted adapters and bind the exact executable configuration and required plan outside the proof.", "startLine": 9, "endLine": 24 },
+        { "id": "verify-once", "title": "Verify without executing", "description": "Run the offline kernel and project bounded diagnostic and work information from the result.", "startLine": 26, "endLine": 37 },
+        { "id": "inspect-commitments", "title": "Inspect portable commitments", "description": "Read proof, action, context, and configuration commitments without acquiring any execution capability.", "startLine": 38, "endLine": 47 },
+        { "id": "handle-every-verdict", "title": "Handle every verdict fail closed", "description": "Continue only for authorized results that satisfy the host-required plan; denied and indeterminate both stop.", "startLine": 49, "endLine": 63 }
+      ]
+    }
+  }
+}

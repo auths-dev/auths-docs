@@ -1,0 +1,92 @@
+---
+title: Approvals and ordered plans
+description: Bind multiple approvals to one exact ordered plan, stop safely on uncertainty, and resume without repeating completed effects.
+status: prelaunch
+---
+
+# Approve the transaction, not a reusable flag
+
+An approval is useful only when it is bound to the exact operation—or exact
+ordered plan—that will execute. A generic `approved: true` value can be replayed
+against different bytes. Auths approval responses echo a transaction digest
+and policy, while the proof plan commits to its members and their order.
+
+## Follow a two-organization recovery workflow
+
+<Recipe id="05-cross-organization-plan" />
+
+The recipe models two organizations approving the same two-member incident
+plan. The first member quarantines a service. The second rotates a token and
+returns an ambiguous provider outcome. The workflow persists one completed
+receipt and a recovery reference, restarts, reconciles the second operation,
+and completes without re-entering either provider handler.
+
+This is not a simulated happy-path sequence. The important behavior is the
+stop between members and the absence of duplicate provider entry after
+restart.
+
+## What the plan commits to
+
+Every satisfied branch binds the same canonical action meaning, audience,
+challenge, validity context, profile, and plan identity. The verifier also
+applies an independent local composition requirement. That requirement can
+pin an expected plan and require minimum authorized branches, distinct actors,
+or distinct trust roots.
+
+V1 supports bounded `Proof`, `AllOf`, `AnyOf`, and `KOfN` plans. A signed
+`KOfN` shape is not enough by itself: local policy decides whether the
+authorized branches provide the required diversity.
+
+## Preserve order through failure
+
+For an ordered effect plan:
+
+1. Verify and approve the exact plan.
+2. Reserve the next member atomically.
+3. Execute only that member's opaque command.
+4. Persist its outcome and receipt.
+5. Advance only after a terminal result permits it.
+
+If member two becomes provider-unknown, do not start member three, mark the
+plan completed, or replay member one. Persist the recovery reference and
+reconcile member two first.
+
+## Mutation invalidates approval
+
+Changing an operation, resource, arguments, member order, approval policy, or
+plan membership changes the committed transaction. Previously collected
+approval responses must not carry over.
+
+Substitution should fail before signing or provider entry. If an approval
+provider is unavailable, the workflow remains non-executable; it does not
+silently reduce the threshold.
+
+## Production design questions
+
+Before deploying a multi-party plan, answer:
+
+- Who owns each approval key and how is it protected?
+- Which exact organizations, actors, or roots satisfy diversity requirements?
+- How long are approval responses valid?
+- Where are plan/member reservations stored atomically?
+- Which member outcomes permit the next member to begin?
+- How does each provider reconcile an ambiguous response?
+- Which receipt views may each organization inspect?
+
+Auths can bind and verify the answers. It cannot decide organizational intent
+or make two remote providers one atomic transaction.
+
+## Continue
+
+- [Replay, recovery, and provider uncertainty](/guides/replay-recovery-and-provider-unknown)
+- [Receipts and bounded disclosure](/guides/receipts-and-disclosure)
+- [Authority plans](/guides/authority-model#authorization-plans)
+- [Authority model](/guides/authority-model)
+
+{/* Editorial provenance:
+
+The example is the product-owned `05-cross-organization-plan` recipe for
+[TypeScript](https://github.com/auths-dev/auths-proof/blob/main/bindings/recipes/typescript/05-cross-organization-plan.ts)
+and
+[Python](https://github.com/auths-dev/auths-proof/blob/main/bindings/recipes/python/05_cross_organization_plan.py).
+*/}

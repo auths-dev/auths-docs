@@ -1,0 +1,108 @@
+---
+title: Replay, recovery, and provider uncertainty
+description: Distinguish safe replay from ambiguous remote effects, preserve one execution identity, and reconcile without duplicating work.
+status: prelaunch
+---
+
+# Know whether another attempt is safe
+
+Authorization can be deterministic while execution is not. A remote provider
+may apply an operation and lose the response. A process may crash after
+delivery but before recording completion. Treating either case as a normal
+failure and retrying can perform the effect twice.
+
+Auths keeps authorization, durable execution state, and provider observation
+as separate facts so the runtime can say what is known rather than collapse
+everything into success or failure.
+
+## Start with the outcome table
+
+| Outcome | Could the provider have been entered? | Correct response |
+| --- | ---: | --- |
+| denied | no | Change the action, authority, or trusted facts before trying again |
+| indeterminate | no | Acquire the missing trustworthy fact, then verify anew |
+| exact replay | a prior execution already finished | Return the recorded result; do not re-enter |
+| recoverable | possibly | Resume the same execution reference |
+| provider unknown | yes | Reconcile the same execution; do not blindly retry |
+
+This table is more useful than a generic `retryable` boolean because it keeps
+effect uncertainty explicit.
+
+## See restart and reconciliation in one recipe
+
+<Recipe id="05-cross-organization-plan" />
+
+The recipe completes the first member of an ordered plan, records uncertainty
+for the second, closes the process, opens the durable state again, and resumes
+from the saved execution reference. The recovery provider exposes a
+reconciliation operation but its effect handlers throw if entered. Completion
+with zero new entries proves recovery did not replay either member.
+
+## Preserve one execution identity
+
+Request identifiers, command commitments, and profile idempotency keys serve
+different purposes. The durable store must atomically distinguish:
+
+- a new execution identity;
+- an exact replay of the same command; and
+- a conflicting attempt that reuses an identity for different bytes.
+
+Only an exact replay may return the recorded result. A conflict must fail
+closed. Do not generate a new request identifier to escape an uncertain prior
+attempt; that discards the link needed for reconciliation.
+
+## Resume is not retry
+
+Resume loads an authenticated, bounded reference to existing execution state.
+It continues the state machine from the last durable checkpoint. It must not
+re-run authorization-independent application code, reacquire a credential for
+an already-entered command, or call completed plan members again.
+
+Reconciliation asks the profile's provider adapter for fresh, operation-specific
+evidence: for example, whether a token now has the expected version or whether
+a rollout reached the committed object revision. A generic HTTP status check
+cannot decide every domain's outcome.
+
+## Stop conditions for operators
+
+Stop automatic processing when:
+
+- durable execution state is unavailable;
+- the stored command commitment conflicts with the requested action;
+- the profile cannot establish whether the provider applied the operation;
+- fresh observation contradicts the expected postcondition; or
+- reconciliation itself returns another ambiguous result.
+
+Retain the state as unknown and escalate. Do not translate the absence of
+evidence to released capacity or successful completion.
+
+## Production requirements
+
+In-memory development state cannot provide this guarantee across restart or
+multiple hosts. A production store needs atomic compare-and-set semantics over
+the entire deployment scope, durable checkpoints, unique execution identities,
+and tested crash behavior.
+
+Provider gateways need domain idempotency and a reconciliation contract.
+Secret credentials must remain behind the gateway. Telemetry should record
+state transitions and bounded commitments without copying provider bodies,
+proofs, signatures, or credentials.
+
+Auths does not claim that a local transaction and a remote provider effect are
+atomic. It gives the application enough truthful state to recover from that
+fact.
+
+## Continue
+
+- [Approvals and ordered plans](/guides/approvals-and-ordered-plans)
+- [Receipts and disclosure](/guides/receipts-and-disclosure)
+- [Production integration](/guides/production-integration)
+- [Results and recovery reference](/reference/decisions-errors)
+
+{/* Editorial provenance:
+
+Recovery behavior is exercised by the maintained
+[`05-cross-organization-plan`](https://github.com/auths-dev/auths-proof/tree/main/bindings/recipes)
+recipe and further demonstrated by the
+[cross-company incident-response reference](https://github.com/auths-dev/auths-proof/tree/main/demos/cross-company-incident-response).
+*/}

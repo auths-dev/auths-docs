@@ -9,6 +9,8 @@ import { HighlightedCode } from "./HighlightedCode";
 export type CodeBlockProps = {
   className?: string;
   code: string;
+  codePurpose?: "raw-reference" | "tutorial-step";
+  explained?: boolean;
   isBash?: boolean;
   label?: string;
   language: SdkLanguage;
@@ -30,6 +32,8 @@ export function CodeBlock(props: CodeBlockProps) {
 export function CodeBlockFrame({
   className,
   code,
+  codePurpose,
+  explained = false,
   isBash = false,
   label,
   language,
@@ -62,14 +66,14 @@ export function CodeBlockFrame({
           </button>
         </div>
       </div>
-      <HighlightedCode code={code} language={syntax} />
+      <HighlightedCode code={code} explained={explained} language={syntax} purpose={codePurpose} />
       {result && (
         <div className="code-result-panel">
           <div className="code-result-label">
             <span>{result.label}</span>
             <code>{result.language}</code>
           </div>
-          <HighlightedCode code={result.code} language={result.language} variant="result" />
+          <HighlightedCode code={result.code} explained language={result.language} purpose="tutorial-step" variant="result" />
         </div>
       )}
     </div>

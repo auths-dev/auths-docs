@@ -1,21 +1,12 @@
-import type { AuthoredPageSource } from "../../schemas/content.ts";
-import { verifiedPageGraph } from "./content-graph.ts";
-import { siteSections, siteTree } from "./site-tree.ts";
+import { siteRegistry } from "./site-registry";
 
-function resolve(ids: readonly string[]): readonly AuthoredPageSource[] {
-  if (new Set(ids).size !== ids.length) throw new TypeError("navigation contains duplicate pages");
-  return Object.freeze(ids.map((id) => {
-    const page = verifiedPageGraph.pages.find((candidate) => candidate.id === id);
-    if (!page) throw new TypeError(`navigation references unknown page ${id}`);
-    return page;
-  }));
+export type NavigationLink = Readonly<{ id: string; path: string; title: string }>;
+
+function linksFor(placement: "primary" | "utility"): readonly NavigationLink[] {
+  return Object.freeze(siteRegistry.sections
+    .filter((section) => section.navigation === placement)
+    .map(({ id, path, title }) => Object.freeze({ id, path, title })));
 }
 
-const root = (section: (typeof siteSections)[number]) => {
-  const item = siteTree.find((candidate) => candidate.section === section && candidate.parent === null);
-  if (!item) throw new TypeError(`missing navigation root ${section}`);
-  return item.id;
-};
-
-export const primaryNavigation = resolve(["get-started", "identity-trust", "authority", "agents", "operations", "developers"].map((section) => root(section as (typeof siteSections)[number])));
-export const utilityNavigation = resolve([root("reference")]);
+export const primaryNavigation = linksFor("primary");
+export const utilityNavigation = linksFor("utility");

@@ -1,2 +1,0 @@
-import { TopicLandingPage } from "../components/TopicLandingPage";
-export default function Page() { return <TopicLandingPage pageId="auths.page.agents/1" />; }

@@ -1,0 +1,192 @@
+---
+title: Rust facades and crate map
+description: Start from the supported Rust facade, then descend into protocol, authoring, adapters, profiles, and product mechanisms only when your integration needs them.
+status: prelaunch
+---
+
+# Rust facades and crate map
+
+Rust exposes both the portable verifier and the lower-level building blocks
+used to implement it. Most consumers should not assemble those crates
+themselves. Start with the facade matching your job, then descend only when you
+need explicit control over a boundary.
+
+## Start with a facade
+
+### `auths`
+
+`auths` is the supported embedded core coordinate. It re-exports the
+`auths-proof` facade while adding no I/O, provider, profile, custody, or runtime
+behavior. Use it when an application wants one stable dependency for offline
+Auths V1 verification.
+
+### `auths-proof`
+
+`auths-proof` exposes the bounded protocol engine and actionable result
+projection. The common operation supplies three explicit byte inputs: proof,
+canonical action, and trusted context. The result contains the three-way
+verdict, stable code, stage, deterministic resource metrics, portable result,
+and exact result CBOR.
+
+Malformed untrusted proof input is an ordinary verification result. The Rust
+`Result` error around the facade represents failure to encode or decode the
+engine's own canonical result—not a denied proof.
+
+The native typed operation is available for profile decoders that already hold
+a validated canonical action and verifier context. The sealed verified action
+has no public constructor.
+
+### `auths-sdk`
+
+`auths-sdk` is the idiomatic embedded authorization SDK. It helps an
+integration construct explicit trusted contexts, call the kernel, and decode a
+sealed verified action through a closed profile. It re-exports deliberately
+selected authoring, custody, error, model, and profile surfaces.
+
+It does not turn the Rust facade into a generic remote-action executor.
+Durable replay state, credentials, provider gateways, receipts, and
+reconciliation remain product or profile concerns.
+
+## Offline verification example
+
+<GeneratedReference
+  kind="compiled-rust-example"
+  source="demos/offline-verification"
+  artifact="external consumer crate"
+  show="Cargo.toml,source,run command,artifact revision"
+/>
+
+The example is compiled as an external consumer against the pinned crate
+artifacts. Its verification path performs no resolver, network, database,
+filesystem, clock, or private-key I/O. `Indeterminate` remains non-authorizing
+and may change only when the host supplies new trusted facts or exact support.
+
+## Crates by responsibility
+
+The following map explains why the crate groups exist without duplicating
+every package name.
+
+### Protocol model and codec
+
+These crates own validated V1 types, deterministic CBOR, domain-separated
+identifiers, canonical fixtures, and the three-input portable contract. Use
+them when implementing a profile, adapter, independent encoding tool, or
+protocol-level integration that cannot be expressed through the facade.
+
+### Pure authority semantics
+
+Authority, composition, assurance, registries, signature suites, and the
+sealed verifier remain deterministic and effect-free. They decide attenuation,
+plan satisfaction, evidence requirements, status, action binding, and stable
+results from explicit inputs.
+
+These crates must not acquire evidence, read a clock, call a provider, or own
+mutable replay state.
+
+### Authoring and custody ports
+
+Authoring produces deterministic statements and external signing requests.
+Private-key custody remains behind a separate port. This lets applications use
+HSMs, KMS products, secure enclaves, or other signers without moving key
+material into the protocol model.
+
+Authoring can create a proposed proof; it cannot decide that its own output is
+authorized.
+
+### Principal and signature adapters
+
+Principal-method adapters establish bounded control and assurance facts for
+raw keys, DIDs, SPIFFE, WebAuthn, or HSM-attested identities. Signature suites
+verify exact domain-separated signing input. Network acquisition and mutable
+lifecycle observations remain outside these pure components.
+
+### Profiles and product mechanisms
+
+Profile crates own canonical application actions, typed verified-command
+decoding, provider gateways, and effect-specific result meaning. Product
+mechanisms own stateful concerns such as atomic reservation, replay, budgets,
+receipts, custody integration, and recovery.
+
+Each profile stays vertically cohesive. Similar-looking provider workflows do
+not share a generic operation dispatcher unless multiple implemented domains
+prove an identical mechanism through differential evidence.
+
+### Exchange and transport
+
+Exchange crates frame and move bounded proof material. A transport can
+authenticate a peer or session, but successful delivery never upgrades an
+invalid proof into authorization.
+
+### Testkit and conformance
+
+Testkit crates construct canonical positive and negative cases and certify
+specific extension contracts. They are not production dependencies and cannot
+become alternate sources of protocol truth.
+
+<GeneratedReference
+  kind="rust-crate-map"
+  sources="Cargo.toml workspace members; architecture.toml; crate package metadata; public rustdoc"
+  groupBy="layer and responsibility"
+  include="crate,public purpose,layer,facade exposure,no_std status,rustdoc link"
+/>
+
+## Dependency direction
+
+The monorepo is a layered collection of packages:
+
+```text
+core <- exchange <- product <- bindings
+  ^         ^           ^          ^
+  +---------+-----------+----------+--- demos
+```
+
+Dependencies point toward the offline core. A lower layer must not import a
+higher layer to obtain a convenient type. Introduce a narrow port or move the
+minimal domain type to the lowest layer that can own it without importing I/O
+or policy.
+
+For a new integration, begin with a cohesive vertical profile in the product
+layer. Extract shared mechanisms only after independent implementations prove
+that inputs, outputs, limits, errors, state, and receipt meaning are identical.
+
+## Result handling
+
+Match every `Verdict`:
+
+- `Authorized` allows progression only through the exact verified action and
+  outer runtime gates.
+- `Denied` is stable for identical inputs; correct the action or authority.
+- `Indeterminate` is non-executable; supply new trusted facts or exact support
+  before verifying again.
+
+Use the stable code and stage for machine behavior. The non-sensitive
+explanation is suitable for operator guidance, but it is not a substitute for
+the typed result.
+
+## Exhaustive API reference
+
+<GeneratedReference
+  kind="rust-public-api"
+  sources="cargo rustdoc JSON for auths,auths-proof,auths-sdk; pinned crate artifact metadata"
+  groupBy="facade then module"
+  include="items,signatures,errors,feature flags,security docs,rustdoc links"
+/>
+
+{/* Editorial provenance:
+
+Rustdoc owns exhaustive item-level documentation. Keep this page focused on
+the product map and the choice of starting facade instead of duplicating every
+Rust item in MDX.
+
+- `auths-proof/core/crates/auths/src/lib.rs` — supported embedded core facade.
+- `auths-proof/core/crates/auths-proof/src/lib.rs` — engine, verdict,
+  explanation, result, and sealed action facade.
+- `auths-proof/product/sdk/auths-sdk/src/lib.rs` — idiomatic embedded SDK and
+  selected re-exports.
+- `auths-proof/README.md` — target package responsibilities and prelaunch
+  status.
+- `auths-proof/AGENTS.md` and `architecture.toml` — enforced layer model and
+  dependency direction.
+- `auths-proof/docs/target-state/PROFILE_AND_DOMAIN_ABSTRACTION_BOUNDARY_PLAN.md`
+  — vertical-first profile and mechanism-extraction boundary.
+*/}

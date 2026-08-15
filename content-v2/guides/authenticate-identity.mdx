@@ -1,0 +1,101 @@
+---
+title: Authenticate identity without granting authority
+description: Exchange and authenticate bounded public identity data while keeping capabilities, approvals, and execution out of the path.
+status: prelaunch
+---
+
+# Authenticate a message, not an effect
+
+Use Auths identity components when you need to answer a narrow question:
+**which supported public identity authenticated these exact application
+bytes?** You do not need to create a grant, capability, approval policy,
+provider gateway, or runtime session.
+
+This separation matters for applications that want Auths' algorithm- and
+transport-neutral identity boundary but do not need proof-carrying authority.
+
+## Follow the bounded identity path
+
+The maintained recipe creates a method- and suite-labelled public identity,
+binds a message to that identity's signing preimage, authenticates the signed
+message, and proves that changed application bytes are rejected.
+
+<Recipe id="01-authenticate-identity" />
+
+The TypeScript and Python recipes intentionally use different development
+adapters. The public contract remains the same:
+
+1. Decode bounded public identity bytes.
+2. Select an exact identity-method and signature-suite implementation.
+3. Validate the identity through that registry.
+4. Authenticate a signature over the exact application bytes.
+5. Return an authenticated identity value—or reject.
+
+An adapter may establish principal control. It cannot create an Auths grant,
+return an authorization verdict, or manufacture an executable command.
+
+## Transport remains a courier
+
+You may send the identity packet over HTTPS, Iroh, a queue, or another bounded
+transport. The receiver must still decode and authenticate the packet. A
+mutually authenticated channel may add a useful local fact, but delivery
+success and channel authentication do not become authority.
+
+Treat received bytes as hostile until they pass limits and parsing. Do not let
+a transport adapter silently choose a different identity method, signature
+suite, or relationship when the labelled one is unavailable.
+
+## Decide what authentication means in your application
+
+After successful authentication, the application knows that the selected
+identity relationship authenticated the exact bytes. It must still decide
+what that identity may do.
+
+For example, a message authenticated as `report-agent` can be displayed,
+audited, or mapped to local context without being allowed to publish a report.
+If the application needs portable delegated authority, pass the established
+identity facts into the proof workflow rather than converting authentication
+into a boolean `isAllowed` flag.
+
+## Failure behavior
+
+Reject before returning an authenticated value when:
+
+- the packet or signed message exceeds configured bounds;
+- the identity method or signature suite is unavailable;
+- the labelled suite is incompatible with the verification material;
+- the relationship does not permit authentication;
+- the signature is invalid; or
+- the application bytes differ from the signed bytes.
+
+None of these failures may enter a provider. Retrying unchanged invalid bytes
+is not useful. A temporarily unavailable resolver or remote evidence source
+may be retried under the application's explicit timeout and backoff policy, but
+only before treating the identity as authenticated.
+
+## Production considerations
+
+The recipes use development material. Production applications must choose
+maintained adapters, cap acquisition work and response size, pin accepted
+methods and suites, establish freshness and status policy, and protect any
+private signing operation with appropriate custody.
+
+Identity evidence may contain organizational or device information. Avoid
+logging raw packets and signatures when a bounded identity descriptor or
+commitment is sufficient.
+
+## Next steps
+
+- [Verify existing authority](/guides/verify-authority)
+- [Delegate to an agent](/guides/delegate-agent)
+- [Build and qualify an adapter](/guides/adapter-authoring)
+- [Identity reference](/reference/principal-adapters)
+
+{/* Editorial provenance:
+
+The examples resolve to the maintained
+[TypeScript](https://github.com/auths-dev/auths-proof/blob/main/bindings/recipes/typescript/01-authenticate-identity.ts)
+and
+[Python](https://github.com/auths-dev/auths-proof/blob/main/bindings/recipes/python/01_authenticate_identity.py)
+identity recipes.
+*/}

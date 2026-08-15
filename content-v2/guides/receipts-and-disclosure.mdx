@@ -1,0 +1,104 @@
+---
+title: Receipts and bounded disclosure
+description: Verify what Auths decided and executed while revealing only the application detail each viewer is authorized to inspect.
+status: prelaunch
+---
+
+# Keep proof of an effect without publishing its payload
+
+An Auths receipt is portable evidence about a decision or execution. It is not
+necessarily a human-readable audit report. The signed form commits to facts so
+that another process or language can verify integrity, while application-owned
+disclosure decides which underlying details a viewer may see.
+
+## Distinguish the two receipt moments
+
+| Receipt | Created when | What it can establish |
+| --- | --- | --- |
+| Decision receipt | After authorization and required outer gates | Which exact authority, action, context, and plan were accepted or rejected |
+| Execution receipt | After the provider path reaches a recorded outcome | Which command commitment ran, how it ended, and how it relates to the decision |
+
+A valid decision receipt does not prove that a provider effect happened. A
+transport acknowledgment does not replace an execution receipt. An execution
+receipt should be interpreted alongside its decision binding and profile
+semantics.
+
+The exact-action recipe verifies its completed receipt as part of the workflow:
+
+<Recipe id="03-execute-exact-action" />
+
+## Verify before interpreting
+
+Receipt verification checks bounded canonical bytes, identifiers, signatures,
+and bindings. Inspection then returns an inert projection. It cannot recreate a
+verified command, reopen a gateway, or become authority for another effect.
+
+Treat an invalid receipt as untrusted input. Do not display its claims as
+verified merely because the JSON envelope was parseable.
+
+## Choose a disclosure view deliberately
+
+A useful application commonly exposes three levels:
+
+1. **Opaque public view:** validity, receipt identifiers, commitments, signer
+   descriptors, timestamps, outcome class, and other non-sensitive metadata.
+2. **Authorized summary:** profile-owned explanation such as “quarantined the
+   Northstar service in `eu-west-2`,” without canonical payload bytes.
+3. **Authorized full view:** exact canonical action and bounded provider
+   evidence for incident response, audit, or dispute handling.
+
+The signed receipt stays commitment-only. Sensitive command material can be
+stored separately as encrypted disclosure material, authenticated against the
+tenant and receipt identity. The inspector verifies both the receipt and the
+disclosure binding before releasing a view.
+
+This prevents the receipt stream from becoming a second database of customer
+payloads, infrastructure names, report contents, or provider responses.
+
+## Application responsibilities
+
+Auths can produce and verify the cryptographic structures; the application
+still owns:
+
+- viewer authentication and authorization;
+- encryption keys and rotation;
+- retention and deletion policy;
+- tenant isolation;
+- redaction and field classification;
+- audit access logging; and
+- legal or regulatory requirements.
+
+Do not put private keys, provider credentials, raw proofs, signatures, or
+unbounded response bodies into disclosure material. A “full” view is still a
+bounded profile-owned view, not an unrestricted dump.
+
+## Failure and recovery behavior
+
+If required receipt persistence fails before provider entry, stop without
+executing. If persistence fails after the provider may have been entered, the
+runtime must preserve an ambiguous or recoverable state rather than claim
+denial.
+
+If disclosure decryption or authorization fails, return the opaque verified
+view or no view according to application policy. Never weaken receipt
+verification because a viewer has privileged application credentials.
+
+Receipt verification itself is effect-free and safe to repeat. Re-executing an
+effect based on a receipt is not.
+
+## Continue
+
+- [Replay and recovery](/guides/replay-recovery-and-provider-unknown)
+- [Production integration](/guides/production-integration)
+- [Evidence, status, assurance, and registries](/reference/evidence-status-assurance)
+- [TypeScript verification surface](/reference/typescript)
+
+{/* Editorial provenance:
+
+The public receipt and inspection surfaces are frozen in the
+[TypeScript](https://github.com/auths-dev/auths-proof/blob/main/bindings/typescript/api/public-api.txt)
+and
+[Python](https://github.com/auths-dev/auths-proof/blob/main/bindings/python/api/public-api.txt)
+API inventories. The three-view model is exercised by the
+[incident-response demo](https://github.com/auths-dev/auths-proof/tree/main/demos/cross-company-incident-response).
+*/}

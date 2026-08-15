@@ -1,0 +1,42 @@
+{
+  "schema": "auths.runtime-contract/1",
+  "package": "@auths-dev/sdk",
+  "sdkVersion": "1.0.0-rc.1",
+  "authoringAbi": 1,
+  "identityAbi": 1,
+  "requiredSubpaths": [
+    ".",
+    "./identity",
+    "./verify",
+    "./profiles",
+    "./integrations",
+    "./framework",
+    "./testkit"
+  ],
+  "requiredWasmExports": [
+    "authoringAbiVersionV1",
+    "identityAbiVersionV1",
+    "encodeIdentityDescriptorV1",
+    "decodeIdentityDescriptorV1",
+    "identityDescriptorSigningPreimageV1",
+    "verifyV1",
+    "verifyBatchV1"
+  ],
+  "profiles": {
+    "auths.mcp": 1
+  },
+  "capabilities": [
+    "authority.delegate",
+    "authority.plans",
+    "diagnostics.doctor",
+    "identity.compact-v2",
+    "identity.descriptor-v1",
+    "identity.registry-v1",
+    "identity.resolution",
+    "inspection.safe-projection",
+    "runtime.closed-execution",
+    "verification.batch-v1",
+    "verification.single-v1",
+    "workflow.approval"
+  ]
+}

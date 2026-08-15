@@ -1,885 +1,260 @@
 {
   "schema": "auths.docs.reference-manifest/1",
+  "sourceCommit": "bbeb6547de33b66796aa14791bf6f047b5edb34c",
+  "docsContractSourceCommit": "d0e4a53e5e9582e9eaff1cf38e965252c6c79765",
   "contractDigest": "8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90",
   "pages": [
     {
       "id": "auths.page.home/1",
       "url": "/",
-      "markdown": "/index.md"
-    },
-    {
-      "id": "auths.page.agents/1",
-      "url": "/agents",
-      "markdown": "/agents.md"
-    },
-    {
-      "id": "auths.page.agents.approved-plan/1",
-      "url": "/agents/approved-plans",
-      "markdown": "/agents/approved-plans.md"
-    },
-    {
-      "id": "auths.page.agents.delegation/1",
-      "url": "/agents/delegation",
-      "markdown": "/agents/delegation.md"
-    },
-    {
-      "id": "auths.page.agents.how-it-works/1",
-      "url": "/agents/how-auths-works",
-      "markdown": "/agents/how-auths-works.md"
-    },
-    {
-      "id": "auths.page.agents.identity/1",
-      "url": "/agents/identity",
-      "markdown": "/agents/identity.md"
-    },
-    {
-      "id": "auths.page.agents.mcp/1",
-      "url": "/agents/mcp",
-      "markdown": "/agents/mcp.md"
-    },
-    {
-      "id": "auths.page.agents.mcp-client/1",
-      "url": "/agents/mcp/client",
-      "markdown": "/agents/mcp/client.md"
-    },
-    {
-      "id": "auths.page.agents.protect-mcp-server/1",
-      "url": "/agents/mcp/protect-server",
-      "markdown": "/agents/mcp/protect-server.md"
-    },
-    {
-      "id": "auths.page.agents.mcp.profiles/1",
-      "url": "/agents/mcp/tool-profiles",
-      "markdown": "/agents/mcp/tool-profiles.md"
-    },
-    {
-      "id": "auths.page.agents.mcp.transport/1",
-      "url": "/agents/mcp/transport-boundary",
-      "markdown": "/agents/mcp/transport-boundary.md"
-    },
-    {
-      "id": "auths.page.agents.multi-agent/1",
-      "url": "/agents/multi-agent",
-      "markdown": "/agents/multi-agent.md"
-    },
-    {
-      "id": "auths.page.agents.production/1",
-      "url": "/agents/production-patterns",
-      "markdown": "/agents/production-patterns.md"
-    },
-    {
-      "id": "auths.page.agents.delegate-one-tool/1",
-      "url": "/agents/quickstart",
-      "markdown": "/agents/quickstart.md"
-    },
-    {
-      "id": "auths.page.agents.skills/1",
-      "url": "/agents/skills-and-plugins",
-      "markdown": "/agents/skills-and-plugins.md"
-    },
-    {
-      "id": "auths.page.agents.testing/1",
-      "url": "/agents/testing",
-      "markdown": "/agents/testing.md"
-    },
-    {
-      "id": "auths.page.assurance.evidence/1",
-      "url": "/assurance",
-      "markdown": "/assurance.md"
-    },
-    {
-      "id": "auths.page.assurance.adversarial/1",
-      "url": "/assurance/adversarial",
-      "markdown": "/assurance/adversarial.md"
-    },
-    {
-      "id": "auths.page.assurance.authority/1",
-      "url": "/assurance/authority",
-      "markdown": "/assurance/authority.md"
-    },
-    {
-      "id": "auths.page.assurance.cross-language/1",
-      "url": "/assurance/cross-language",
-      "markdown": "/assurance/cross-language.md"
-    },
-    {
-      "id": "auths.page.assurance.disclosure/1",
-      "url": "/assurance/disclosure",
-      "markdown": "/assurance/disclosure.md"
-    },
-    {
-      "id": "auths.page.assurance.execution/1",
-      "url": "/assurance/execution",
-      "markdown": "/assurance/execution.md"
-    },
-    {
-      "id": "auths.page.assurance.formal/1",
-      "url": "/assurance/formal",
-      "markdown": "/assurance/formal.md"
-    },
-    {
-      "id": "auths.page.assurance.limitations/1",
-      "url": "/assurance/limitations",
-      "markdown": "/assurance/limitations.md"
-    },
-    {
-      "id": "auths.page.assurance.semantics/1",
-      "url": "/assurance/semantics",
-      "markdown": "/assurance/semantics.md"
-    },
-    {
-      "id": "auths.page.assurance.supply-chain/1",
-      "url": "/assurance/supply-chain",
-      "markdown": "/assurance/supply-chain.md"
-    },
-    {
-      "id": "auths.page.authority/1",
-      "url": "/authority",
-      "markdown": "/authority.md"
-    },
-    {
-      "id": "auths.page.authority.constraints/1",
-      "url": "/authority/constraints",
-      "markdown": "/authority/constraints.md"
-    },
-    {
-      "id": "auths.page.authority.create/1",
-      "url": "/authority/create",
-      "markdown": "/authority/create.md"
-    },
-    {
-      "id": "auths.page.authority.delegate/1",
-      "url": "/authority/delegate",
-      "markdown": "/authority/delegate.md"
-    },
-    {
-      "id": "auths.page.authority.delegate.depth/1",
-      "url": "/authority/delegate/depth-and-chain",
-      "markdown": "/authority/delegate/depth-and-chain.md"
-    },
-    {
-      "id": "auths.page.authority.delegate.widening/1",
-      "url": "/authority/delegate/widening-failures",
-      "markdown": "/authority/delegate/widening-failures.md"
-    },
-    {
-      "id": "auths.page.architecture.trust-boundaries/1",
-      "url": "/authority/execute",
-      "markdown": "/authority/execute.md"
-    },
-    {
-      "id": "auths.page.authority.lifecycle/1",
-      "url": "/authority/lifecycle",
-      "markdown": "/authority/lifecycle.md"
-    },
-    {
-      "id": "auths.page.authority.lifecycle.budgets/1",
-      "url": "/authority/lifecycle/budgets",
-      "markdown": "/authority/lifecycle/budgets.md"
-    },
-    {
-      "id": "auths.page.authority.lifecycle.revocation/1",
-      "url": "/authority/lifecycle/revocation-and-status",
-      "markdown": "/authority/lifecycle/revocation-and-status.md"
-    },
-    {
-      "id": "auths.page.authority.lifecycle.replay/1",
-      "url": "/authority/lifecycle/uses-and-replay",
-      "markdown": "/authority/lifecycle/uses-and-replay.md"
-    },
-    {
-      "id": "auths.page.authority.lifecycle.validity/1",
-      "url": "/authority/lifecycle/validity-and-expiry",
-      "markdown": "/authority/lifecycle/validity-and-expiry.md"
-    },
-    {
-      "id": "auths.page.concepts.tour/1",
-      "url": "/authority/model",
-      "markdown": "/authority/model.md"
-    },
-    {
-      "id": "auths.page.authority.plans/1",
-      "url": "/authority/plans",
-      "markdown": "/authority/plans.md"
-    },
-    {
-      "id": "auths.page.authority.approval-plans/1",
-      "url": "/authority/plans/approvals",
-      "markdown": "/authority/plans/approvals.md"
-    },
-    {
-      "id": "auths.page.authority.profiles/1",
-      "url": "/authority/profiles",
-      "markdown": "/authority/profiles.md"
-    },
-    {
-      "id": "auths.page.authority.receipts/1",
-      "url": "/authority/receipts",
-      "markdown": "/authority/receipts.md"
-    },
-    {
-      "id": "auths.page.authority.receipts-disclosure/1",
-      "url": "/authority/receipts/disclosure",
-      "markdown": "/authority/receipts/disclosure.md"
-    },
-    {
-      "id": "auths.page.authority.resume/1",
-      "url": "/authority/resume",
-      "markdown": "/authority/resume.md"
-    },
-    {
-      "id": "auths.page.authority.verify/1",
-      "url": "/authority/verify",
-      "markdown": "/authority/verify.md"
-    },
-    {
-      "id": "auths.page.developers/1",
-      "url": "/developers",
-      "markdown": "/developers.md"
-    },
-    {
-      "id": "auths.page.developers.cli/1",
-      "url": "/developers/cli",
-      "markdown": "/developers/cli.md"
-    },
-    {
-      "id": "auths.page.developers.errors/1",
-      "url": "/developers/errors",
-      "markdown": "/developers/errors.md"
-    },
-    {
-      "id": "auths.page.developers.examples/1",
-      "url": "/developers/examples",
-      "markdown": "/developers/examples.md"
-    },
-    {
-      "id": "auths.page.developers.extensions/1",
-      "url": "/developers/extension-kits",
-      "markdown": "/developers/extension-kits.md"
-    },
-    {
-      "id": "auths.page.integrations.composition/1",
-      "url": "/developers/integrations",
-      "markdown": "/developers/integrations.md"
-    },
-    {
-      "id": "auths.page.integrations.capabilities/1",
-      "url": "/developers/integrations/capabilities",
-      "markdown": "/developers/integrations/capabilities.md"
-    },
-    {
-      "id": "auths.page.integrations.cloud/1",
-      "url": "/developers/integrations/cloud-iam",
-      "markdown": "/developers/integrations/cloud-iam.md"
-    },
-    {
-      "id": "auths.page.integrations.identity-trust/1",
-      "url": "/developers/integrations/identity-and-trust",
-      "markdown": "/developers/integrations/identity-and-trust.md"
-    },
-    {
-      "id": "auths.page.integrations.policy/1",
-      "url": "/developers/integrations/policy",
-      "markdown": "/developers/integrations/policy.md"
-    },
-    {
-      "id": "auths.page.integrations.profile-kit/1",
-      "url": "/developers/integrations/profile-kit",
-      "markdown": "/developers/integrations/profile-kit.md"
-    },
-    {
-      "id": "auths.page.integrations.transport/1",
-      "url": "/developers/integrations/transport",
-      "markdown": "/developers/integrations/transport.md"
-    },
-    {
-      "id": "auths.page.developers.quickstarts/1",
-      "url": "/developers/quickstarts",
-      "markdown": "/developers/quickstarts.md"
-    },
-    {
-      "id": "auths.page.developers.releases/1",
-      "url": "/developers/releases",
-      "markdown": "/developers/releases.md"
-    },
-    {
-      "id": "auths.page.developers.runtime-api/1",
-      "url": "/developers/runtime-api",
-      "markdown": "/developers/runtime-api.md"
-    },
-    {
-      "id": "auths.page.developers.sdks/1",
-      "url": "/developers/sdks",
-      "markdown": "/developers/sdks.md"
-    },
-    {
-      "id": "auths.page.developers.sdks.parity/1",
-      "url": "/developers/sdks/parity",
-      "markdown": "/developers/sdks/parity.md"
-    },
-    {
-      "id": "auths.page.developers.sdks.python/1",
-      "url": "/developers/sdks/python",
-      "markdown": "/developers/sdks/python.md"
-    },
-    {
-      "id": "auths.page.developers.sdks.rust/1",
-      "url": "/developers/sdks/rust",
-      "markdown": "/developers/sdks/rust.md"
-    },
-    {
-      "id": "auths.page.developers.sdks.typescript/1",
-      "url": "/developers/sdks/typescript",
-      "markdown": "/developers/sdks/typescript.md"
-    },
-    {
-      "id": "auths.page.developers.testing/1",
-      "url": "/developers/testing",
-      "markdown": "/developers/testing.md"
-    },
-    {
-      "id": "auths.page.developers.versioning/1",
-      "url": "/developers/versioning",
-      "markdown": "/developers/versioning.md"
+      "markdown": "/index.md",
+      "title": "Auths Docs",
+      "description": "Give software narrow authority for one exact action, execute through a closed boundary, and prove what happened.",
+      "section": "home",
+      "source": "home.json"
     },
     {
       "id": "auths.page.start/1",
-      "url": "/get-started",
-      "markdown": "/get-started.md"
-    },
-    {
-      "id": "auths.page.start.adopt/1",
-      "url": "/get-started/adoption",
-      "markdown": "/get-started/adoption.md"
-    },
-    {
-      "id": "auths.page.adopt.api-keys/1",
-      "url": "/get-started/adoption/api-keys",
-      "markdown": "/get-started/adoption/api-keys.md"
-    },
-    {
-      "id": "auths.page.adopt.approvals/1",
-      "url": "/get-started/adoption/approvals",
-      "markdown": "/get-started/adoption/approvals.md"
-    },
-    {
-      "id": "auths.page.adopt.capabilities/1",
-      "url": "/get-started/adoption/capabilities",
-      "markdown": "/get-started/adoption/capabilities.md"
-    },
-    {
-      "id": "auths.page.adopt.cloud-iam/1",
-      "url": "/get-started/adoption/cloud-iam",
-      "markdown": "/get-started/adoption/cloud-iam.md"
-    },
-    {
-      "id": "auths.page.adopt.cutover/1",
-      "url": "/get-started/adoption/cutover",
-      "markdown": "/get-started/adoption/cutover.md"
-    },
-    {
-      "id": "auths.page.adopt.oauth-oidc/1",
-      "url": "/get-started/adoption/oauth-oidc",
-      "markdown": "/get-started/adoption/oauth-oidc.md"
-    },
-    {
-      "id": "auths.page.adopt.plan/1",
-      "url": "/get-started/adoption/plan",
-      "markdown": "/get-started/adoption/plan.md"
-    },
-    {
-      "id": "auths.page.adopt.policy-engines/1",
-      "url": "/get-started/adoption/policy-engines",
-      "markdown": "/get-started/adoption/policy-engines.md"
-    },
-    {
-      "id": "auths.page.adopt.shadow-mode/1",
-      "url": "/get-started/adoption/shadow-mode",
-      "markdown": "/get-started/adoption/shadow-mode.md"
-    },
-    {
-      "id": "auths.page.adopt.signed-requests/1",
-      "url": "/get-started/adoption/signed-requests",
-      "markdown": "/get-started/adoption/signed-requests.md"
-    },
-    {
-      "id": "auths.page.start.choose/1",
-      "url": "/get-started/choose",
-      "markdown": "/get-started/choose.md"
-    },
-    {
-      "id": "auths.page.start.evaluate/1",
-      "url": "/get-started/evaluate",
-      "markdown": "/get-started/evaluate.md"
-    },
-    {
-      "id": "auths.page.get-started.paths/1",
-      "url": "/get-started/paths",
-      "markdown": "/get-started/paths.md"
-    },
-    {
-      "id": "auths.page.start.agent/1",
-      "url": "/get-started/paths/agent",
-      "markdown": "/get-started/paths/agent.md"
-    },
-    {
-      "id": "auths.page.start.local/1",
-      "url": "/get-started/paths/application",
-      "markdown": "/get-started/paths/application.md"
-    },
-    {
-      "id": "auths.page.start.cross-company/1",
-      "url": "/get-started/paths/cross-company",
-      "markdown": "/get-started/paths/cross-company.md"
-    },
-    {
-      "id": "auths.page.start.runtime/1",
-      "url": "/get-started/paths/runtime",
-      "markdown": "/get-started/paths/runtime.md"
-    },
-    {
-      "id": "auths.page.start.verify/1",
-      "url": "/get-started/paths/verification",
-      "markdown": "/get-started/paths/verification.md"
-    },
-    {
-      "id": "auths.page.start.prerequisites/1",
-      "url": "/get-started/prerequisites",
-      "markdown": "/get-started/prerequisites.md"
-    },
-    {
-      "id": "auths.page.get-started.quickstarts/1",
-      "url": "/get-started/quickstarts",
-      "markdown": "/get-started/quickstarts.md"
-    },
-    {
-      "id": "auths.page.quickstart.agent-delegation/1",
-      "url": "/get-started/quickstarts/agent-delegation",
-      "markdown": "/get-started/quickstarts/agent-delegation.md"
-    },
-    {
-      "id": "auths.page.quickstart.approved-plan/1",
-      "url": "/get-started/quickstarts/approved-plan",
-      "markdown": "/get-started/quickstarts/approved-plan.md"
-    },
-    {
-      "id": "auths.page.quickstart.identity-swap/1",
-      "url": "/get-started/quickstarts/identity-swap",
-      "markdown": "/get-started/quickstarts/identity-swap.md"
-    },
-    {
-      "id": "auths.page.quickstart.local-rest-effect/1",
-      "url": "/get-started/quickstarts/local-rest-effect",
-      "markdown": "/get-started/quickstarts/local-rest-effect.md"
-    },
-    {
-      "id": "auths.page.quickstart.offline-verification/1",
-      "url": "/get-started/quickstarts/offline-verification",
-      "markdown": "/get-started/quickstarts/offline-verification.md"
-    },
-    {
-      "id": "auths.page.quickstart.recovery/1",
-      "url": "/get-started/quickstarts/recovery",
-      "markdown": "/get-started/quickstarts/recovery.md"
-    },
-    {
-      "id": "auths.page.quickstart.runtime-effect/1",
-      "url": "/get-started/quickstarts/runtime-effect",
-      "markdown": "/get-started/quickstarts/runtime-effect.md"
-    },
-    {
-      "id": "auths.page.identity-trust/1",
-      "url": "/identity-trust",
-      "markdown": "/identity-trust.md"
-    },
-    {
-      "id": "auths.page.identity-trust.suites/1",
-      "url": "/identity-trust/cryptographic-suites",
-      "markdown": "/identity-trust/cryptographic-suites.md"
-    },
-    {
-      "id": "auths.page.identity-trust.suites.custom/1",
-      "url": "/identity-trust/cryptographic-suites/custom-and-post-quantum",
-      "markdown": "/identity-trust/cryptographic-suites/custom-and-post-quantum.md"
-    },
-    {
-      "id": "auths.page.identity-trust.suites.ed25519/1",
-      "url": "/identity-trust/cryptographic-suites/ed25519",
-      "markdown": "/identity-trust/cryptographic-suites/ed25519.md"
-    },
-    {
-      "id": "auths.page.identity-trust.suites.p256/1",
-      "url": "/identity-trust/cryptographic-suites/p256",
-      "markdown": "/identity-trust/cryptographic-suites/p256.md"
-    },
-    {
-      "id": "auths.page.identity-trust.exchange/1",
-      "url": "/identity-trust/exchange-public-identity",
-      "markdown": "/identity-trust/exchange-public-identity.md"
-    },
-    {
-      "id": "auths.page.identity-trust.tour/1",
-      "url": "/identity-trust/how-it-works",
-      "markdown": "/identity-trust/how-it-works.md"
-    },
-    {
-      "id": "auths.page.identity-trust.sources/1",
-      "url": "/identity-trust/identity-sources",
-      "markdown": "/identity-trust/identity-sources.md"
-    },
-    {
-      "id": "auths.page.identity-trust.sources.resolvers/1",
-      "url": "/identity-trust/identity-sources/application-resolvers",
-      "markdown": "/identity-trust/identity-sources/application-resolvers.md"
-    },
-    {
-      "id": "auths.page.identity-trust.sources.oauth-oidc/1",
-      "url": "/identity-trust/identity-sources/oauth-oidc",
-      "markdown": "/identity-trust/identity-sources/oauth-oidc.md"
-    },
-    {
-      "id": "auths.page.identity-trust.sources.raw-keys/1",
-      "url": "/identity-trust/identity-sources/raw-public-keys",
-      "markdown": "/identity-trust/identity-sources/raw-public-keys.md"
-    },
-    {
-      "id": "auths.page.identity-trust.sources.spiffe/1",
-      "url": "/identity-trust/identity-sources/spiffe",
-      "markdown": "/identity-trust/identity-sources/spiffe.md"
-    },
-    {
-      "id": "auths.page.identity-trust.rotation/1",
-      "url": "/identity-trust/key-and-root-rotation",
-      "markdown": "/identity-trust/key-and-root-rotation.md"
-    },
-    {
-      "id": "auths.page.identity-trust.testing/1",
-      "url": "/identity-trust/testing",
-      "markdown": "/identity-trust/testing.md"
-    },
-    {
-      "id": "auths.page.identity-trust.policy/1",
-      "url": "/identity-trust/trust-policy",
-      "markdown": "/identity-trust/trust-policy.md"
-    },
-    {
-      "id": "auths.page.identity-trust.context/1",
-      "url": "/identity-trust/verification-context",
-      "markdown": "/identity-trust/verification-context.md"
-    },
-    {
-      "id": "auths.page.operations.runtime/1",
-      "url": "/operations",
-      "markdown": "/operations.md"
-    },
-    {
-      "id": "auths.page.operations.backup/1",
-      "url": "/operations/backup-and-restore",
-      "markdown": "/operations/backup-and-restore.md"
-    },
-    {
-      "id": "auths.page.operations.configure/1",
-      "url": "/operations/configure",
-      "markdown": "/operations/configure.md"
-    },
-    {
-      "id": "auths.page.operations.custody/1",
-      "url": "/operations/configure/custody",
-      "markdown": "/operations/configure/custody.md"
-    },
-    {
-      "id": "auths.page.operations.state/1",
-      "url": "/operations/configure/durable-state",
-      "markdown": "/operations/configure/durable-state.md"
-    },
-    {
-      "id": "auths.page.operations.gateways/1",
-      "url": "/operations/configure/provider-gateways",
-      "markdown": "/operations/configure/provider-gateways.md"
-    },
-    {
-      "id": "auths.page.operations.trust/1",
-      "url": "/operations/configure/trust-and-profiles",
-      "markdown": "/operations/configure/trust-and-profiles.md"
-    },
-    {
-      "id": "auths.page.operations.deploy/1",
-      "url": "/operations/deploy-runtime",
-      "markdown": "/operations/deploy-runtime.md"
-    },
-    {
-      "id": "auths.page.operations.evaluate/1",
-      "url": "/operations/evaluate-locally",
-      "markdown": "/operations/evaluate-locally.md"
-    },
-    {
-      "id": "auths.page.operations.execution-lifecycle/1",
-      "url": "/operations/execution-lifecycle",
-      "markdown": "/operations/execution-lifecycle.md"
-    },
-    {
-      "id": "auths.page.operations.incidents/1",
-      "url": "/operations/incidents",
-      "markdown": "/operations/incidents.md"
-    },
-    {
-      "id": "auths.page.operations.incidents.credential/1",
-      "url": "/operations/incidents/compromised-credential",
-      "markdown": "/operations/incidents/compromised-credential.md"
-    },
-    {
-      "id": "auths.page.operations.incidents.provider-unknown/1",
-      "url": "/operations/incidents/provider-unknown",
-      "markdown": "/operations/incidents/provider-unknown.md"
-    },
-    {
-      "id": "auths.page.operations.incidents.disclosure/1",
-      "url": "/operations/incidents/receipt-disclosure",
-      "markdown": "/operations/incidents/receipt-disclosure.md"
-    },
-    {
-      "id": "auths.page.operations.incidents.signer-outage/1",
-      "url": "/operations/incidents/signer-outage",
-      "markdown": "/operations/incidents/signer-outage.md"
-    },
-    {
-      "id": "auths.page.operations.incidents.state-loss/1",
-      "url": "/operations/incidents/state-loss",
-      "markdown": "/operations/incidents/state-loss.md"
-    },
-    {
-      "id": "auths.page.operations.incidents.trust-root/1",
-      "url": "/operations/incidents/trust-root-error",
-      "markdown": "/operations/incidents/trust-root-error.md"
-    },
-    {
-      "id": "auths.page.operations.observability/1",
-      "url": "/operations/observability",
-      "markdown": "/operations/observability.md"
-    },
-    {
-      "id": "auths.page.operations.receipts/1",
-      "url": "/operations/receipt-retention",
-      "markdown": "/operations/receipt-retention.md"
-    },
-    {
-      "id": "auths.page.operations.recovery/1",
-      "url": "/operations/recovery-and-reconciliation",
-      "markdown": "/operations/recovery-and-reconciliation.md"
-    },
-    {
-      "id": "auths.page.operations.security/1",
-      "url": "/operations/security-checklist",
-      "markdown": "/operations/security-checklist.md"
-    },
-    {
-      "id": "auths.page.operations.upgrade/1",
-      "url": "/operations/upgrade-and-rollback",
-      "markdown": "/operations/upgrade-and-rollback.md"
+      "url": "/start",
+      "markdown": "/start.md",
+      "title": "Start with Auths",
+      "description": "Choose the smallest honest Auths path: understand the model, protect one exact effect, or verify authority offline.",
+      "section": "start",
+      "source": "start/index.mdx"
+    },
+    {
+      "id": "auths.page.start.what-is-auths/1",
+      "url": "/start/what-is-auths",
+      "markdown": "/start/what-is-auths.md",
+      "title": "What is Auths?",
+      "description": "Learn how Auths gives software narrow authority for an exact action without turning identity, transport, or approval into permission.",
+      "section": "start",
+      "source": "start/what-is-auths.mdx"
+    },
+    {
+      "id": "auths.page.start.typescript/1",
+      "url": "/start/typescript",
+      "markdown": "/start/typescript.md",
+      "title": "TypeScript quickstart",
+      "description": "Protect one MCP tool, execute the allowed action, and prove an undeclared action never reaches your provider.",
+      "section": "start",
+      "source": "start/typescript-quickstart.mdx"
+    },
+    {
+      "id": "auths.page.start.python/1",
+      "url": "/start/python",
+      "markdown": "/start/python.md",
+      "title": "Python quickstart",
+      "description": "Execute one allowed MCP action inside an owned Python session and observe denial before a second provider call.",
+      "section": "start",
+      "source": "start/python-quickstart.mdx"
+    },
+    {
+      "id": "auths.page.start.rust-offline-verification/1",
+      "url": "/start/rust-offline-verification",
+      "markdown": "/start/rust-offline-verification.md",
+      "title": "Rust offline verification",
+      "description": "Verify proof, action, and trusted-context bytes without networking, mutable state, custody, or execution.",
+      "section": "start",
+      "source": "start/rust-offline-verification.mdx"
+    },
+    {
+      "id": "auths.page.guides/1",
+      "url": "/guides",
+      "markdown": "/guides.md",
+      "title": "Guides",
+      "description": "Build Auths workflows by outcome, from identity authentication and offline verification to closed execution, recovery, and adapters.",
+      "section": "guides",
+      "source": "guides/index.mdx"
+    },
+    {
+      "id": "auths.page.guides.authenticate-identity/1",
+      "url": "/guides/authenticate-identity",
+      "markdown": "/guides/authenticate-identity.md",
+      "title": "Authenticate identity without granting authority",
+      "description": "Exchange and authenticate bounded public identity data while keeping capabilities, approvals, and execution out of the path.",
+      "section": "guides",
+      "source": "guides/authenticate-identity.mdx"
+    },
+    {
+      "id": "auths.page.guides.verify-authority/1",
+      "url": "/guides/verify-authority",
+      "markdown": "/guides/verify-authority.md",
+      "title": "Verify existing authority",
+      "description": "Verify proof, canonical action, and trusted-context bytes deterministically without receiving a command or execution capability.",
+      "section": "guides",
+      "source": "guides/verify-authority.mdx"
+    },
+    {
+      "id": "auths.page.guides.execute-exact-action/1",
+      "url": "/guides/execute-exact-action",
+      "markdown": "/guides/execute-exact-action.md",
+      "title": "Execute one exact action",
+      "description": "Put an application effect behind a closed profile so only the verifier-authorized command can enter the provider gateway.",
+      "section": "guides",
+      "source": "guides/execute-exact-action.mdx"
+    },
+    {
+      "id": "auths.page.guides.authority-model/1",
+      "url": "/guides/authority-model",
+      "markdown": "/guides/authority-model.md",
+      "title": "Authority model",
+      "description": "Understand how local trust anchors, attenuating grants, exact action constraints, and bounded plans produce authority that cannot widen in transit.",
+      "section": "guides",
+      "source": "concepts/authority-model.mdx"
+    },
+    {
+      "id": "auths.page.guides.verification-model/1",
+      "url": "/guides/verification-model",
+      "markdown": "/guides/verification-model.md",
+      "title": "Verification model",
+      "description": "Follow the six deterministic verifier stages from bounded decoding to exact action binding, then see why execution remains outside the kernel.",
+      "section": "guides",
+      "source": "concepts/verification-model.mdx"
+    },
+    {
+      "id": "auths.page.guides.delegate-agent/1",
+      "url": "/guides/delegate-agent",
+      "markdown": "/guides/delegate-agent.md",
+      "title": "Delegate narrower authority to an agent",
+      "description": "Give an agent a short-lived subset of a parent's authority and prove that widening and exact replay cannot create another effect.",
+      "section": "guides",
+      "source": "guides/delegate-agent.mdx"
+    },
+    {
+      "id": "auths.page.guides.approvals-and-ordered-plans/1",
+      "url": "/guides/approvals-and-ordered-plans",
+      "markdown": "/guides/approvals-and-ordered-plans.md",
+      "title": "Approvals and ordered plans",
+      "description": "Bind multiple approvals to one exact ordered plan, stop safely on uncertainty, and resume without repeating completed effects.",
+      "section": "guides",
+      "source": "guides/approvals-and-ordered-plans.mdx"
+    },
+    {
+      "id": "auths.page.guides.replay-recovery-and-provider-unknown/1",
+      "url": "/guides/replay-recovery-and-provider-unknown",
+      "markdown": "/guides/replay-recovery-and-provider-unknown.md",
+      "title": "Replay, recovery, and provider uncertainty",
+      "description": "Distinguish safe replay from ambiguous remote effects, preserve one execution identity, and reconcile without duplicating work.",
+      "section": "guides",
+      "source": "guides/replay-recovery-and-provider-unknown.mdx"
+    },
+    {
+      "id": "auths.page.guides.receipts-and-disclosure/1",
+      "url": "/guides/receipts-and-disclosure",
+      "markdown": "/guides/receipts-and-disclosure.md",
+      "title": "Receipts and bounded disclosure",
+      "description": "Verify what Auths decided and executed while revealing only the application detail each viewer is authorized to inspect.",
+      "section": "guides",
+      "source": "guides/receipts-and-disclosure.mdx"
+    },
+    {
+      "id": "auths.page.guides.production-integration/1",
+      "url": "/guides/production-integration",
+      "markdown": "/guides/production-integration.md",
+      "title": "Build a production integration",
+      "description": "Replace development custody and memory state with durable, closed, observable mechanisms without weakening exact-action enforcement.",
+      "section": "guides",
+      "source": "guides/production-integration.mdx"
+    },
+    {
+      "id": "auths.page.guides.adapter-authoring/1",
+      "url": "/guides/adapter-authoring",
+      "markdown": "/guides/adapter-authoring.md",
+      "title": "Build and qualify an adapter",
+      "description": "Extend identity, custody, state, transport, or provider integration without moving Auths authority semantics into application code.",
+      "section": "guides",
+      "source": "guides/adapter-authoring.mdx"
+    },
+    {
+      "id": "auths.page.examples/1",
+      "url": "/examples",
+      "markdown": "/examples.md",
+      "title": "Examples by security question",
+      "description": "Choose a real Auths example by the boundary you need to evaluate, with explicit maturity and non-claims.",
+      "section": "examples",
+      "source": "examples/index.mdx"
     },
     {
       "id": "auths.page.reference/1",
       "url": "/reference",
-      "markdown": "/reference.md"
+      "markdown": "/reference.md",
+      "title": "Reference",
+      "description": "Exact SDK, protocol, adapter, limit, and conformance material for Auths.",
+      "section": "reference",
+      "source": "reference/index.mdx"
     },
     {
-      "id": "auths.page.reference.cli/1",
-      "url": "/reference/cli",
-      "markdown": "/reference/cli.md"
+      "id": "auths.page.reference.typescript/1",
+      "url": "/reference/typescript",
+      "markdown": "/reference/typescript.md",
+      "title": "TypeScript SDK",
+      "description": "Navigate the public @auths-dev/sdk entry points from a high-level protected workflow to effect-free verification and extension contracts.",
+      "section": "reference",
+      "source": "reference/typescript.mdx"
     },
     {
-      "id": "auths.page.reference.errors/1",
-      "url": "/reference/errors",
-      "markdown": "/reference/errors.md"
+      "id": "auths.page.reference.python/1",
+      "url": "/reference/python",
+      "markdown": "/reference/python.md",
+      "title": "Python SDK",
+      "description": "Navigate the typed public auths modules, async resource ownership, closed workflow results, and extension contracts.",
+      "section": "reference",
+      "source": "reference/python.mdx"
     },
     {
-      "id": "auths.page.reference.evidence/1",
-      "url": "/reference/evidence",
-      "markdown": "/reference/evidence.md"
+      "id": "auths.page.reference.rust/1",
+      "url": "/reference/rust",
+      "markdown": "/reference/rust.md",
+      "title": "Rust facades and crate map",
+      "description": "Start from the supported Rust facade, then descend into protocol, authoring, adapters, profiles, and product mechanisms only when your integration needs them.",
+      "section": "reference",
+      "source": "reference/rust.mdx"
     },
     {
-      "id": "auths.page.reference.manifest/1",
-      "url": "/reference/manifest.json",
-      "markdown": "/reference/manifest.json.md"
+      "id": "auths.page.reference.decisions-errors/1",
+      "url": "/reference/decisions-errors",
+      "markdown": "/reference/decisions-errors.md",
+      "title": "Decisions, errors, and safe responses",
+      "description": "Distinguish authorization verdicts from runtime outcomes and choose a response that cannot widen authority or duplicate an effect.",
+      "section": "reference",
+      "source": "reference/decisions-errors.mdx"
     },
     {
-      "id": "auths.page.reference.profiles/1",
-      "url": "/reference/profiles",
-      "markdown": "/reference/profiles.md"
+      "id": "auths.page.reference.evidence-status-assurance/1",
+      "url": "/reference/evidence-status-assurance",
+      "markdown": "/reference/evidence-status-assurance.md",
+      "title": "Evidence, status, assurance, and registries",
+      "description": "Understand how bounded adapters establish facts without acquiring trust or manufacturing authority.",
+      "section": "reference",
+      "source": "reference/evidence-status-assurance.mdx"
     },
     {
-      "id": "auths.page.reference.runtime-api/1",
-      "url": "/reference/runtime-api",
-      "markdown": "/reference/runtime-api.md"
+      "id": "auths.page.reference.limits-encoding-identifiers/1",
+      "url": "/reference/limits-encoding-identifiers",
+      "markdown": "/reference/limits-encoding-identifiers.md",
+      "title": "Limits, canonical encoding, and identifiers",
+      "description": "Review the bounded deterministic byte contract that makes verification portable and resistant to ambiguous or excessive input.",
+      "section": "reference",
+      "source": "reference/limits-encoding-identifiers.mdx"
     },
     {
-      "id": "auths.page.reference.schemas/1",
-      "url": "/reference/schemas",
-      "markdown": "/reference/schemas.md"
+      "id": "auths.page.reference.principal-adapters/1",
+      "url": "/reference/principal-adapters",
+      "markdown": "/reference/principal-adapters.md",
+      "title": "Principal adapters",
+      "description": "Choose a bounded principal-control method and understand exactly which identity facts it can and cannot establish.",
+      "section": "reference",
+      "source": "reference/principal-adapters.mdx"
     },
     {
-      "id": "auths.page.reference.sdk/1",
-      "url": "/reference/sdk",
-      "markdown": "/reference/sdk.md"
-    },
-    {
-      "id": "auths.page.reference.sdk.python/1",
-      "url": "/reference/sdk/python",
-      "markdown": "/reference/sdk/python.md"
-    },
-    {
-      "id": "auths.page.reference.sdk.rust/1",
-      "url": "/reference/sdk/rust",
-      "markdown": "/reference/sdk/rust.md"
-    },
-    {
-      "id": "auths.page.reference.sdk.typescript/1",
-      "url": "/reference/sdk/typescript",
-      "markdown": "/reference/sdk/typescript.md"
-    }
-  ],
-  "operations": [
-    {
-      "id": "auths.operation.create/1",
-      "url": "/reference/sdk"
-    },
-    {
-      "id": "auths.operation.delegate/1",
-      "url": "/reference/sdk"
-    },
-    {
-      "id": "auths.operation.execute/1",
-      "url": "/reference/sdk"
-    },
-    {
-      "id": "auths.operation.resume/1",
-      "url": "/reference/sdk"
-    },
-    {
-      "id": "auths.operation.verify/1",
-      "url": "/reference/sdk"
-    }
-  ],
-  "endpoints": [
-    {
-      "id": "auths.endpoint.health/1",
-      "url": "/reference/runtime-api"
-    },
-    {
-      "id": "auths.endpoint.version/1",
-      "url": "/reference/runtime-api"
-    },
-    {
-      "id": "auths.endpoint.authorities/1",
-      "url": "/reference/runtime-api"
-    },
-    {
-      "id": "auths.endpoint.executions/1",
-      "url": "/reference/runtime-api"
-    },
-    {
-      "id": "auths.endpoint.execution-resume/1",
-      "url": "/reference/runtime-api"
-    },
-    {
-      "id": "auths.endpoint.receipt-summary/1",
-      "url": "/reference/runtime-api"
-    },
-    {
-      "id": "auths.endpoint.receipt-disclosure/1",
-      "url": "/reference/runtime-api"
-    }
-  ],
-  "scenarios": [
-    {
-      "id": "auths.scenario.delegation/1",
-      "url": "/developers/testing"
-    },
-    {
-      "id": "auths.scenario.receipt-verification/1",
-      "url": "/developers/testing"
-    },
-    {
-      "id": "auths.scenario.rest-effect/1",
-      "url": "/developers/testing"
-    },
-    {
-      "id": "auths.scenario.local-rest-effect/1",
-      "url": "/authority/create"
-    },
-    {
-      "id": "auths.scenario.runtime-effect/1",
-      "url": "/agents/mcp/protect-server"
-    },
-    {
-      "id": "auths.scenario.agent-delegation/1",
-      "url": "/agents/delegation"
-    },
-    {
-      "id": "auths.scenario.approved-plan/1",
-      "url": "/agents/approved-plans"
-    },
-    {
-      "id": "auths.scenario.offline-verification/1",
-      "url": "/authority/receipts/disclosure"
-    },
-    {
-      "id": "auths.scenario.recovery/1",
-      "url": "/agents/production-patterns"
-    },
-    {
-      "id": "auths.scenario.identity-swap/1",
-      "url": "/developers/extension-kits"
-    }
-  ],
-  "claims": [
-    {
-      "id": "auths.claim.approval-binding/1",
-      "url": "/assurance/adversarial",
-      "evidence": "bindings/recipes/experience-evidence.json",
-      "sha256": "a8ba8a06a3979d62bab446f1bc2469e328e98e485a344a8a36d07ee0f2013331"
-    },
-    {
-      "id": "auths.claim.attenuation/1",
-      "url": "/assurance/authority",
-      "evidence": "formal/qualification.lean",
-      "sha256": "fb1fd17d377194e96f98313412052f82fbb43cb594b12eb6a9fa0e0dce3ce70c"
-    },
-    {
-      "id": "auths.claim.bounded-disclosure/1",
-      "url": "/assurance/disclosure",
-      "evidence": "release/docs/runtime-facts-v1.json",
-      "sha256": "3229ccc5a4adbcdfd4b55bdca58ab9e7e5c333719aeff3a0dba54976e6fef1f1"
-    },
-    {
-      "id": "auths.claim.closed-gateway/1",
-      "url": "/assurance/execution",
-      "evidence": "release/semantic-freeze.json",
-      "sha256": "75e787e3f1412e63301761ae3503339b493e1f5fdb2441fede9599a6a9da89a3"
-    },
-    {
-      "id": "auths.claim.cross-language-parity/1",
-      "url": "/assurance/cross-language",
-      "evidence": "release/docs/scenarios.toml",
-      "sha256": "f056e57acb5dbad67ef5ed5076bdee388a82e73b7e6a6af53b82c226ccd552da"
-    },
-    {
-      "id": "auths.claim.lifecycle-state/1",
-      "url": "/reference/evidence",
-      "evidence": "bindings/recipes/experience-evidence.json",
-      "sha256": "a8ba8a06a3979d62bab446f1bc2469e328e98e485a344a8a36d07ee0f2013331"
-    },
-    {
-      "id": "auths.claim.native-semantic-owner/1",
-      "url": "/assurance/limitations",
-      "evidence": "release/semantic-freeze.json",
-      "sha256": "75e787e3f1412e63301761ae3503339b493e1f5fdb2441fede9599a6a9da89a3"
-    },
-    {
-      "id": "auths.claim.supply-chain/1",
-      "url": "/assurance/supply-chain",
-      "evidence": "release/slsa-build-level-3-assessment.json",
-      "sha256": "49d5a096915d49058c8c66f29c5c7f59181caa0783d4724322068de6c5c3f6bf"
+      "id": "auths.page.reference.conformance/1",
+      "url": "/reference/conformance",
+      "markdown": "/reference/conformance.md",
+      "title": "Conformance and independent implementations",
+      "description": "Understand what Auths fixtures, mutations, cross-language checks, fuzzing, and formal evidence actually prove.",
+      "section": "reference",
+      "source": "reference/conformance.mdx"
     }
   ]
 }

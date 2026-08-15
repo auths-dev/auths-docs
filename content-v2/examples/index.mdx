@@ -1,0 +1,228 @@
+---
+title: Examples by security question
+description: Choose a real Auths example by the boundary you need to evaluate, with explicit maturity and non-claims.
+status: prelaunch
+---
+
+# Examples by security question
+
+Examples are evidence, not decoration. Choose one by the security boundary you need to evaluate, run it from the pinned product source, and change the committed bytes or context to observe the fail-closed path. A polished interface is not proof that an authorization property holds.
+
+Do not choose an Auths example because its provider logo resembles your stack.
+Choose it because it tests the security question you need answered.
+
+Every example here is repository evidence, not a claim that the corresponding
+provider integration is a supported public SDK profile. Maturity labels
+distinguish a `Minimal example`, `Interactive demo`, `Production-shaped
+reference`, `Benchmark/testkit`, or `Demo integration`.
+
+The currently qualified public binding profile is generated from the pinned
+public topology. At present, provider-specific demos beyond that topology must
+remain labelled as demos even when their architecture is sophisticated.
+
+<GeneratedReference
+  kind="qualified-profile-status"
+  source="bindings/public-topology-v1.json"
+  include="qualified profiles,framework contracts,artifact revision"
+/>
+
+## Can I verify authority without a service?
+
+Start with the offline verifier when your question is whether Auths can make a
+deterministic decision from explicit local bytes. This is the smallest proof
+of the protocol boundary: no resolver, network, database, clock, replay store,
+private key, or provider is involved.
+
+It proves the supported Rust facade can verify the committed proof, action,
+and trusted context as an external consumer. It does not prove runtime replay
+protection, provider execution, or production custody.
+
+<DemoGallery
+  question="Can I verify authority without a service?"
+  maturity="Minimal example"
+  sources={["demos/offline-verification"]}
+/>
+
+## Can an agent call one protected tool without receiving broad credentials?
+
+Use the MCP examples to evaluate the shortest supported closed-profile
+workflow. The important boundary is not that an agent can call a tool; it is
+that the configured provider is entered only for the exact authorized tool
+action, while an undeclared action is denied before provider entry.
+
+The live lab can help a reader inspect the stages interactively. The smaller
+MCP demo is better for understanding the native integration without unrelated
+application architecture.
+
+<DemoGallery
+  question="Can an agent call one protected tool without broad credentials?"
+  maturity="Interactive demo"
+  sources={["demos/mcp/auths-mcp-demo", "demos/live-lab", "demos/live-service"]}
+/>
+
+## Can two organizations authorize one exact joint response?
+
+The cross-company incident-response demo is the strongest collaboration
+journey. It combines separate identity systems, distinct organizations,
+threshold approval bound to the same ordered plan, diagnostic and remediation
+agents, closed provider gateways, HTTPS and Iroh delivery, durable reservation,
+unknown-outcome handling, and bounded receipt disclosure.
+
+It proves a production-shaped architecture and adversarial behavior end to
+end. Its hosted persistence, identity adapters, provider effects, and custody
+remain demo implementations rather than production services.
+
+<DemoGallery
+  question="Can two organizations authorize one exact joint response?"
+  maturity="Production-shaped reference"
+  sources={["demos/cross-company-incident-response"]}
+/>
+
+## Can an uncredentialed coding agent publish only an approved change?
+
+The GitHub issue workflow separates proposal from execution. An agent creates
+a bounded Git candidate without a GitHub mutation credential. A separate
+executor verifies the exact repository, issue, base, allowed change, audience,
+and effect budget before acquiring a repository-scoped credential and creating
+one deterministic branch and draft pull request.
+
+The Radicle workflow explores a related collaboration problem under a
+different repository and identity environment. Treat each as a cohesive domain
+demo; neither is a generic “Git action” profile.
+
+<DemoGallery
+  question="Can an uncredentialed coding agent publish only an approved change?"
+  maturity="Demo integration"
+  sources={["demos/github-issue", "demos/radicle-issue"]}
+/>
+
+## Can an agent change infrastructure exactly once?
+
+Choose Kubernetes when the action is an exact API-object rollout constrained
+by workload identity and current cluster state. Choose OpenTofu when the action
+is applying one previously saved plan against exact backend, workspace, state,
+dependency-lock, and variable commitments.
+
+The two demos look similar at the diagram level but intentionally retain
+different actions, evidence, commands, credentials, state transitions, and
+reconciliation. They prove why Auths profiles are vertical rather than a
+generic infrastructure-operation dispatcher.
+
+<DemoGallery
+  question="Can an agent change infrastructure exactly once?"
+  maturity="Production-shaped reference"
+  sources={["demos/kubernetes-rollout", "demos/opentofu-plan"]}
+/>
+
+## Can an agent change application or database data without holding a reusable key?
+
+The records API demonstrates a familiar typed REST boundary over HTTPS or
+Iroh. The PostgreSQL demo goes deeper: exact tenant and row selection,
+before-state and after-state commitments, catalog and role rechecks, a
+serializable transaction, an execution ledger, and ambiguous-commit
+reconciliation.
+
+Use the records demo to understand transport-neutral application adoption. Use
+PostgreSQL to evaluate a high-consequence data mutation where database state
+and transaction semantics are part of the authorization profile.
+
+<DemoGallery
+  question="Can an agent change data without a reusable key?"
+  maturity="Production-shaped reference"
+  sources={["demos/rest-api-authorization", "demos/postgresql-data-change"]}
+/>
+
+## Can financial authority be narrower than an OAuth scope or API key?
+
+The Stripe family separates collection, manual-capture authorization, capture,
+cancellation, refunds, subscriptions, transfers, payouts, mandates, and
+purchase authorization into distinct effect profiles. That separation matters:
+the operations have different direction, provider preconditions, exposure,
+obligations, lifecycle states, reconciliation, and receipt meaning.
+
+These are Stripe test-mode demo integrations. They do not imply that every
+Stripe operation is a qualified public SDK profile, and they do not turn local
+merchant configuration into human-signed standing authority.
+
+<DemoGallery
+  question="Can financial authority be bound to one exact effect?"
+  maturity="Demo integration"
+  sources={[
+    "demos/stripe-payment-collect",
+    "demos/stripe-payment-authorize",
+    "demos/stripe-payment-capture",
+    "demos/stripe-payment-cancel",
+    "demos/stripe-refund",
+    "demos/stripe-subscription-create",
+    "demos/stripe-subscription-modify",
+    "demos/stripe-subscription-cancel",
+    "demos/stripe-connect-transfer",
+    "demos/stripe-payout",
+    "demos/stripe-payment-mandate",
+    "demos/stripe-purchase-authorization"
+  ]}
+/>
+
+## Can I use Auths identity and Iroh without adopting capabilities?
+
+The identity-over-Iroh demo is the smallest adoption path. It exchanges
+canonical algorithm-neutral public identities over a real Iroh connection and
+authenticates exact message bytes using optional adapters.
+
+No grant, capability, approval, policy, lifecycle, store, or product runtime is
+constructed. A successful Iroh connection authenticates its transport peer;
+a successful signature check authenticates the exact message bytes to the
+public identity. Neither fact authorizes an application effect or prevents
+replay.
+
+<DemoGallery
+  question="Can I use identity and transport without capabilities?"
+  maturity="Interactive demo"
+  sources={["demos/identity-iroh"]}
+/>
+
+## Do the mechanisms hold under concurrency and adversarial inputs?
+
+Benchmarks and testkits answer engineering questions rather than tell a
+product story. Use them to evaluate bounds, concurrency, replay, candidate
+stores, custody adapters, transports, and cross-language behavior. They do not
+demonstrate a deployable application.
+
+<DemoGallery
+  question="Do the mechanisms hold under concurrency and adversarial inputs?"
+  maturity="Benchmark/testkit"
+  sources={["demos/benchmarks", "demos/testkit", "demos/matrix"]}
+/>
+
+{/*
+Editorial criteria for every demo detail page:
+
+1. State the problem and exact security question.
+2. State what the demo proves and does not prove.
+3. Identify trust, identity, credential, and transport boundaries.
+4. Name the exact action that becomes authorized.
+5. Explain when provider credentials can be acquired.
+6. Cover replay, provider failure, and ambiguous outcomes.
+7. Identify decision, execution, and disclosure evidence.
+8. Explain how to run and test the real path.
+9. State what must change before production.
+
+Omit a demo from the public gallery until its maintained source supports those
+answers. Never expose stripe-payment-common as an end-user example; it is
+shared implementation support rather than a product journey.
+
+Editorial provenance:
+- auths-proof/bindings/public-topology-v1.json
+- auths-proof/demos/offline-verification/README.md
+- auths-proof/demos/cross-company-incident-response/README.md
+- auths-proof/demos/cross-company-incident-response/docs/architecture.md
+- auths-proof/demos/github-issue/docs/about.md
+- auths-proof/demos/github-issue/docs/architecture.md
+- auths-proof/demos/kubernetes-rollout/docs/about.md
+- auths-proof/demos/opentofu-plan/docs/architecture.md
+- auths-proof/demos/rest-api-authorization/docs/about.md
+- auths-proof/demos/postgresql-data-change/docs/architecture.md
+- auths-proof/demos/STRIPE_DEMO_DESIGN_LANGUAGE.md
+- each Stripe demo's docs/about.md
+- auths-proof/demos/identity-iroh/docs/about.md
+*/}

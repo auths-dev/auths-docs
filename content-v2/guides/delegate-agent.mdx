@@ -1,0 +1,104 @@
+---
+title: Delegate narrower authority to an agent
+description: Give an agent a short-lived subset of a parent's authority and prove that widening and exact replay cannot create another effect.
+status: prelaunch
+---
+
+# Give an agent less authority than its parent
+
+Delegation is useful when a service can perform several operations but a
+specialized agent should perform only one. Auths treats every delegation edge
+as an attenuation check: authority may be preserved or narrowed, never
+expanded.
+
+## Work through the maintained example
+
+<Recipe id="04-delegate-to-agent" />
+
+The parent can publish and delete reports. It delegates only
+`publish_report` to a named agent for five minutes. The agent performs one
+publish, repeats the exact request identifier, then attempts the broader delete
+operation.
+
+The expected semantic sequence is:
+
+| Attempt | Result | Provider entries |
+| --- | --- | ---: |
+| First allowed publish | completed | 1 |
+| Same execution identity again | exact replay | still 1 |
+| Broader delete | denied | still 1 |
+
+The replay result returns recorded completion instead of re-entering the
+provider. The widening attempt stops before the provider.
+
+## Understand every dimension that can narrow
+
+A child grant must not broaden any inherited boundary:
+
+- permissions;
+- resources and action constraints;
+- validity window;
+- audiences and challenge binding;
+- budget ceiling;
+- remaining delegation depth;
+- profile and version;
+- status and assurance policy; or
+- critical extensions.
+
+An agent allowed one tool cannot obtain another merely because the provider
+implements it. A shorter expiry cannot be changed back to the parent's longer
+window. A child cannot replace a critical extension with an unknown or more
+permissive interpretation.
+
+## Design delegation around a job
+
+Start with the smallest outcome the agent needs. For a report agent that might
+mean one exact tool, one report namespace, one audience, a five-minute window,
+one use, and no further delegation depth.
+
+Do not give the agent a broad “automation” role and rely on prompt text to keep
+it safe. Prompt instructions are not an authority boundary. Tool availability
+is not an authority boundary either.
+
+If a job changes materially, create a new delegation. Do not mutate the
+meaning of an existing action or reuse an execution identifier for different
+bytes.
+
+## Handle failures safely
+
+- A widening attempt is denied and cannot reach the provider.
+- Missing required status or assurance is indeterminate and cannot execute.
+- An expired delegation requires new authority; retrying the same expired
+  proof will not help.
+- Exact replay returns the recorded outcome and must not reacquire credentials
+  or call the provider again.
+- A provider-unknown result is not exact replay; resume and reconcile the same
+  execution reference.
+
+## Production concerns
+
+Delegation does not remove the need for durable state or custody. Parent and
+child grants must be authored through protected signers. Execution identities,
+use counts, and budgets must be claimed atomically across the deployment scope.
+Status acquisition and revocation freshness remain explicit verifier inputs.
+
+Log bounded grant and action commitments rather than raw proof bytes. Ensure
+operators can identify which parent, child, profile, action, and execution
+state a denial or recovery reference belongs to without disclosing application
+payloads.
+
+## Continue
+
+- [Authority model](/guides/authority-model)
+- [Approvals and ordered plans](/guides/approvals-and-ordered-plans)
+- [Replay, recovery, and reconciliation](/guides/replay-recovery-and-provider-unknown)
+- [Authority model](/guides/authority-model)
+
+{/* Editorial provenance:
+
+The example resolves to the maintained
+[TypeScript](https://github.com/auths-dev/auths-proof/blob/main/bindings/recipes/typescript/04-delegate-to-agent.ts)
+and
+[Python](https://github.com/auths-dev/auths-proof/blob/main/bindings/recipes/python/04_delegate_to_agent.py)
+recipes.
+*/}

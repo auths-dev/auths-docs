@@ -1,0 +1,159 @@
+---
+title: TypeScript SDK
+description: Navigate the public @auths-dev/sdk entry points from a high-level protected workflow to effect-free verification and extension contracts.
+status: prelaunch
+---
+
+# TypeScript SDK
+
+`@auths-dev/sdk` is one package with progressively disclosed entry points. Most
+applications begin with the root workflow plus a maintained integration and a
+closed profile. Applications that only need identity or verification can use
+those surfaces without constructing grants, approvals, runtime state, or an
+effect-capable workflow.
+
+The root deliberately does not re-export every subpath. Importing from the
+boundary you intend to use makes identity, verification, execution, extension,
+and test-only code distinguishable in both reviews and package tooling.
+
+## Pick the smallest public entry point
+
+| Entry point | Use it for | It does not do |
+| --- | --- | --- |
+| `@auths-dev/sdk` | Create, delegate, execute, resume, inspect product results, and handle product errors | Re-export the lower-level identity, verification, profile, framework, or testkit surfaces |
+| `@auths-dev/sdk/identity` | Decode, resolve, validate, and authenticate method- and suite-labelled public identities | Grant authority or authorize an effect |
+| `@auths-dev/sdk/verify` | Deterministic proof, decision, receipt, inspection, and disclosure verification | Call a provider or return an effect-capable execution handle |
+| `@auths-dev/sdk/profiles` | Construct actions and authorities for qualified closed effect domains | Turn an arbitrary operation tag or request object into a provider call |
+| `@auths-dev/sdk/integrations` | Select maintained development or production composition boundaries | Make the development composition production durable |
+| `@auths-dev/sdk/framework` | Implement the narrowly supported signer and atomic-reservation contracts | Expose internal protocol machinery as an application framework |
+| `@auths-dev/sdk/testkit` | Run deterministic adapter and product-waist conformance suites | Provide production state, custody, or diagnostics |
+
+The installed-artifact reference below enumerates symbols from the packed
+package declarations and package exports. Source files outside those exports
+are not public API.
+
+<GeneratedReference
+  kind="typescript-sdk-symbols"
+  sources="packed package.json exports; packed dist declarations; bindings/typescript/api/public-api.txt"
+  groupBy="package entry point"
+  include="signature,type parameters,parameters,result variants,errors,security notes"
+/>
+
+## The shortest protected workflow
+
+The high-level path combines three surfaces:
+
+1. A maintained composition from `/integrations` owns the workflow resources.
+2. A qualified closed profile from `/profiles` defines the action, authority,
+   verified command, and provider boundary.
+3. The root `Auths` object delegates, executes, resumes, and closes those
+   resources.
+
+For the current repository workflow, the maintained MCP profile constructs a
+tool authority and an exact tool-call action. A closed provider exposes only
+configured tool handlers. Native authorization and durable reservation occur
+before provider entry.
+
+<GeneratedReference
+  kind="executed-recipe"
+  source="bindings/recipes/typescript/03-execute-exact-action.ts"
+  artifact="packed @auths-dev/sdk"
+  show="source,declared outcome,fail-closed branch,artifact revision"
+/>
+
+## Handle closed results exhaustively
+
+Execution returns a closed union covering completed, denied, indeterminate,
+and recovery outcomes. Ordered-plan execution carries the corresponding plan
+completion or plan-recovery shape.
+
+- A completed result carries the provider result and receipt.
+- A denied or indeterminate result never means the provider was called.
+- An exact replay returns the recorded outcome without a second effect.
+- A recoverable result carries an SDK-minted opaque execution reference. Resume
+  the same execution; do not serialize an application-crafted substitute or
+  blindly invoke the provider again.
+- A conflict means the execution identity is already bound to incompatible
+  commitments or state and must stop.
+
+Use the discriminant, stable code, and typed error fields. Do not branch on
+human-readable messages.
+
+## Verification stays effect-free
+
+The `/verify` surface accepts explicit proof, canonical-action, and trusted-
+context bytes and exposes verification, receipt verification, inert
+inspection, and bounded receipt disclosure. A verifier result can tell you
+that authority was established, but it does not become the product runtime's
+sealed command.
+
+This distinction makes it safe to build auditors, gateways, offline checkers,
+and UI inspection tools without accidentally acquiring provider authority.
+Differential diagnostic tools remain under `/testkit` rather than the normal
+verification surface.
+
+## Identity can be adopted independently
+
+The `/identity` surface carries canonical method- and suite-labelled public
+identity data. Applications provide or select method and signature-suite
+adapters. Successful authentication binds exact message bytes to an identity;
+it does not create a capability, approval, grant, or execution permission.
+
+This is useful when a team wants Auths identity packets or transport-neutral
+identity exchange before adopting bounded authority.
+
+## Resource ownership
+
+The high-level object owns native sessions, signers, and other composition
+resources. Close it in a `finally` block, or use asynchronous explicit resource
+management on runtimes that support it. Delegated child sessions are separate
+owned resources and must also be closed.
+
+Development and production compositions have different guarantees. The
+development composition uses ephemeral keys and in-memory or explicitly
+development recovery state. It is not production durable. Production requires
+qualified profile integrations, durable atomic reservation, reviewed custody,
+receipt persistence and disclosure policy, and explicit reconciliation.
+
+## Runtime and publication status
+
+<GeneratedReference
+  kind="typescript-runtime-and-publication-status"
+  sources="bindings/typescript/sdk-runtime-contract.json; bindings/typescript/sdk-capability.json; packed package metadata"
+  include="SDK version,runtimes,subpaths,WASM ABI,qualified profiles,capability tier,publication status"
+/>
+
+Repository-local implementation evidence does not imply that a package has
+been published, promoted, or independently reviewed. Publication, promotion,
+and independent review remain separate statuses.
+
+## Extension boundary
+
+Use `/framework` only when you are implementing a supported production port.
+The current public topology names signer custody and atomic reservation as
+framework contracts. Use `/testkit` to certify candidate implementations and
+to exercise the product waist.
+
+Do not copy internal workflow classes, protocol objects, or test helpers into
+an application adapter merely because they exist in the source tree. A public
+extension contract must appear in the packed export map and public API
+snapshot.
+
+{/* Editorial provenance:
+
+The executed recipe must come directly from the maintained product source and
+run against the same packed artifact used for this reference. Do not rebuild an
+approximation or fabricate expected output in the documentation repository.
+
+- `auths-proof/bindings/typescript/package.json` — package exports.
+- `auths-proof/bindings/typescript/api/public-api.txt` — installed public
+  symbol snapshot.
+- `auths-proof/bindings/typescript/sdk-runtime-contract.json` — runtime, ABI,
+  profile, and capability contract.
+- `auths-proof/bindings/typescript/README.md` — product topology, ownership,
+  development boundary, and repository capability status.
+- `auths-proof/bindings/typescript/src/product.ts` — closed high-level product
+  result and resource lifecycle.
+- `auths-proof/bindings/public-topology-v1.json` — cross-language layer and
+  qualified-profile topology.
+*/}

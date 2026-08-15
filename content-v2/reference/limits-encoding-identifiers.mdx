@@ -1,0 +1,148 @@
+---
+title: Limits, canonical encoding, and identifiers
+description: Review the bounded deterministic byte contract that makes verification portable and resistant to ambiguous or excessive input.
+status: prelaunch
+---
+
+# Limits, canonical encoding, and identifiers
+
+In Auths, serialization rules are security rules. Signers, verifiers, language
+bindings, receipts, and independent implementations must agree on the exact
+bytes and identifiers for the same action. Inputs must also have a known upper
+bound before an attacker can make the verifier allocate memory or invoke
+expensive adapters.
+
+The tables below project exact current values from the pinned V1 specification;
+the surrounding explanation connects those limits to the attacks they bound.
+
+## Canonical bytes prevent alternate meanings
+
+Auths V1 uses a constrained deterministic CBOR profile. It permits
+definite-length maps, arrays, text, and byte strings with shortest integer and
+length encodings. Maps use ascending integer keys, and set-like arrays use an
+explicit canonical order.
+
+The decoder rejects:
+
+- duplicate or out-of-order keys;
+- non-minimal integers and lengths;
+- indefinite-length values;
+- floats and tags;
+- invalid UTF-8;
+- non-canonical set order;
+- unknown critical fields; and
+- trailing bytes after the one expected object.
+
+This avoids a dangerous situation in which two byte sequences appear
+equivalent to an application but produce different signing or hashing input.
+Auths does not assume that semantically similar, byte-distinct application
+actions are equivalent. A profile owns the canonical body format for its exact
+effect.
+
+## There are two important action digests
+
+An application profile first canonicalizes its body. The action envelope signs
+the resulting body digest together with the profile, capability, resource,
+actor, audience, challenge, validity, authority, plan, attachments, and other
+security fields.
+
+The portable verifier separately hashes the complete deterministic
+`canonical-action` input. These digests answer different questions:
+
+- **Canonical body digest:** are these the exact profile-owned effect bytes
+  authorized by the action envelope?
+- **Portable canonical-action digest:** did implementations receive the same
+  complete portable action input, including detached inputs required by the
+  protocol boundary?
+
+Do not substitute a JSON hash, request-body hash, transport digest, or
+provider idempotency key for either value.
+
+## Signing domains and content identifiers
+
+Every signed preimage begins with the Auths domain, protocol major, registered
+object type, profile identity and version, and the length of the deterministic
+canonical object. The signing object also binds the principal method,
+verification method, and signature suite.
+
+Content identifiers use a separate `AUTHS-ID` domain and a registered
+identifier type. A grant ID, action ID, plan ID, evidence ID, status ID,
+receipt ID, context digest, and proof digest therefore cannot be exchanged
+merely because they are all 32-byte values.
+
+```mermaid
+flowchart LR
+  O["Validated semantic object"] --> C["Deterministic CBOR"]
+  C --> S["AUTHS signing domain + object type"]
+  C --> I["AUTHS-ID domain + identifier type"]
+  S --> P["Exact signing preimage"]
+  I --> D["Typed content identifier"]
+```
+
+SHA-256 is fixed for V1 content identifiers and body digests. Ed25519 signs
+the full domain-separated preimage. The P-256 suite uses ECDSA with SHA-256,
+fixed-width `r || s`, and rejects high-S signatures. SHA-1 is prohibited for
+security-bearing identifiers.
+
+## Detached attachments remain bound
+
+The signed action contains descriptors for detached attachments, including
+their identifiers, lengths, and policy for required or opaque use. The
+portable canonical-action input supplies the actual detached bytes.
+
+The verifier checks correspondence, digest, and length and rejects missing,
+duplicated, mismatched, or unconsumed critical attachments. Transporting bytes
+out of band does not remove them from the authorization boundary.
+
+## Limits bound bytes, structure, and work
+
+Auths constrains more than the top-level proof size. V1 places limits on input
+byte lengths, grants, plan leaves and depth, evidence objects, status
+statements, attachments, signatures, permissions, audiences, critical
+extensions, registries, trust anchors, and adapter work.
+
+Deployments may lower defaults. Raising a protocol hard maximum requires
+protocol review rather than a runtime flag. The verifier reserves conservative
+adapter work before invoking a pluggable implementation, so a request cannot
+smuggle unbounded computation behind a small evidence envelope.
+
+<GeneratedReference
+  kind="verifier-limits"
+  sources="core/spec/v1/protocol.md; core/crates/auths-model/src/lib.rs"
+  include="default,hard maximum,unit,affected stage"
+/>
+
+## Parse into valid types
+
+Callers should not carry unchecked strings or generic maps past the boundary.
+Canonical decoders and model constructors enforce length, ordering, identifier,
+and structural invariants as values are created. Later stages operate on those
+validated types instead of repeatedly asking whether an impossible state is
+present.
+
+An invalid encoding is a stable verification result, not a panic. A verifier
+may report a codec error only when it cannot encode or decode its own canonical
+result; malformed untrusted proof input remains part of the ordinary bounded
+decision path.
+
+## Identifier reference
+
+<GeneratedReference
+  kind="domain-separated-identifiers"
+  sources="core/spec/v1/domain-separation.md; core/crates/auths-codec/src/lib.rs"
+  include="object types,identifier types,covered bytes,digest algorithm"
+/>
+
+{/* Editorial provenance:
+
+- `auths-proof/core/spec/v1/auths-proof.cddl` — normative deterministic CBOR
+  schema and hard structural maxima.
+- `auths-proof/core/spec/v1/protocol.md`, sections “Deterministic encoding” and
+  “Default and hard limits.”
+- `auths-proof/core/spec/v1/domain-separation.md` — signing preimages,
+  identifier domains, and algorithms.
+- `auths-proof/core/crates/auths-model/src/lib.rs` — model defaults, hard caps,
+  and `VerifierLimits`.
+- `auths-proof/core/crates/auths-codec/src/lib.rs` — codec and identifier
+  facade.
+*/}

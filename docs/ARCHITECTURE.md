@@ -5,231 +5,295 @@
 Auths documentation combines two kinds of work that change for different
 reasons:
 
-- **platform documentation** reports what a specific Auths release actually
-  exposes and proves; and
-- **editorial documentation** teaches a person why, when, and how to use those
+- **platform documentation** reports what a pinned Auths product revision
+  actually exposes; and
+- **editorial documentation** teaches a reader why, when, and how to use those
   capabilities.
 
-They appear together on the public site, but they do not share ownership. A
+The public site composes both lanes, but it does not blur their ownership. A
 released API must not depend on a writer remembering to update a copied
-signature. A useful guide must not be generated from docstrings and mistaken
-for good teaching.
+signature. A useful guide must not be generated from a symbol inventory and
+mistaken for teaching.
 
-This document defines the boundary between those systems and how they compose
-into one documentation product.
+The architecture deliberately keeps the content model small:
 
-## The two lanes
+- free-form MDX for authored explanations;
+- one explicit JSON registry for routes and navigation;
+- one immutable, checked-in snapshot for product truth;
+- a small set of MDX components for joining those sources; and
+- one build that validates and projects the result into every public format.
 
-### Platform documentation: automated product truth
+It does not use a typed editorial page DSL, versioned page identities, or a
+schema that forces every guide into the same template.
 
-Platform documentation is produced from installed, qualified Auths artifacts.
-It answers questions whose correct response is determined by a release:
+## The two source lanes
 
-- Which Rust, TypeScript, and Python operations exist?
-- What arguments, return types, errors, and version constraints do they have?
-- Which Runtime API routes, request fields, outcomes, profiles, and limits are
-  supported?
-- Which examples execute successfully against the installed SDKs?
-- Which assurance claims have current evidence and stated limitations?
-- Which semantic identities correspond across languages?
+### Platform documentation: immutable product truth
 
-Its source of truth belongs in `auths-proof`: public source documentation,
-runtime schemas, release metadata, conformance fixtures, executable scenarios,
-and assurance evidence. `auths-docs` consumes a checksum-addressed release
-bundle; it does not inspect a mutable sibling checkout during a qualified
-build.
+Platform documentation answers questions whose correct answer is determined
+by a particular Auths revision:
 
-Platform documentation is generated because software facts are safest when
-the software supplies them. Generated does not mean unreviewed. Changes are
-reviewed in the product repository, qualified against installed artifacts, and
-then projected into reference pages and fact-backed components.
+- Which TypeScript and Python public symbols exist?
+- Which Runtime API routes, outcomes, profiles, limits, and support boundaries
+  are declared?
+- Which stable error codes and protocol registries exist?
+- Which maintained recipes belong to the product?
+- Which conformance fixtures and formal-vector manifests are available?
+- Which assurance statements have evidence, and what are their limits?
 
-### Editorial documentation: human-authored understanding
+Those facts originate in `auths-proof`. The docs repository receives them
+through an explicit synchronization step and checks the result into
+`product-snapshot/`. A normal documentation build reads only that snapshot; it
+does not inspect a mutable sibling checkout.
 
-Editorial documentation is written and reviewed by people. It answers
-questions that require judgment:
+`product-snapshot/` contains several kinds of evidence:
+
+- the verified documentation bundle and its manifest;
+- installed TypeScript and Python API inventories;
+- Runtime SDK contracts and the stable error registry;
+- product-owned TypeScript and Python recipe source;
+- protocol and principal-adapter specifications; and
+- conformance and formal-vector manifests.
+
+`product-snapshot/snapshot.json` records the selected product revision, the
+documentation-contract revision, the contract digest, recipe digests, and the
+protocol inventory. Recipe files and bundle artifacts are verified before the
+site projects them.
+
+The snapshot currently records two revisions:
+
+- `sourceCommit` is the Auths product revision from which SDK surfaces,
+  recipes, protocol files, and product contracts were selected; and
+- `docsContractSourceCommit` is the revision that produced the documentation
+  bundle manifest.
+
+This split is temporary transition state while the documentation contract and
+the selected product work advance on separate branches. It is recorded
+explicitly so the site never pretends that two different revisions are one
+qualified release. A release snapshot should ultimately converge on one
+coherent product revision.
+
+### Editorial documentation: free-form authored understanding
+
+Editorial documentation answers questions that require judgment:
 
 - What should a new user do first?
-- Which integration path fits a REST API, an agent, or a production runtime?
-- Why are identity, authority, transport, and execution separate?
-- Which security boundary matters at this point in a workflow?
-- How should an operator respond to a provider-unknown outcome?
+- Which workflow fits a REST effect, an agent, or a production runtime?
+- Why are identity, authority, transport, approval, and execution separate?
+- Where does a retry become unsafe?
+- Which failure should stop an operator rather than trigger automation?
 - What is the simplest honest explanation of a sophisticated capability?
 
-Its source of truth belongs in `auths-docs`: explanations, page introductions,
-journey design, conceptual diagrams, recommendations, landing-page curation,
-and related-topic choices.
+The editorial source lives under `content-v2/**/*.mdx`. Pages use ordinary MDX
+so authors can choose the structure that best teaches the subject. The custom
+homepage is the one presentation exception: its structured copy lives in
+`content-v2/home.json`, is registered at `/`, and feeds both the custom JSX
+layout and its generated machine-readable projections. Page frontmatter is
+intentionally minimal:
 
-Editorial content may refer to product facts and tested scenarios by stable
-identity. It must not copy mutable signatures, endpoint inventories, version
-tables, expected outputs, or assurance status into prose.
+```yaml
+---
+title: Execute one exact action
+description: Bind authority to the exact effect that may reach a provider.
+status: prelaunch
+---
+```
 
-## Three block-level provenance classes
+The frontmatter describes the page; it does not define a page grammar. Prose,
+headings, tables, diagrams, callouts, and links remain normal editorial
+material.
 
-Every public semantic block has exactly one provenance class:
+## One route and navigation registry
 
-| Provenance | Owner | Typical content | How it enters a page |
-| --- | --- | --- | --- |
-| Generated fact | `auths-proof` release bundle | API signatures, fields, routes, errors, limits, profiles, versions, assurance status | A typed fact reference |
-| Tested scenario | Qualified scenario artifact | Commands, Rust/TypeScript/Python code, normalized results, adversarial outcomes | A scenario and optional step reference |
-| Editorial narrative | `auths-docs` | Explanations, recommendations, conceptual diagrams, transitions, page ordering | Authored content |
+`content-v2/navigation.json` is the sole source of truth for public content
+routes, top-navigation placement, documentation navigation, and ordering. It
+owns the homepage route and assigns each MDX source to exactly one route,
+section, and navigation group.
 
-The distinction is made at block level rather than page level. A guide can
-open with editorial explanation, render a tested three-language example, show
-a generated outcome table, and finish with editorial next steps. Each block
-still has one owner.
+The current primary destinations are:
 
-## Composition model
+- Start;
+- Guides;
+- Examples; and
+- Reference.
+
+Conceptual material is grouped inside Guides rather than maintained as a
+separate top-level destination.
+
+File placement and frontmatter do not silently create or reorder routes. An
+MDX file is public only when the registry claims it, and every registered route
+must resolve to one source. Draft hierarchy files may help discussion, but
+they are not build inputs.
+
+The registry drives all structural UI:
+
+- top-level documentation sections;
+- the complete left navigation for the current section;
+- active-page state;
+- breadcrumbs;
+- previous and next links;
+- route generation;
+- search metadata;
+- Markdown URLs; and
+- sitemap and agent-readable inventories.
+
+`app/lib/docs-content.ts` is the runtime projection of this registry. It loads
+the MDX modules, rejects duplicate routes or sources, rejects incomplete
+frontmatter, rejects unregistered MDX, and provides the route graph consumed
+by the documentation shell. The page component does not maintain a second
+navigation tree.
+
+## Components are truth joins, not page templates
+
+Editorial pages may include registered MDX components such as `Recipe`,
+`GeneratedReference`, `StableCodeTable`, `RuntimeEndpoints`, and
+`AssuranceClaims`. These components join editorial explanation to data in the
+pinned product snapshot.
+
+For example:
+
+```mdx
+<Recipe id="03-execute-exact-action" language="python" />
+```
+
+The page chooses the reader context and the recipe identity. The component
+selects the exact pinned source, verifies its digest, and presents its declared
+outcome without inventing runtime output. An author does not paste a mutable
+copy of the recipe into the page.
+
+Maintained source examples are projected as walkthroughs rather than one
+monolithic code dump. `content-v2/code-walkthroughs.json` maps exact pinned
+source ranges to short titles and explanations. Both the browser component and
+Markdown projector consume that same mapping, validate complete non-overlapping
+coverage, and reject tutorial steps over 20 lines.
+
+Markdown and generated tables share one accessible presentation component.
+Editorial provenance stays in MDX comments; the projector strips it before
+producing Markdown, search, or LLM surfaces. Dedicated audits fail on raw table
+bypasses, oversized unexplained tutorial code, or authoring instructions that
+escape into any public surface.
+
+This is the boundary between useful infrastructure and harmful abstraction:
+
+- keep components and schemas that verify or render real product facts;
+- keep manifests, digests, API inventories, stable-code registries, and Runtime
+  contracts;
+- reject schemas that constrain prose into a universal page shape; and
+- reject page builders that manufacture headings, examples, or results merely
+  to satisfy a template.
+
+## Honest failure is part of the architecture
+
+The build distinguishes a declared recipe from a recipe that is demonstrably
+runnable against the pinned public surface. It must never turn an expected
+outcome string into fictional execution evidence.
+
+The current Python `03-execute-exact-action` recipe demonstrates this rule. Its
+pinned source imports `verify_receipt` from the package root, while the pinned
+installed API inventory exports that operation from `auths.verify`. The
+projection retains the product-owned source for review and displays a
+**Qualification blocked** notice. It does not silently rewrite the import, hide
+the mismatch, or label the example executable.
+
+That failure is useful product feedback. The product recipe must be corrected
+and re-executed in `auths-proof`; only then should a refreshed snapshot allow
+the docs to present it as runnable.
+
+## Composition and projection pipeline
 
 ```mermaid
 flowchart LR
-  subgraph Product["auths-proof · release truth"]
-    F["Generated facts"]
-    S["Qualified scenarios"]
-    E["Assurance evidence"]
+  subgraph Product["auths-proof · product ownership"]
+    API["SDK and Runtime contracts"]
+    REC["Maintained recipes"]
+    PROTO["Protocol and evidence"]
   end
 
-  subgraph Docs["auths-docs · editorial intent"]
-    N["Narrative"]
-    J["Journeys and hierarchy"]
-    C["Curation"]
+  API --> SYNC["Explicit snapshot sync"]
+  REC --> SYNC
+  PROTO --> SYNC
+  SYNC --> SNAP["product-snapshot · immutable checked-in truth"]
+
+  subgraph Editorial["auths-docs · editorial ownership"]
+    MDX["Editorial MDX and homepage content"]
+    NAV["content-v2/navigation.json"]
   end
 
-  F --> B["Immutable docs bundle"]
-  S --> B
-  E --> B
-  B --> P["Strict page compiler"]
-  N --> P
-  J --> P
-  C --> P
-  P --> G["Verified page graph"]
-  G --> H["HTML"]
-  G --> M["Canonical Markdown"]
-  G --> X["Search and navigation"]
-  G --> A["Agent-readable surfaces"]
+  SNAP --> BUILD["tools/content/build.mjs"]
+  MDX --> BUILD
+  NAV --> BUILD
+  BUILD --> MARKDOWN["Route Markdown and LLM text"]
+  BUILD --> DISCOVERY["Search, sitemap, manifests, discovery"]
+
+  SNAP --> SITE["MDX truth components"]
+  MDX --> GRAPH["app/lib/docs-content.ts"]
+  NAV --> GRAPH
+  GRAPH --> SITE
+  SITE --> HTML["Static-first documentation UI"]
 ```
 
-The verified page graph is the sole publishable content model. HTML,
-Markdown, navigation, search, sitemaps, and LLM-facing outputs are projections
-of that graph. They must not maintain independent page inventories.
+`tools/content/build.mjs` validates the source set before generating public
+artifacts. It enforces one-to-one coverage between the navigation registry and
+MDX files, asserts that the application has only the custom homepage and
+canonical catch-all route owners, validates the product snapshot and recipe digests, resolves
+fact-backed MDX components, and creates:
 
-## Stable joins, not copied text
+- a canonical Markdown twin for every route;
+- `search-index.json`;
+- `sitemap.xml`;
+- `llms.txt` and `llms-full.txt`;
+- `reference-manifest.json`;
+- `.well-known/auths-docs.json`; and
+- `robots.txt`.
 
-Authored pages declare the product identities they use. For example, a guide
-may depend on an operation, a scenario, a profile, and an assurance claim:
+These files are outputs. They are never parallel editorial sources.
 
-```yaml
-id: auths.page.get-started.quickstarts.local-rest-effect/1
-uses:
-  operations:
-    - auths.operation.authority.execute/1
-  scenarios:
-    - auths.scenario.local-rest-effect/1
-  profiles:
-    - auths.profile.application.rest-effect/1
-  claims:
-    - auths.claim.exact-effect-commitment/1
-```
+## Ownership boundary
 
-The page selects those identities through registered components. The compiler
-resolves them against one release bundle and rejects unknown, missing, or
-incompatible identities. This makes an API change visible as a dependency
-change instead of allowing stale copied prose to survive.
-
-Semantic identities are versioned when meaning changes. Pages do not reconnect
-to a new operation merely because its function name looks similar.
-
-## Information architecture ownership
-
-The top-level product sections are an editorial product decision:
-
-- Get started
-- Identity & trust
-- Authority
-- Agents
-- Production operations
-- Developers
-
-Reference and Assurance are cross-cutting lookup surfaces. They do not compete
-with the six primary journeys.
-
-The hierarchy must be stored as a strict, typed registry rather than maintained
-independently in prose, route folders, landing cards, and sidebars. Each page
-declares a stable page identity, canonical path, owning section, parent,
-navigation group, order, and page type.
-
-From that registry, the site derives:
-
-- top and left navigation;
-- breadcrumbs and previous/next links;
-- landing-page descendants;
-- canonical routes and sitemap entries;
-- search and agent indexes;
-- orphan and cycle reports; and
-- a readable hierarchy snapshot for planning and review.
-
-The six top-level sections should change rarely. Leaf pages and groupings can
-evolve as the product and its audience become better understood. The registry,
-not a planning Markdown file, is the live source of truth.
-
-## What each repository owns
-
-| Concern | `auths-proof` | `auths-docs` |
+| Concern | `auths-proof` owns | `auths-docs` owns |
 | --- | --- | --- |
-| Public SDK and Runtime API behavior | Defines and qualifies | Renders from bundle |
-| Public source documentation | Owns | Displays through generated reference |
-| Semantic identities and cross-language parity | Defines | Resolves |
-| Executable example source and expected outcome | Qualifies | Selects and contextualizes |
-| Assurance evidence and limitations | Produces | Presents |
-| Editorial prose and conceptual diagrams | Does not own | Authors and reviews |
-| Journey hierarchy and page ordering | Supplies typed constraints | Owns product choice |
-| Page compiler and visual components | Does not own | Implements |
-| HTML, Markdown, search, and navigation projections | Supplies inputs | Generates from one graph |
-| Release qualification | Produces immutable bundle | Verifies bundle and site candidate |
+| Public SDK behavior and exports | Definition, implementation, installed-artifact inventory | Pinned projection |
+| Runtime routes, outcomes, limits, profiles | Definition and release contract | Fact-backed presentation |
+| Protocol registries and stable error codes | Meaning and versioning | Rendering and explanation |
+| Recipe source and qualification | Maintained source, execution, expected outcome | Selection and teaching context |
+| Conformance and assurance evidence | Evidence and limitations | Presentation without overclaiming |
+| Editorial prose and conceptual diagrams | — | Authorship and review |
+| Route hierarchy and page ordering | — | `content-v2/navigation.json` |
+| Left navigation, breadcrumbs, next/previous | — | Derived from the route registry |
+| HTML, Markdown, search, sitemap, LLM surfaces | Supplies immutable inputs | Generates projections |
 
-## Rules that prevent the lanes from colliding
-
-1. If released software can make a statement false, represent it as a
-   generated fact or tested scenario.
-2. Editorial prose explains facts; it does not duplicate them.
-3. Public executable code comes from a qualified scenario, not a raw authored
-   code fence.
-4. Generated reference pages and generated Markdown are never edited by hand.
-5. Navigation, search, sitemap, Markdown, and HTML share one page registry and
-   page graph.
-6. `auths-docs` never imports mutable files from a neighboring `auths-proof`
-   checkout for a release build.
-7. A page may have only one canonical identity, route, owner, and parent.
-8. Cross-topic links are explicitly labelled **Related topics** and never hide
-   a missing page in the current journey.
-9. Assurance claims always display their evidence scope and limitation.
-10. Credentials, private keys, raw protected payloads, sealed commands, and
-    unrestricted receipt detail never enter documentation artifacts.
+If a software release can make a statement false, its source belongs in
+`auths-proof`. If the statement explains, recommends, compares, or orders a
+reader journey, its source belongs in `auths-docs`.
 
 ## Build-time failure boundaries
 
 The documentation build must fail when:
 
-- a page references an identity absent from its selected release bundle;
-- a page uses a fact or scenario it did not declare;
-- two pages claim the same identity or canonical path;
-- navigation has a missing parent, cycle, duplicate order, or orphan;
-- a generated fact is manually recreated in an editorial slot;
-- an executable example is not backed by a qualified scenario;
-- HTML and Markdown contain different semantic blocks;
-- an assurance claim has no current evidence or no limitation;
-- an internal link promises a reader job the destination does not fulfill; or
-- the bundle digest used to build the site differs from the qualified digest.
+- an MDX source is absent from `navigation.json`;
+- a route or MDX source appears more than once;
+- a registered source does not exist;
+- a section lacks its landing route;
+- a route escapes its owning section;
+- required frontmatter is missing or unsupported;
+- a product manifest, artifact digest, or recipe digest does not match;
+- an MDX truth component refers to an unknown product artifact;
+- a generated Markdown projection cannot preserve the page’s meaning; or
+- generated search, sitemap, discovery, and Markdown outputs cannot be created
+  from the same validated source set.
+
+Qualification and content audits add broader reader-facing checks: broken
+links, orphan routes, missing navigation, weak or empty pages, bash formatting,
+and misleading product claims.
 
 ## Deliberate exclusions
 
-This architecture does not use a runtime CMS, production database, or live API
+The site does not use a runtime CMS, production database, or live API
 introspection. Published documentation is static-first and release-pinned.
-Client-side code is limited to interaction such as navigation state, search,
-language synchronization, and copy actions.
+Client-side code is limited to useful interactions such as navigation state,
+search, synchronized language selection, and copy actions.
 
-Auths is prelaunch. When information architecture or product naming is wrong,
-the preferred response is a clean correction rather than compatibility routes,
+Auths is prelaunch. When the hierarchy, terminology, or product surface is
+wrong, the preferred response is a clean correction—not compatibility routes,
 deprecated documentation trees, or migration shims. Git history preserves the
-old design.
-
+discarded design.

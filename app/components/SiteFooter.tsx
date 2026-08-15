@@ -13,10 +13,10 @@ export function SiteFooter() {
           <p>Precise authority for an internet of people and agents.</p>
         </div>
         <div className="footer-links">
-          <Link href="/get-started/quickstarts/local-rest-effect">Quickstart</Link>
-          <Link href="/developers/integrations">Integrations</Link>
-          <Link href="/operations">Operations</Link>
-          <Link href="/assurance">Assurance</Link>
+          <Link href="/start/typescript">Quickstart</Link>
+          <Link href="/guides">Guides</Link>
+          <Link href="/guides/authority-model">Authority model</Link>
+          <Link href="/reference/conformance">Evidence</Link>
           <a href="https://github.com/auths-dev/auths-proof">GitHub</a>
           <span>Apache-2.0 / MIT</span>
         </div>

@@ -1,0 +1,154 @@
+---
+title: Decisions, errors, and safe responses
+description: Distinguish authorization verdicts from runtime outcomes and choose a response that cannot widen authority or duplicate an effect.
+status: prelaunch
+---
+
+# Decisions, errors, and safe responses
+
+Auths gives you two different kinds of answer. The offline verifier tells you
+whether the supplied proof establishes authority for one exact action. The
+outer runtime tells you what happened while reserving or performing that
+action. Treating those answers as one generic success/error flag is unsafe.
+
+The first question is always: **may this action execute?** Only an authorized
+verdict can cross that boundary, and authorization still does not mean the
+provider has been called or that the effect succeeded.
+
+## The three verifier decisions
+
+### Authorized
+
+The proof, trusted context, authority chain, status, assurance, and action
+binding checks all passed. The result is authorization for the canonical
+action supplied to this verification—not for a similar object reconstructed
+from an HTTP request or application model.
+
+An authorized result is an input to the execution plane. Channel policy,
+replay, stateful budgets, application policy, durable reservation, and the
+closed profile gateway may still stop execution.
+
+### Denied
+
+The trustworthy facts available to the verifier establish that the request is
+invalid or outside the authority supplied. Examples include an invalid
+signature, an expanded delegation, a revoked grant, an action-body mismatch,
+or a local policy denial.
+
+Repeating the same inputs cannot change a deterministic denial. Do not retry
+through a weaker verifier, remove a required check, or send the unverified
+request directly to the provider. Change the action, obtain appropriate
+authority, or correct the invalid proof.
+
+### Indeterminate
+
+The verifier could not establish a required trustworthy fact or did not have
+an exact implementation needed by the request. Missing fresh status,
+unavailable historical evidence, or an unsupported principal method are
+indeterminate rather than denied.
+
+Indeterminate is still non-executable. A retry is meaningful only when the
+host supplies new trusted facts or installs the exact missing implementation.
+Repeatedly submitting the same inputs is not recovery.
+
+```mermaid
+flowchart LR
+  V["Verify exact proof + action + context"] --> A{"Verdict"}
+  A -->|Authorized| G["Continue through runtime gates"]
+  A -->|Denied| D["Change request or authority"]
+  A -->|Indeterminate| I["Supply trustworthy facts or exact support"]
+  G --> R{"Runtime outcome"}
+  R -->|Completed| C["Return result and receipt"]
+  R -->|Exact replay| E["Return recorded result; no provider re-entry"]
+  R -->|Recoverable or provider unknown| X["Resume or reconcile the same execution"]
+```
+
+## Safe response matrix
+
+| Outcome | Could the provider have been reached? | Safe response |
+| --- | ---: | --- |
+| `authorized` verifier decision | No; the pure verifier performs no I/O | Continue only through the configured runtime and closed profile gateway. |
+| `denied` verifier decision | No | Correct the request or authority. Do not weaken verification or retry identical inputs. |
+| `indeterminate` verifier decision | No | Supply new trusted facts or exact implementation support, then verify again. |
+| `completed` execution result | Yes, with a recorded terminal result | Return the result and receipt. Reuse the recorded result for the same execution identity. |
+| `exact-replay` runtime result | It was reached by the original execution, not this replay | Return the original recorded outcome. Do not call the provider again. |
+| `not-applied` runtime result | The runtime established that the effect was not applied | Follow the profile's recovery contract; never construct a replacement command from unchecked input. |
+| `conflict` runtime result | Possibly | Stop. The execution identity is already bound to different commitments or state. Investigate rather than retrying. |
+| `recoverable` runtime result | Possibly, including an ambiguous response | Preserve the opaque execution reference and resume or reconcile that same execution. Never mint a replacement reference or blindly retry. |
+
+The public SDKs expose closed result variants rather than exceptions for these
+expected workflow outcomes. Programming errors, malformed SDK inputs, broken
+adapter contracts, or unavailable infrastructure can still surface as typed
+product errors. Handle them using the product error registry; do not infer a
+retry policy from message text.
+
+## Stable codes are protocol data
+
+A stable verifier code identifies the deterministic first failure and the
+stage that produced it. Codes use exact hyphenated protocol values such as
+`action-body-mismatch`; locally translated aliases are not interchangeable.
+
+Never translate a hyphenated stable code into a language-local alias. The
+table below comes from the normative V1 taxonomy and preserves the distinction
+between denied codes, indeterminate requirements, outer runtime failures, and
+codes reserved but not emitted by a conforming V1 verifier.
+
+<StableCodeTable
+  source="core/spec/v1/error-codes.md"
+  modelSource="core/crates/auths-model/src/lib.rs"
+  includeReserved={true}
+/>
+
+## Do not collapse protocol and provider failures
+
+The following events are different and should remain different in logs,
+metrics, receipts, and user interfaces:
+
+1. **Denied:** the action never becomes executable.
+2. **Indeterminate:** the action never becomes executable, but new trusted
+   facts may make a later verification decidable.
+3. **Known provider failure before effect:** the profile knows the effect did
+   not happen and applies its explicit release or recovery rule.
+4. **Known provider failure after effect:** the effect happened even though a
+   later step failed; the runtime records the observed effect.
+5. **Provider outcome unknown:** the provider may have applied the effect but
+   the acknowledgement was lost. The runtime retains uncertainty and blocks a
+   blind retry until reconciliation.
+
+A network timeout is therefore not permission to submit the action again.
+Likewise, a valid signature is not permission to bypass a denial. The closed
+profile owns the meaning of provider outcomes and the exact operation needed
+to reconcile them.
+
+## First-failure ordering
+
+Auths V1 uses deterministic first-failure ordering so implementations and
+receipts agree on one primary stage and code. That ordering is useful for
+portable tests and operator playbooks. It is not a claim that verification
+reveals no timing, cache, power, or other side channel.
+
+For diagnostics, preserve the stable code, stage, commitments, and safe
+response. Avoid logging proof bytes, detached attachments, credentials, or
+sensitive disclosed receipt fields.
+
+## Generated product result reference
+
+<GeneratedReference
+  kind="product-results-and-errors"
+  sources="bindings/typescript/dist declarations; bindings/python installed wheel; product/errors/auths-errors"
+  groupBy="verification,execution,recovery,programming-error"
+/>
+
+{/* Editorial provenance:
+
+- `auths-proof/core/spec/v1/error-codes.md` — normative stable failure
+  taxonomy, outer runtime failures, and reserved V1 codes.
+- `auths-proof/core/spec/v1/protocol.md`, sections “Decisions” and “Evidence
+  and status” — verifier meaning and outer execution gates.
+- `auths-proof/core/crates/auths-model/src/lib.rs` — native decision, code,
+  requirement, and portable-result types.
+- `auths-proof/core/crates/auths-proof/src/lib.rs` — Rust verdict and actionable
+  explanation projection.
+- `auths-proof/bindings/typescript/src/product.ts` — TypeScript closed execution
+  and recovery result variants.
+*/}

@@ -1,0 +1,103 @@
+---
+title: TypeScript quickstart
+description: Protect one MCP tool, execute the allowed action, and prove an undeclared action never reaches your provider.
+status: prelaunch
+---
+
+# Protect one exact action in TypeScript
+
+In this quickstart you will place a small provider function behind Auths. The
+application will execute an allowed `publish_report` action, verify the receipt,
+then attempt `delete_report`. The second operation must be denied before the
+provider is entered.
+
+The example uses the development composition and the currently qualified
+public profile, `auths.mcp/1`. It is a local learning path, not a production
+deployment template.
+
+## Before you run it
+
+The intended public package and install command are:
+
+```bash
+# Install the pinned SDK candidate.
+npm install @auths-dev/sdk
+```
+
+The package includes its WebAssembly implementation; the consumer does not need
+a Rust toolchain. **Publication is currently blocked**, so treat this page as a
+repository preview until the package capability record says otherwise. Until
+then, run the embedded recipe through the pinned product repository rather than
+assuming the registry command will resolve.
+
+The example deliberately imports from `/verify`,
+`/integrations`, and `/profiles`. The package root does not flatten those
+boundaries.
+
+## Run the maintained recipe
+
+The block below comes from the Auths product repository. Its expected outcome
+is declared by the product recipe manifest.
+
+<Recipe id="03-execute-exact-action" language="typescript" />
+
+## Read the outcome as an enforcement trace
+
+The important result is not merely that the first call completed. The recipe
+also counts provider entries. After one allowed action and one undeclared
+action, the count remains one.
+
+That establishes the useful boundary:
+
+1. `mcp.allowTools` defines the local development authority.
+2. `mcp.callTool` creates the profile-owned action shape.
+3. `auths.execute` verifies and reserves that exact action.
+4. The MCP profile decodes the verified action into a closed command.
+5. Only then can the named provider handler run.
+
+The denied action does not invoke a fallback handler, reach a generic HTTP
+client, or depend on the provider to reject it.
+
+## Change something that matters
+
+After the unmodified recipe succeeds, add the undeclared tool to the provider's
+tool map but **not** to the authority. Run it again. The result should remain
+denied and the new handler must not run. Provider availability is not
+authority.
+
+Then change the arguments of the allowed action while keeping a previously
+authorized proof or execution reference. Exact action binding should prevent
+the changed bytes from inheriting the earlier decision.
+
+Stop if an undeclared handler is entered. That is an enforcement failure, not
+an acceptable example difference.
+
+## Development versus production
+
+The development composition owns ephemeral signing keys and in-memory replay
+state. Restarting it discards state. A production integration must provide:
+
+- durable atomic reservation across its deployment scope;
+- non-exporting signer custody;
+- a qualified closed profile and gateway;
+- credential acquisition after authorization and reservation;
+- reconciliation for ambiguous provider outcomes; and
+- durable receipt retention with deliberate disclosure controls.
+
+Do not put a provider credential in the untrusted action or expose a generic
+provider callback as the production effect boundary.
+
+## Continue
+
+- [Understand exact execution](/guides/execute-exact-action)
+- [Delegate narrower authority to an agent](/guides/delegate-agent)
+- [Plan a production integration](/guides/production-integration)
+- [Inspect the TypeScript SDK reference](/reference/typescript)
+
+{/* Editorial provenance:
+
+The embedded example resolves to
+[`03-execute-exact-action.ts`](https://github.com/auths-dev/auths-proof/blob/main/bindings/recipes/typescript/03-execute-exact-action.ts).
+Its availability remains `Repository preview` until package publication and
+promotion are unblocked.
+*/}

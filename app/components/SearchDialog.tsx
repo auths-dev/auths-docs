@@ -3,7 +3,7 @@
 import { MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { searchPages } from "../lib/page-graph";
+import { searchDocs } from "../lib/docs-content";
 
 export function SearchDialog() {
   const [open, setOpen] = useState(false);
@@ -45,7 +45,7 @@ export function SearchDialog() {
               <button onClick={() => setOpen(false)} type="button" aria-label="Close search"><XIcon aria-hidden="true" size={18} /></button>
             </div>
             <div className="search-results">
-              {searchPages(query).map((page) => (
+              {searchDocs(query).map((page) => (
                 <Link href={page.path} key={page.id} onClick={() => setOpen(false)}>
                   <strong>{page.title}</strong><span>{page.description}</span>
                 </Link>

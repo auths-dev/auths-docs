@@ -4,15 +4,18 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://docs.auths.dev"),
   title: {
-    default: "Auths Documentation",
-    template: "%s · Auths Documentation",
+    default: "Auths Docs",
+    template: "%s · Auths Docs",
   },
   description:
-    "Learn how to give people and agents precise, portable authority—and prove what happened.",
+    "Give software narrow authority for one exact action, execute through a closed boundary, and prove what happened.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Authority for the exact thing. Nothing more.",
+    title: "Auths Docs — authority for one exact action",
     description:
-      "Learn how to give people and agents precise, portable authority—and prove what happened.",
+      "Give software narrow authority for one exact action, execute through a closed boundary, and prove what happened.",
     images: [
       {
         url: "/auths-docs-social.png",

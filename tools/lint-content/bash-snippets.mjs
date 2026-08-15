@@ -25,7 +25,7 @@ async function filesBelow(directory) {
   return nested.flat();
 }
 
-const files = (await Promise.all(["app", "public"].map((directory) => filesBelow(join(root, directory))))).flat();
+const files = (await Promise.all(["app", "content-v2"].map((directory) => filesBelow(join(root, directory))))).flat();
 for (const filePath of files) {
   const file = relative(root, filePath);
   const source = await readFile(filePath, "utf8");
