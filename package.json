@@ -1,21 +1,34 @@
 {
-  "name": "auths-docs-prototype",
+  "name": "@auths-dev/docs",
   "version": "0.1.0",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
+    "prebuild": "npm run docs:build",
+    "predev": "npm run docs:build",
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
     "build": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "test": "npm run build && node --test tests/*.test.mjs && node scripts/audit-docs.mjs",
+    "test:rendered": "node --test tests/*.test.mjs",
+    "test:site": "node scripts/audit-docs.mjs",
+    "audit:docs": "npm run build && node --experimental-strip-types scripts/audit-docs.mjs",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "lint:bash": "node tools/lint-content/bash-snippets.mjs",
+    "predocs:build": "npm run lint:bash",
+    "docs:build": "node tools/content/build.mjs",
+    "routes:check": "node tools/content/route-ownership.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:contract": "npm run docs:build",
+    "qualify": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "@mdx-js/react": "3.1.1",
     "@mdx-js/rollup": "3.1.1",
     "@phosphor-icons/react": "^2.1.10",
+    "prism-react-renderer": "^2.4.1",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "remark-gfm": "4.0.1"

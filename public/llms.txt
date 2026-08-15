@@ -1,0 +1,47 @@
+# Auths documentation
+
+> Prelaunch, pre-audit documentation generated from editorial MDX and a pinned Auths product snapshot.
+
+Product source: bbeb6547de33b66796aa14791bf6f047b5edb34c
+Documentation contract source: d0e4a53e5e9582e9eaff1cf38e965252c6c79765
+
+- [Auths Docs](/index.md) — Give software narrow authority for one exact action, execute through a closed boundary, and prove what happened.
+
+## Start
+
+- [Start with Auths](/start.md) — Choose the smallest honest Auths path: understand the model, protect one exact effect, or verify authority offline.
+- [What is Auths?](/start/what-is-auths.md) — Learn how Auths gives software narrow authority for an exact action without turning identity, transport, or approval into permission.
+- [TypeScript quickstart](/start/typescript.md) — Protect one MCP tool, execute the allowed action, and prove an undeclared action never reaches your provider.
+- [Python quickstart](/start/python.md) — Execute one allowed MCP action inside an owned Python session and observe denial before a second provider call.
+- [Rust offline verification](/start/rust-offline-verification.md) — Verify proof, action, and trusted-context bytes without networking, mutable state, custody, or execution.
+
+## Guides
+
+- [Guides](/guides.md) — Build Auths workflows by outcome, from identity authentication and offline verification to closed execution, recovery, and adapters.
+- [Authenticate identity without granting authority](/guides/authenticate-identity.md) — Exchange and authenticate bounded public identity data while keeping capabilities, approvals, and execution out of the path.
+- [Verify existing authority](/guides/verify-authority.md) — Verify proof, canonical action, and trusted-context bytes deterministically without receiving a command or execution capability.
+- [Execute one exact action](/guides/execute-exact-action.md) — Put an application effect behind a closed profile so only the verifier-authorized command can enter the provider gateway.
+- [Authority model](/guides/authority-model.md) — Understand how local trust anchors, attenuating grants, exact action constraints, and bounded plans produce authority that cannot widen in transit.
+- [Verification model](/guides/verification-model.md) — Follow the six deterministic verifier stages from bounded decoding to exact action binding, then see why execution remains outside the kernel.
+- [Delegate narrower authority to an agent](/guides/delegate-agent.md) — Give an agent a short-lived subset of a parent's authority and prove that widening and exact replay cannot create another effect.
+- [Approvals and ordered plans](/guides/approvals-and-ordered-plans.md) — Bind multiple approvals to one exact ordered plan, stop safely on uncertainty, and resume without repeating completed effects.
+- [Replay, recovery, and provider uncertainty](/guides/replay-recovery-and-provider-unknown.md) — Distinguish safe replay from ambiguous remote effects, preserve one execution identity, and reconcile without duplicating work.
+- [Receipts and bounded disclosure](/guides/receipts-and-disclosure.md) — Verify what Auths decided and executed while revealing only the application detail each viewer is authorized to inspect.
+- [Build a production integration](/guides/production-integration.md) — Replace development custody and memory state with durable, closed, observable mechanisms without weakening exact-action enforcement.
+- [Build and qualify an adapter](/guides/adapter-authoring.md) — Extend identity, custody, state, transport, or provider integration without moving Auths authority semantics into application code.
+
+## Examples
+
+- [Examples by security question](/examples.md) — Choose a real Auths example by the boundary you need to evaluate, with explicit maturity and non-claims.
+
+## Reference
+
+- [Reference](/reference.md) — Exact SDK, protocol, adapter, limit, and conformance material for Auths.
+- [TypeScript SDK](/reference/typescript.md) — Navigate the public @auths-dev/sdk entry points from a high-level protected workflow to effect-free verification and extension contracts.
+- [Python SDK](/reference/python.md) — Navigate the typed public auths modules, async resource ownership, closed workflow results, and extension contracts.
+- [Rust facades and crate map](/reference/rust.md) — Start from the supported Rust facade, then descend into protocol, authoring, adapters, profiles, and product mechanisms only when your integration needs them.
+- [Decisions, errors, and safe responses](/reference/decisions-errors.md) — Distinguish authorization verdicts from runtime outcomes and choose a response that cannot widen authority or duplicate an effect.
+- [Evidence, status, assurance, and registries](/reference/evidence-status-assurance.md) — Understand how bounded adapters establish facts without acquiring trust or manufacturing authority.
+- [Limits, canonical encoding, and identifiers](/reference/limits-encoding-identifiers.md) — Review the bounded deterministic byte contract that makes verification portable and resistant to ambiguous or excessive input.
+- [Principal adapters](/reference/principal-adapters.md) — Choose a bounded principal-control method and understand exactly which identity facts it can and cannot establish.
+- [Conformance and independent implementations](/reference/conformance.md) — Understand what Auths fixtures, mutations, cross-language checks, fuzzing, and formal evidence actually prove.

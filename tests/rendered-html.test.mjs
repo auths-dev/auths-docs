@@ -2,11 +2,15 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render(pathname = "/") {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${pathname}`);
-  const { default: worker } = await import(workerUrl.href);
+const navigation = JSON.parse(await readFile(new URL("../content-v2/navigation.json", import.meta.url), "utf8"));
+const codeWalkthroughs = JSON.parse(await readFile(new URL("../content-v2/code-walkthroughs.json", import.meta.url), "utf8"));
+const registeredRoutes = navigation.sections.flatMap((section) => section.groups.flatMap((group) => group.pages.map((page) => page.path)));
 
+let workerPromise;
+
+async function render(pathname = "/") {
+  workerPromise ??= import(new URL(`../dist/server/index.js?test=${process.pid}-${Date.now()}`, import.meta.url)).then(({ default: worker }) => worker);
+  const worker = await workerPromise;
   return worker.fetch(
     new Request(`http://localhost${pathname}`, { headers: { accept: "text/html" } }),
     { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
@@ -14,58 +18,85 @@ async function render(pathname = "/") {
   );
 }
 
-test("renders the Auths documentation landing page", async () => {
+test("renders the honest Auths landing page", async () => {
   const response = await render();
   assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
   const html = await response.text();
-  assert.match(html, /<title>Auths Documentation<\/title>/i);
-  assert.match(html, /Authority for the exact thing/);
-  assert.match(html, /Protect your first effect/);
-  assert.match(html, /Rust/);
-  assert.match(html, /TypeScript/);
-  assert.match(html, /Python/);
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Starter Project/i);
+  assert.match(html, /Give software authority for one exact action/);
+  assert.match(html, /Prelaunch/);
+  assert.match(html, /Pre-audit/);
+  assert.match(html, /Development adapters use ephemeral custody and in-memory state/);
+  assert.doesNotMatch(html, /live authority|verified production/i);
 });
 
-test("renders the MDX technical guide with all language sources", async () => {
-  const response = await render("/guides/protect-rest-effect");
+test("every registered page renders through the shared documentation shell", async () => {
+  for (const route of registeredRoutes) {
+    const response = await render(route);
+    assert.equal(response.status, 200, route);
+    const html = await response.text();
+    assert.match(html, /class="topic-navigation/, route);
+    assert.match(html, /aria-label="Breadcrumb"/, route);
+    assert.match(html, /aria-current="page"/, route);
+    assert.match(html, /Copy for LLM/, route);
+    assert.match(html, new RegExp(`href="${route}\\.md"`), route);
+  }
+});
+
+test("quickstarts show pinned product recipes and qualification status", async () => {
+  const typescript = await (await render("/start/typescript")).text();
+  assert.match(typescript, /development\.createAuths/);
+  assert.match(typescript, /03-execute-exact-action/);
+  assert.match(typescript, /Product-owned executable recipe/);
+
+  const python = await (await render("/start/python")).text();
+  assert.match(python, /Qualification blocked/);
+  assert.match(python, /verify_receipt/);
+  assert.match(python, /not currently runnable/);
+});
+
+test("decision reference renders the normative stable code taxonomy", async () => {
+  const response = await render("/reference/decisions-errors");
   assert.equal(response.status, 200);
-
   const html = await response.text();
-  assert.match(html, /Protect one exact REST effect/);
-  assert.match(html, /cargo add auths-sdk/);
-  assert.match(html, /npm install @auths-dev\/sdk/);
-  assert.match(html, /python -m pip install auths/);
-  assert.match(html, /Outcome unknown/);
-  assert.match(html, /One semantic core/);
-  assert.match(html, /Copy for LLM/);
-  assert.match(html, /View as Markdown/);
-  assert.match(html, /Collapse documentation navigation/);
+  assert.match(html, /action-body-mismatch/);
+  assert.match(html, /provider outcome unknown/i);
+  assert.match(html, /Indeterminate/);
 });
 
-test("renders the SDK reference with synchronized client examples", async () => {
-  const response = await render("/sdk");
-  assert.equal(response.status, 200);
+test("product code is rendered as explained, bounded steps in HTML and Markdown", async () => {
+  const html = await (await render("/guides/approvals-and-ordered-plans")).text();
+  assert.match(html, /SDK language/);
+  assert.match(html, /data-code-purpose="tutorial-step"/);
+  for (const block of html.matchAll(/<pre\b[^>]*data-code-purpose="tutorial-step"[^>]*>([\s\S]*?)<\/pre>/g)) {
+    assert.match(block[0], /data-code-explained="true"/);
+    assert.ok([...block[1].matchAll(/code-block-line/g)].length <= 20);
+  }
 
-  const html = await response.text();
-  assert.match(html, /SDK Reference/);
-  assert.match(html, /Create exact authority/);
-  assert.match(html, /Delegate narrower authority/);
-  assert.match(html, /Execute through a closed gateway/);
-  assert.match(html, /Verify the proof locally/);
-  assert.match(html, /npm install @auths-dev\/sdk/);
-
-  assert.equal((html.match(/Copy for LLM/g) ?? []).length, 5);
-  assert.match(html, /\/sdk\/sections\/introduction\.md/);
-  assert.match(html, /\/sdk\/sections\/create\.md/);
-  assert.match(html, /\/sdk\/sections\/delegate\.md/);
-  assert.match(html, /\/sdk\/sections\/execute\.md/);
-  assert.match(html, /\/sdk\/sections\/verify\.md/);
-
-  const markdown = await readFile(new URL("../public/sdk/sections/introduction.md", import.meta.url), "utf8");
-  assert.match(markdown, /cargo add auths-sdk/);
-  assert.match(markdown, /npm install @auths-dev\/sdk/);
-  assert.match(markdown, /python -m pip install auths/);
+  const recipeRoutes = {
+    "01-authenticate-identity": "guides/authenticate-identity.md",
+    "02-verify-authority": "guides/verify-authority.md",
+    "03-execute-exact-action": "guides/execute-exact-action.md",
+    "04-delegate-to-agent": "guides/delegate-agent.md",
+    "05-cross-organization-plan": "guides/approvals-and-ordered-plans.md",
+  };
+  for (const [recipe, destination] of Object.entries(recipeRoutes)) {
+    const markdown = await readFile(new URL(`../public/${destination}`, import.meta.url), "utf8");
+    for (const steps of Object.values(codeWalkthroughs.recipes[recipe])) {
+      for (const step of steps) {
+        assert.match(markdown, new RegExp(`#### Step \\d+: ${escapeRegExp(step.title)}`));
+        assert.ok(markdown.includes(step.description));
+        const sourceRange = step.startLine === step.endLine ? `${step.startLine}` : `${step.startLine}–${step.endLine}`;
+        assert.ok(markdown.includes(`Pinned source lines ${sourceRange}; no output is synthesized`));
+      }
+    }
+  }
+  const rustMarkdown = await readFile(new URL("../public/start/rust-offline-verification.md", import.meta.url), "utf8");
+  for (const step of codeWalkthroughs.repositoryExamples["demos/offline-verification"].rust) {
+    assert.match(rustMarkdown, new RegExp(`#### Step \\d+: ${escapeRegExp(step.title)}`));
+    assert.ok(rustMarkdown.includes(step.description));
+  }
 });
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}

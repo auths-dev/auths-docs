@@ -1,0 +1,91 @@
+---
+title: Python quickstart
+description: Execute one allowed MCP action inside an owned Python session and observe denial before a second provider call.
+status: prelaunch
+---
+
+# Protect one exact action in Python
+
+This path proves two things in one run: an allowed action can reach your Python
+handler, and an undeclared action cannot. The maintained recipe also verifies
+the completed receipt before the SDK session closes.
+
+## Install the wheel
+
+The intended public wheel name and install command are:
+
+```bash
+# Install the pinned wheel candidate.
+pip install auths
+```
+
+Published wheels include the native implementation, so consumers do not need a
+Rust compiler. **Publication is currently blocked**, so this is a repository
+preview, not a claim that the command resolves from the public index today.
+Run the embedded recipe against the pinned product repository until the
+capability record promotes the wheel. The prelaunch repository remains the
+authority for runtime and publication status.
+
+## Run the product-owned workflow
+
+<Recipe id="03-execute-exact-action" language="python" />
+
+The example is asynchronous because provider work is asynchronous. It uses
+`async with` so the session owns and closes its native resources, signers, and
+development state. Applications that cannot use a context manager may close
+the session explicitly, but should not leave ownership implicit.
+
+## What the provider-call count proves
+
+The first action names the declared `publish_report` tool and completes. The
+second names `delete_report`, which is outside the configured authority. At the
+end, the provider-call count is still one.
+
+This is stronger than checking for a denied label after the fact. It proves the
+denial occurred on the safe side of the effect boundary. The provider did not
+need to inspect an Auths object, reverse an operation, or compensate for an
+unauthorized call.
+
+## Try the safe failure path
+
+Keep the provider handler registered and remove the corresponding tool from
+the authority. The handler must become unreachable through this Auths session.
+Restoring only the handler must not restore authority; restoring the authority
+is a separate, explicit change.
+
+Do not treat a thrown provider exception as an authorization denial. A provider
+exception happens after an action was allowed to enter the effect boundary.
+The SDK result and recovery metadata must be used to determine whether retry is
+safe.
+
+## Know what this example does not prove
+
+The development composition uses ephemeral custody and in-memory state. It
+does not prove that two Python processes coordinate replay, that keys are
+protected by an HSM or KMS, or that a remote provider effect is exactly-once.
+
+Before production, replace development mechanisms with durable atomic state
+and real custody, choose a qualified profile, keep credentials behind its
+gateway, and define reconciliation for “the provider may have applied it, but
+the response was lost.”
+
+Auths is prelaunch and pre-audit. A repository recipe passing is useful
+integration evidence, not an external security endorsement.
+
+## Where to go next
+
+- [Execute one exact action](/guides/execute-exact-action) explains the closed
+  gateway in detail.
+- [Replay and recovery](/guides/replay-recovery-and-provider-unknown) explains
+  when not to retry.
+- [Production integration](/guides/production-integration) turns the demo
+  boundary into a deployment checklist.
+- [Python SDK reference](/reference/python) lists the installed public modules.
+
+{/* Editorial provenance:
+
+The embedded source is the maintained
+[`03_execute_exact_action.py`](https://github.com/auths-dev/auths-proof/blob/main/bindings/recipes/python/03_execute_exact_action.py)
+recipe. Its output must be rendered from an actual run, never reconstructed by
+the site.
+*/}

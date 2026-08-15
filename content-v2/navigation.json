@@ -1,0 +1,119 @@
+{
+  "home": { "path": "/", "source": "home.json" },
+  "sections": [
+    {
+      "id": "start",
+      "title": "Start",
+      "path": "/start",
+      "navigation": "primary",
+      "groups": [
+        {
+          "label": "Begin",
+          "pages": [
+            { "path": "/start", "source": "start/index.mdx" },
+            { "path": "/start/what-is-auths", "source": "start/what-is-auths.mdx" }
+          ]
+        },
+        {
+          "label": "Quickstarts",
+          "pages": [
+            { "path": "/start/typescript", "source": "start/typescript-quickstart.mdx" },
+            { "path": "/start/python", "source": "start/python-quickstart.mdx" },
+            { "path": "/start/rust-offline-verification", "source": "start/rust-offline-verification.mdx" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guides",
+      "title": "Guides",
+      "path": "/guides",
+      "navigation": "primary",
+      "groups": [
+        {
+          "label": "Authority boundaries",
+          "pages": [
+            { "path": "/guides", "source": "guides/index.mdx" },
+            { "path": "/guides/authenticate-identity", "source": "guides/authenticate-identity.mdx" },
+            { "path": "/guides/verify-authority", "source": "guides/verify-authority.mdx" },
+            { "path": "/guides/execute-exact-action", "source": "guides/execute-exact-action.mdx" }
+          ]
+        },
+        {
+          "label": "Understand the model",
+          "pages": [
+            { "path": "/guides/authority-model", "source": "concepts/authority-model.mdx" },
+            { "path": "/guides/verification-model", "source": "concepts/verification-model.mdx" }
+          ]
+        },
+        {
+          "label": "Agents and plans",
+          "pages": [
+            { "path": "/guides/delegate-agent", "source": "guides/delegate-agent.mdx" },
+            { "path": "/guides/approvals-and-ordered-plans", "source": "guides/approvals-and-ordered-plans.mdx" }
+          ]
+        },
+        {
+          "label": "Production",
+          "pages": [
+            { "path": "/guides/replay-recovery-and-provider-unknown", "source": "guides/replay-recovery-and-provider-unknown.mdx" },
+            { "path": "/guides/receipts-and-disclosure", "source": "guides/receipts-and-disclosure.mdx" },
+            { "path": "/guides/production-integration", "source": "guides/production-integration.mdx" }
+          ]
+        },
+        {
+          "label": "Extensions",
+          "pages": [
+            { "path": "/guides/adapter-authoring", "source": "guides/adapter-authoring.mdx" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Examples",
+      "path": "/examples",
+      "navigation": "primary",
+      "groups": [
+        {
+          "label": "By security question",
+          "pages": [
+            { "path": "/examples", "source": "examples/index.mdx" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Reference",
+      "path": "/reference",
+      "navigation": "utility",
+      "groups": [
+        {
+          "label": "SDKs",
+          "pages": [
+            { "path": "/reference", "source": "reference/index.mdx" },
+            { "path": "/reference/typescript", "source": "reference/typescript.mdx" },
+            { "path": "/reference/python", "source": "reference/python.mdx" },
+            { "path": "/reference/rust", "source": "reference/rust.mdx" }
+          ]
+        },
+        {
+          "label": "Protocol and outcomes",
+          "pages": [
+            { "path": "/reference/decisions-errors", "source": "reference/decisions-errors.mdx" },
+            { "path": "/reference/evidence-status-assurance", "source": "reference/evidence-status-assurance.mdx" },
+            { "path": "/reference/limits-encoding-identifiers", "source": "reference/limits-encoding-identifiers.mdx" },
+            { "path": "/reference/principal-adapters", "source": "reference/principal-adapters.mdx" }
+          ]
+        },
+        {
+          "label": "Evidence",
+          "pages": [
+            { "path": "/reference/conformance", "source": "reference/conformance.mdx" }
+          ]
+        }
+      ]
+    }
+  ]
+}

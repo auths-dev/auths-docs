@@ -5,6 +5,30 @@ import remarkGfm from "remark-gfm";
 import hostingConfig from "./.openai/hosting.json";
 import { sites } from "./build/sites-vite-plugin";
 
+function mdxFrontmatter() {
+  return {
+    name: "auths-docs-mdx-frontmatter",
+    enforce: "pre" as const,
+    transform(source: string, id: string) {
+      if (!id.includes("/content-v2/") || !id.endsWith(".mdx") || !source.startsWith("---\n")) return null;
+      const end = source.indexOf("\n---\n", 4);
+      if (end < 0) throw new TypeError(`${id} has unterminated frontmatter`);
+      const metadata = Object.fromEntries(source.slice(4, end).split("\n").filter(Boolean).map((line) => {
+        const separator = line.indexOf(":");
+        if (separator < 1) throw new TypeError(`${id} has invalid frontmatter: ${line}`);
+        const key = line.slice(0, separator).trim();
+        const raw = line.slice(separator + 1).trim();
+        const value = /^(['"]).*\1$/.test(raw) ? raw.slice(1, -1) : /^\d+$/.test(raw) ? Number(raw) : raw;
+        return [key, value];
+      }));
+      let body = source.slice(end + 5);
+      const heading = body.match(/^#\s+(.+)\n/)?.[1] ?? String(metadata.title);
+      body = body.replace(/^#\s+.+\n+/, "");
+      return `export const frontmatter = ${JSON.stringify(metadata)};\nexport const heading = ${JSON.stringify(heading)};\n${body}`;
+    },
+  };
+}
+
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
 
@@ -50,7 +74,8 @@ export default defineConfig(async () => {
       ? { watch: { useFsEvents: false, usePolling: true } }
       : undefined,
     plugins: [
-      { ...mdx({ remarkPlugins: [remarkGfm] }), enforce: "pre" },
+      mdxFrontmatter(),
+      { ...mdx({ include: /\.mdx$/, remarkPlugins: [remarkGfm] }), enforce: "pre" },
       vinext(),
       sites(),
       cloudflare({

@@ -1,0 +1,8 @@
+{
+  "schema": "auths.docs.scenarios/1",
+  "scenarios": [
+    { "id": "auths.scenario.rest-effect/1", "directory": "rest-effect", "languages": ["rust", "typescript", "python"], "outcome": "completed" },
+    { "id": "auths.scenario.delegation/1", "directory": "delegation", "languages": ["rust", "typescript", "python"], "outcome": "completed" },
+    { "id": "auths.scenario.receipt-verification/1", "directory": "receipt-verification", "languages": ["rust", "typescript", "python"], "outcome": "authorized" }
+  ]
+}

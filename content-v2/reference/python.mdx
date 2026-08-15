@@ -1,0 +1,158 @@
+---
+title: Python SDK
+description: Navigate the typed public auths modules, async resource ownership, closed workflow results, and extension contracts.
+status: prelaunch
+---
+
+# Python SDK
+
+The `auths` wheel exposes the same product topology as the TypeScript package
+using idiomatic Python modules and native-backed types. Most applications begin
+with the root workflow, `auths.integrations`, and `auths.profiles`. Identity and
+effect-free verification remain independently usable.
+
+Installed wheels include the native implementation, so a normal consumer does
+not need a Rust toolchain. Exact supported Python versions, platforms, wheel
+ABI, and distribution status must come from the installed wheel and runtime
+contract shown below.
+
+## Pick the smallest public module
+
+| Module | Use it for | It does not do |
+| --- | --- | --- |
+| `auths` | Create, delegate, execute, resume, inspect product results, and handle product errors | Re-export every lower-level module |
+| `auths.identity` | Decode, resolve, validate, and authenticate method- and suite-labelled identities | Grant authority or authorize an effect |
+| `auths.verify` | Verify proofs, decisions, and receipts; inspect inert projections; create bounded disclosures | Call a provider or return an effect-capable execution object |
+| `auths.profiles` | Construct actions and authorities for qualified closed effect domains | Accept an arbitrary provider operation or payload |
+| `auths.integrations` | Select maintained development and production composition boundaries, plus identity transport integration | Make development state or keys production-ready |
+| `auths.framework` | Implement the proven signer and atomic-reservation contracts | Reimplement core semantics in Python |
+| `auths.testkit` | Certify adapters and exercise deterministic conformance suites | Provide production custody, persistence, or telemetry |
+
+All intended public modules use explicit `__all__` declarations and installed-
+wheel typing checks. A source module that does not appear in the installed
+public inventory is not an application API.
+
+<GeneratedReference
+  kind="python-sdk-symbols"
+  sources="installed wheel modules; explicit __all__; installed type information; bindings/python/api/public-api.txt"
+  groupBy="public module"
+  include="signature,type annotations,parameters,result variants,exceptions,security notes"
+/>
+
+## The shortest protected workflow
+
+The normal async workflow is:
+
+1. Construct an exact authority and action through a qualified profile.
+2. Supply a closed provider whose handlers expose only configured operations.
+3. Open a maintained Auths composition with `async with`.
+4. Execute and exhaustively handle the closed result.
+5. Let the context manager close owned signers and native sessions.
+
+<GeneratedReference
+  kind="executed-recipe"
+  source="bindings/recipes/python/03_execute_exact_action.py"
+  artifact="installed auths wheel"
+  show="source,qualification status,fail-closed branch,artifact revision"
+/>
+
+The pinned recipe currently fails its public-import check: it imports
+`verify_receipt` from `auths`, while the pinned public inventory exports that
+symbol from `auths.verify`. This recipe remains qualification-blocked until its
+source and public import agree; a TypeScript result is not Python evidence.
+Publication requires the recipe to execute against the same wheel used to
+generate the reference.
+
+## Async ownership is part of correctness
+
+Use `async with` for the normal lifecycle. Applications that cannot use a
+context manager may explicitly `await auths.aclose()`. Both paths are intended
+to be idempotent and release the resources owned by the composition.
+
+Delegated children are separately owned sessions. Do not assume that garbage
+collection will promptly close native sessions, signers, file-backed recovery
+state, or provider resources.
+
+## Handle values, not message strings
+
+The high-level API returns typed completed, denied, indeterminate, replay,
+conflict, and recoverable values. Expected authorization and recovery outcomes
+are not generic exceptions.
+
+- Denied and indeterminate never authorize provider entry.
+- Exact replay returns recorded state and must not call the provider again.
+- Recoverable state must be resumed with the SDK-minted opaque reference for
+  the same execution.
+- A conflict is a stop condition, not an invitation to generate a new request
+  identifier.
+
+Use the typed discriminant and stable code. Product and adapter exceptions
+carry their own error contract; messages are for humans and may be redacted.
+
+## Effect-free verification
+
+`auths.verify` exposes single and batch proof verification, receipt
+verification, inert decision and receipt inspection, and bounded disclosure.
+It accepts explicit bytes and returns ordinary inspection or verification
+values. It cannot mint the native-owned authorization object used by a closed
+profile to perform an effect.
+
+This boundary matters in Python because ordinary user code is highly dynamic:
+application code must not be able to create an effect-capable authorization
+object by setting a flag, constructing a dataclass, or monkey-patching a
+wrapper. Native ownership preserves the boundary.
+
+## Standalone identity
+
+`auths.identity` can carry, decode, resolve, and authenticate identities
+without importing capabilities, approvals, or runtime execution. Identity
+methods and signature suites remain explicit and replaceable. Successful
+authentication binds exact bytes to a public identity; it does not authorize
+an application action or prevent replay on its own.
+
+## Development and production
+
+The development composition uses ephemeral keys and in-memory state, with an
+explicitly development-only recovery option where provided. It is suitable for
+learning and local tests, not production durability.
+
+A production composition needs a qualified closed profile, durable atomic
+reservation, reviewed signer custody, credential acquisition after
+authorization and reservation, receipt retention and access controls,
+observability without secret leakage, and profile-specific reconciliation.
+
+Run the bounded doctor command from the installed wheel to inspect runtime,
+ABI, semantic-subject, state, and profile facts. It must not read application
+secrets or print protocol payloads.
+
+<GeneratedReference
+  kind="python-runtime-and-distribution-status"
+  sources="installed wheel metadata; bindings/python/sdk-runtime-contract.json; installed doctor report schema"
+  include="package version,CPython versions,platforms,wheel ABI,modules,excluded modules,capabilities,qualified profiles"
+/>
+
+## Extension boundary and parity
+
+`auths.framework` contains only the narrow supported contracts that Python
+applications may implement, including signer custody and atomic reservation.
+Candidate implementations should pass the corresponding `auths.testkit`
+conformance suite before they are used by a production composition.
+
+Parity with TypeScript means the same product operation, result meaning,
+security boundary, and qualified profile—not identical spelling or a shared
+implementation in either language. Differential fixtures should prove that
+both bindings delegate semantic operations to the same Rust-owned waist.
+
+{/* Editorial provenance:
+
+- `auths-proof/bindings/python/api/public-api.txt` — public installed-wheel
+  modules and symbols.
+- `auths-proof/bindings/python/sdk-runtime-contract.json` — CPython, platform,
+  ABI, distribution, semantic-subject, and module contract.
+- `auths-proof/bindings/python/README.md` — module topology, resource
+  ownership, development boundary, and doctor behavior.
+- `auths-proof/bindings/recipes/python/03_execute_exact_action.py` — maintained
+  exact-action recipe.
+- `auths-proof/bindings/public-topology-v1.json` — cross-language topology and
+  qualified profiles.
+*/}

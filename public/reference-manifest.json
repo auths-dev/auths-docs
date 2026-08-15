@@ -1,0 +1,260 @@
+{
+  "schema": "auths.docs.reference-manifest/1",
+  "sourceCommit": "bbeb6547de33b66796aa14791bf6f047b5edb34c",
+  "docsContractSourceCommit": "d0e4a53e5e9582e9eaff1cf38e965252c6c79765",
+  "contractDigest": "8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90",
+  "pages": [
+    {
+      "id": "auths.page.home/1",
+      "url": "/",
+      "markdown": "/index.md",
+      "title": "Auths Docs",
+      "description": "Give software narrow authority for one exact action, execute through a closed boundary, and prove what happened.",
+      "section": "home",
+      "source": "home.json"
+    },
+    {
+      "id": "auths.page.start/1",
+      "url": "/start",
+      "markdown": "/start.md",
+      "title": "Start with Auths",
+      "description": "Choose the smallest honest Auths path: understand the model, protect one exact effect, or verify authority offline.",
+      "section": "start",
+      "source": "start/index.mdx"
+    },
+    {
+      "id": "auths.page.start.what-is-auths/1",
+      "url": "/start/what-is-auths",
+      "markdown": "/start/what-is-auths.md",
+      "title": "What is Auths?",
+      "description": "Learn how Auths gives software narrow authority for an exact action without turning identity, transport, or approval into permission.",
+      "section": "start",
+      "source": "start/what-is-auths.mdx"
+    },
+    {
+      "id": "auths.page.start.typescript/1",
+      "url": "/start/typescript",
+      "markdown": "/start/typescript.md",
+      "title": "TypeScript quickstart",
+      "description": "Protect one MCP tool, execute the allowed action, and prove an undeclared action never reaches your provider.",
+      "section": "start",
+      "source": "start/typescript-quickstart.mdx"
+    },
+    {
+      "id": "auths.page.start.python/1",
+      "url": "/start/python",
+      "markdown": "/start/python.md",
+      "title": "Python quickstart",
+      "description": "Execute one allowed MCP action inside an owned Python session and observe denial before a second provider call.",
+      "section": "start",
+      "source": "start/python-quickstart.mdx"
+    },
+    {
+      "id": "auths.page.start.rust-offline-verification/1",
+      "url": "/start/rust-offline-verification",
+      "markdown": "/start/rust-offline-verification.md",
+      "title": "Rust offline verification",
+      "description": "Verify proof, action, and trusted-context bytes without networking, mutable state, custody, or execution.",
+      "section": "start",
+      "source": "start/rust-offline-verification.mdx"
+    },
+    {
+      "id": "auths.page.guides/1",
+      "url": "/guides",
+      "markdown": "/guides.md",
+      "title": "Guides",
+      "description": "Build Auths workflows by outcome, from identity authentication and offline verification to closed execution, recovery, and adapters.",
+      "section": "guides",
+      "source": "guides/index.mdx"
+    },
+    {
+      "id": "auths.page.guides.authenticate-identity/1",
+      "url": "/guides/authenticate-identity",
+      "markdown": "/guides/authenticate-identity.md",
+      "title": "Authenticate identity without granting authority",
+      "description": "Exchange and authenticate bounded public identity data while keeping capabilities, approvals, and execution out of the path.",
+      "section": "guides",
+      "source": "guides/authenticate-identity.mdx"
+    },
+    {
+      "id": "auths.page.guides.verify-authority/1",
+      "url": "/guides/verify-authority",
+      "markdown": "/guides/verify-authority.md",
+      "title": "Verify existing authority",
+      "description": "Verify proof, canonical action, and trusted-context bytes deterministically without receiving a command or execution capability.",
+      "section": "guides",
+      "source": "guides/verify-authority.mdx"
+    },
+    {
+      "id": "auths.page.guides.execute-exact-action/1",
+      "url": "/guides/execute-exact-action",
+      "markdown": "/guides/execute-exact-action.md",
+      "title": "Execute one exact action",
+      "description": "Put an application effect behind a closed profile so only the verifier-authorized command can enter the provider gateway.",
+      "section": "guides",
+      "source": "guides/execute-exact-action.mdx"
+    },
+    {
+      "id": "auths.page.guides.authority-model/1",
+      "url": "/guides/authority-model",
+      "markdown": "/guides/authority-model.md",
+      "title": "Authority model",
+      "description": "Understand how local trust anchors, attenuating grants, exact action constraints, and bounded plans produce authority that cannot widen in transit.",
+      "section": "guides",
+      "source": "concepts/authority-model.mdx"
+    },
+    {
+      "id": "auths.page.guides.verification-model/1",
+      "url": "/guides/verification-model",
+      "markdown": "/guides/verification-model.md",
+      "title": "Verification model",
+      "description": "Follow the six deterministic verifier stages from bounded decoding to exact action binding, then see why execution remains outside the kernel.",
+      "section": "guides",
+      "source": "concepts/verification-model.mdx"
+    },
+    {
+      "id": "auths.page.guides.delegate-agent/1",
+      "url": "/guides/delegate-agent",
+      "markdown": "/guides/delegate-agent.md",
+      "title": "Delegate narrower authority to an agent",
+      "description": "Give an agent a short-lived subset of a parent's authority and prove that widening and exact replay cannot create another effect.",
+      "section": "guides",
+      "source": "guides/delegate-agent.mdx"
+    },
+    {
+      "id": "auths.page.guides.approvals-and-ordered-plans/1",
+      "url": "/guides/approvals-and-ordered-plans",
+      "markdown": "/guides/approvals-and-ordered-plans.md",
+      "title": "Approvals and ordered plans",
+      "description": "Bind multiple approvals to one exact ordered plan, stop safely on uncertainty, and resume without repeating completed effects.",
+      "section": "guides",
+      "source": "guides/approvals-and-ordered-plans.mdx"
+    },
+    {
+      "id": "auths.page.guides.replay-recovery-and-provider-unknown/1",
+      "url": "/guides/replay-recovery-and-provider-unknown",
+      "markdown": "/guides/replay-recovery-and-provider-unknown.md",
+      "title": "Replay, recovery, and provider uncertainty",
+      "description": "Distinguish safe replay from ambiguous remote effects, preserve one execution identity, and reconcile without duplicating work.",
+      "section": "guides",
+      "source": "guides/replay-recovery-and-provider-unknown.mdx"
+    },
+    {
+      "id": "auths.page.guides.receipts-and-disclosure/1",
+      "url": "/guides/receipts-and-disclosure",
+      "markdown": "/guides/receipts-and-disclosure.md",
+      "title": "Receipts and bounded disclosure",
+      "description": "Verify what Auths decided and executed while revealing only the application detail each viewer is authorized to inspect.",
+      "section": "guides",
+      "source": "guides/receipts-and-disclosure.mdx"
+    },
+    {
+      "id": "auths.page.guides.production-integration/1",
+      "url": "/guides/production-integration",
+      "markdown": "/guides/production-integration.md",
+      "title": "Build a production integration",
+      "description": "Replace development custody and memory state with durable, closed, observable mechanisms without weakening exact-action enforcement.",
+      "section": "guides",
+      "source": "guides/production-integration.mdx"
+    },
+    {
+      "id": "auths.page.guides.adapter-authoring/1",
+      "url": "/guides/adapter-authoring",
+      "markdown": "/guides/adapter-authoring.md",
+      "title": "Build and qualify an adapter",
+      "description": "Extend identity, custody, state, transport, or provider integration without moving Auths authority semantics into application code.",
+      "section": "guides",
+      "source": "guides/adapter-authoring.mdx"
+    },
+    {
+      "id": "auths.page.examples/1",
+      "url": "/examples",
+      "markdown": "/examples.md",
+      "title": "Examples by security question",
+      "description": "Choose a real Auths example by the boundary you need to evaluate, with explicit maturity and non-claims.",
+      "section": "examples",
+      "source": "examples/index.mdx"
+    },
+    {
+      "id": "auths.page.reference/1",
+      "url": "/reference",
+      "markdown": "/reference.md",
+      "title": "Reference",
+      "description": "Exact SDK, protocol, adapter, limit, and conformance material for Auths.",
+      "section": "reference",
+      "source": "reference/index.mdx"
+    },
+    {
+      "id": "auths.page.reference.typescript/1",
+      "url": "/reference/typescript",
+      "markdown": "/reference/typescript.md",
+      "title": "TypeScript SDK",
+      "description": "Navigate the public @auths-dev/sdk entry points from a high-level protected workflow to effect-free verification and extension contracts.",
+      "section": "reference",
+      "source": "reference/typescript.mdx"
+    },
+    {
+      "id": "auths.page.reference.python/1",
+      "url": "/reference/python",
+      "markdown": "/reference/python.md",
+      "title": "Python SDK",
+      "description": "Navigate the typed public auths modules, async resource ownership, closed workflow results, and extension contracts.",
+      "section": "reference",
+      "source": "reference/python.mdx"
+    },
+    {
+      "id": "auths.page.reference.rust/1",
+      "url": "/reference/rust",
+      "markdown": "/reference/rust.md",
+      "title": "Rust facades and crate map",
+      "description": "Start from the supported Rust facade, then descend into protocol, authoring, adapters, profiles, and product mechanisms only when your integration needs them.",
+      "section": "reference",
+      "source": "reference/rust.mdx"
+    },
+    {
+      "id": "auths.page.reference.decisions-errors/1",
+      "url": "/reference/decisions-errors",
+      "markdown": "/reference/decisions-errors.md",
+      "title": "Decisions, errors, and safe responses",
+      "description": "Distinguish authorization verdicts from runtime outcomes and choose a response that cannot widen authority or duplicate an effect.",
+      "section": "reference",
+      "source": "reference/decisions-errors.mdx"
+    },
+    {
+      "id": "auths.page.reference.evidence-status-assurance/1",
+      "url": "/reference/evidence-status-assurance",
+      "markdown": "/reference/evidence-status-assurance.md",
+      "title": "Evidence, status, assurance, and registries",
+      "description": "Understand how bounded adapters establish facts without acquiring trust or manufacturing authority.",
+      "section": "reference",
+      "source": "reference/evidence-status-assurance.mdx"
+    },
+    {
+      "id": "auths.page.reference.limits-encoding-identifiers/1",
+      "url": "/reference/limits-encoding-identifiers",
+      "markdown": "/reference/limits-encoding-identifiers.md",
+      "title": "Limits, canonical encoding, and identifiers",
+      "description": "Review the bounded deterministic byte contract that makes verification portable and resistant to ambiguous or excessive input.",
+      "section": "reference",
+      "source": "reference/limits-encoding-identifiers.mdx"
+    },
+    {
+      "id": "auths.page.reference.principal-adapters/1",
+      "url": "/reference/principal-adapters",
+      "markdown": "/reference/principal-adapters.md",
+      "title": "Principal adapters",
+      "description": "Choose a bounded principal-control method and understand exactly which identity facts it can and cannot establish.",
+      "section": "reference",
+      "source": "reference/principal-adapters.mdx"
+    },
+    {
+      "id": "auths.page.reference.conformance/1",
+      "url": "/reference/conformance",
+      "markdown": "/reference/conformance.md",
+      "title": "Conformance and independent implementations",
+      "description": "Understand what Auths fixtures, mutations, cross-language checks, fuzzing, and formal evidence actually prove.",
+      "section": "reference",
+      "source": "reference/conformance.mdx"
+    }
+  ]
+}

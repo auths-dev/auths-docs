@@ -1,0 +1,38 @@
+{
+  "schema": "auths.docs.product-snapshot/1",
+  "sourceCommit": "bbeb6547de33b66796aa14791bf6f047b5edb34c",
+  "docsContractSourceCommit": "d0e4a53e5e9582e9eaff1cf38e965252c6c79765",
+  "contractDigest": "8817d78d2db3c8640f227ca1237b0b53fd8d991515d5c9b2def14319a85b5b90",
+  "recipeManifest": "bindings/recipes/manifest.json",
+  "recipeDigests": {
+    "typescript/01-authenticate-identity.ts": "93dbb1182edab8a06c3c28403c85af18983b7b8d14fec976230320c2241fc35f",
+    "python/01_authenticate_identity.py": "75779be55615efc2cc51e6de4335581486e51e3fcbdccda70126c6d2e406db32",
+    "typescript/02-verify-authority.ts": "99e5d359c33347926c3093877c46c810b11ffc26aaa387a2e9f562fa453ecb86",
+    "python/02_verify_authority.py": "c43976a60c0fa9ce2c0d06c56967af5ab6eeb36371d457d373b42b898090a8f2",
+    "typescript/03-execute-exact-action.ts": "1c52ee33576a039091546b3cca1137997d59ab140b13134eb41a7a652941e91f",
+    "python/03_execute_exact_action.py": "48517dd294a1ce02c339e8892fa14857f1cc1eba54c182b9f400f8a3e17a9e93",
+    "typescript/04-delegate-to-agent.ts": "69fdd4ed74b6db10eef52a3026fbea16b064b1ea7069c90a469c575c07569d58",
+    "python/04_delegate_to_agent.py": "9d1ac3822805883b8ac492530539c3aedd85780c1b452f6c62bad9fc98170e75",
+    "typescript/05-cross-organization-plan.ts": "ee2de3b86185e7f8af35ca0511c0a38664d5c66f256887d2fd8e130b631a13db",
+    "python/05_cross_organization_plan.py": "babcebeac9f4a2d1cc25b192c4f8e7ba239072b2ccdbebf435eff8bb0f29c450"
+  },
+  "exampleDigests": {
+    "offline-verification/README.md": "8f0e7a60d53a010680ac500fc905c6fc3a91f82720da4b043dd3193a89c3b541",
+    "offline-verification/Cargo.toml": "ce32c218b267598a8b4eb4a12f62b113503a90ab0e8e1c803add6b3f0fcde6a0",
+    "offline-verification/src/main.rs": "0002b1c158cfcce6dbc3e62a55ec1d94692d2ad81923ae6d002b0730c67522dd"
+  },
+  "protocolFiles": [
+    "protocol.md",
+    "verification-algorithm.md",
+    "error-codes.md",
+    "registry.md",
+    "domain-separation.md",
+    "auths-proof.cddl",
+    "did-key.md",
+    "did-web.md",
+    "did-keri.md",
+    "spiffe-x509.md",
+    "webauthn.md",
+    "hsm-attested.md"
+  ]
+}

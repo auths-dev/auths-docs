@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://docs.auths.dev/</loc></url>
+  <url><loc>https://docs.auths.dev/start</loc></url>
+  <url><loc>https://docs.auths.dev/start/what-is-auths</loc></url>
+  <url><loc>https://docs.auths.dev/start/typescript</loc></url>
+  <url><loc>https://docs.auths.dev/start/python</loc></url>
+  <url><loc>https://docs.auths.dev/start/rust-offline-verification</loc></url>
+  <url><loc>https://docs.auths.dev/guides</loc></url>
+  <url><loc>https://docs.auths.dev/guides/authenticate-identity</loc></url>
+  <url><loc>https://docs.auths.dev/guides/verify-authority</loc></url>
+  <url><loc>https://docs.auths.dev/guides/execute-exact-action</loc></url>
+  <url><loc>https://docs.auths.dev/guides/authority-model</loc></url>
+  <url><loc>https://docs.auths.dev/guides/verification-model</loc></url>
+  <url><loc>https://docs.auths.dev/guides/delegate-agent</loc></url>
+  <url><loc>https://docs.auths.dev/guides/approvals-and-ordered-plans</loc></url>
+  <url><loc>https://docs.auths.dev/guides/replay-recovery-and-provider-unknown</loc></url>
+  <url><loc>https://docs.auths.dev/guides/receipts-and-disclosure</loc></url>
+  <url><loc>https://docs.auths.dev/guides/production-integration</loc></url>
+  <url><loc>https://docs.auths.dev/guides/adapter-authoring</loc></url>
+  <url><loc>https://docs.auths.dev/examples</loc></url>
+  <url><loc>https://docs.auths.dev/reference</loc></url>
+  <url><loc>https://docs.auths.dev/reference/typescript</loc></url>
+  <url><loc>https://docs.auths.dev/reference/python</loc></url>
+  <url><loc>https://docs.auths.dev/reference/rust</loc></url>
+  <url><loc>https://docs.auths.dev/reference/decisions-errors</loc></url>
+  <url><loc>https://docs.auths.dev/reference/evidence-status-assurance</loc></url>
+  <url><loc>https://docs.auths.dev/reference/limits-encoding-identifiers</loc></url>
+  <url><loc>https://docs.auths.dev/reference/principal-adapters</loc></url>
+  <url><loc>https://docs.auths.dev/reference/conformance</loc></url>
+</urlset>

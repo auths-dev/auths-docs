@@ -1,0 +1,72 @@
+{
+  "schema": "auths.python-runtime-contract/1",
+  "package": {
+    "name": "auths",
+    "version": "1.0.0rc1",
+    "nativeAbi": 2,
+    "wheelAbi": "abi3-py39"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "versions": ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"],
+    "operatingSystems": ["linux", "macos", "windows"],
+    "freeThreaded": false
+  },
+  "distribution": {
+    "wheels": "published",
+    "sourceDistribution": "not-published",
+    "localCompilerRequired": false
+  },
+  "semanticSubjects": {
+    "identity": "auths-identity/v1",
+    "authority": "auths-proof-protocol/v1",
+    "mcpProfile": "auths.mcp/1",
+    "lifecycle": "auths.product.reservation-execution-contract/2"
+  },
+  "capabilities": [
+    "authority.delegate",
+    "authority.plans",
+    "diagnostics.doctor",
+    "identity.descriptor-v1",
+    "identity.resolution",
+    "runtime.closed-execution",
+    "verification.batch-v1",
+    "verification.single-v1",
+    "workflow.approval"
+  ],
+  "modules": [
+    "auths",
+    "auths.identity",
+    "auths.verify",
+    "auths.profiles",
+    "auths.integrations",
+    "auths.framework",
+    "auths.testkit"
+  ],
+  "excludedModules": [
+    "auths.advanced",
+    "auths.approvals",
+    "auths.authority",
+    "auths.bootstrap",
+    "auths.conformance",
+    "auths.custody",
+    "auths.diagnostics",
+    "auths.errors",
+    "auths.inspection",
+    "auths.lifecycle",
+    "auths.mcp",
+    "auths.native",
+    "auths.observability",
+    "auths.product_errors",
+    "auths.profile_kit",
+    "auths.profiles.domains",
+    "auths.profiles.http",
+    "auths.profiles.mcp",
+    "auths.receipts",
+    "auths.runtime",
+    "auths.trust",
+    "auths.workflow"
+  ],
+  "compatibilityWindow": false,
+  "adapterContract": "auths.python-adapter-contracts/1"
+}

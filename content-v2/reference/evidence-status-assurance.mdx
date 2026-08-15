@@ -1,0 +1,169 @@
+---
+title: Evidence, status, assurance, and registries
+description: Understand how bounded adapters establish facts without acquiring trust or manufacturing authority.
+status: prelaunch
+---
+
+# Evidence, status, assurance, and registries
+
+Auths separates the question “what facts can this verifier establish?” from
+the question “does authority cover this action?” This is the boundary behind
+the project rule:
+
+> Auths owns authority. Adapters establish bounded facts.
+
+A principal adapter can establish that a particular key controlled a
+principal under a particular method. A status method can establish that a
+grant was active in a trusted snapshot. An assurance adapter can establish a
+parameterized claim about one participant. None of them may produce an
+authorized result, choose a trust anchor, widen a grant, or execute an effect.
+
+## Evidence is input, not trust
+
+Evidence objects are bounded, content-addressed values selected by an exact
+evidence type. A control binding connects a signed statement to the evidence
+its principal adapter is expected to consume.
+
+For a successfully verified statement, the evidence identifiers in the
+binding must equal the identifiers the adapter reports as consumed. This is an
+important fail-closed rule:
+
+- missing required evidence cannot be silently ignored;
+- extra evidence cannot influence an adapter through an undeclared side
+  channel;
+- an adapter cannot claim it consumed evidence absent from the signed binding;
+- successful resolution does not itself make evidence trustworthy.
+
+Fetching a DID document, certificate chain, KERI checkpoint, WebAuthn
+registration, or HSM attestation record is an outer acquisition concern. The
+pure verifier receives bounded evidence and immutable local context, then
+revalidates their exact relationship.
+
+## Status answers narrow lifecycle questions
+
+Principal and grant status are separate signed fact families. Each statement
+binds an exact method, subject, issuer, sequence, and validity boundary. The
+trusted verifier snapshot—not the proof—selects accepted issuers and minimum
+sequence floors.
+
+Selection is deterministic. A later accepted sequence supersedes an earlier
+one, and revocation dominates active status at the same sequence. A rollback,
+wrong method, untrusted issuer, stale statement, missing statement, and
+authenticated revocation remain different outcomes.
+
+Do not treat these facts as synonyms:
+
+| Fact | What it can establish | What it cannot establish by itself |
+| --- | --- | --- |
+| Current control | The controller state was observed within a trusted freshness window | That the same key controlled the principal at an earlier signing time |
+| Historical control | A key was accepted during a particular historical interval | That a particular statement existed during that interval |
+| Statement existence | Exact signing bytes were observed at a particular time | Current controller state |
+| Revocation check | A trusted status source was checked at a stated observation time | Authority for an action |
+| Grant status | A particular grant or ancestor is active or revoked | Principal control or signature validity |
+
+This distinction prevents a removed historical key from creating a new grant
+and backdating it into a period when that key used to be valid.
+
+## Assurance belongs to participants and parameters
+
+Assurance is not one global strength score. Every assurance report names the
+participant, its role in the chain, the adapter and version, evidence digests,
+claim parameters, observation time, and provenance.
+
+A policy selects both a role and a quantifier:
+
+- `Any` means at least one participant with that role must satisfy the exact
+  requirement.
+- `Every` means every participant with that role must satisfy it.
+
+Roles include roots, intermediates, actors, and external issuers. Strong
+evidence for the actor cannot repair weak or missing evidence for a required
+root. Parameters matter too: a hardware-attestation claim for one protection
+profile does not satisfy a requirement for another merely because the claim
+names look similar.
+
+V1 registers no implicit assurance hierarchy. One claim implies another only
+when an exact implication handler is accepted and installed. An adapter cannot
+declare its own output “high assurance” and thereby satisfy an unrelated
+policy.
+
+## Registries make extension exact
+
+The verifier uses immutable registries for principal methods, signature
+suites, status methods, resource matchers, profile policy, budget algebra,
+critical extensions, assurance claims, and assurance implications.
+
+Each executable entry has:
+
+- an exact identifier;
+- immutable decision-affecting configuration;
+- a configuration commitment;
+- a conservative maximum work charge reserved before invocation; and
+- typed, bounded behavior.
+
+The trusted context lists the entries it accepts and binds the expected
+registry manifest and exact executable verifier configuration. A different
+manifest or configuration is a denial before pluggable verification. A
+required accepted identifier without an installed exact handler is
+indeterminate. An unaccepted signed critical extension is denied. There is no
+algorithm inference, fallback, or version negotiation.
+
+```mermaid
+flowchart LR
+  U["Untrusted proof evidence"] --> B["Exact signed control binding"]
+  L["Verifier-local context"] --> A["Bounded adapter"]
+  B --> A
+  A --> F["Key material + consumed evidence + assurance facts"]
+  F --> V["Sealed authority verifier"]
+  T["Trust anchors + status policy + accepted registries"] --> V
+  V --> D["Authorized / Denied / Indeterminate"]
+```
+
+The adapter arrow ends at facts. Only the sealed verifier combines those facts
+with trust anchors, authority, plans, action binding, and local policy.
+
+## Generated registry and assurance reference
+
+<GeneratedReference
+  kind="registry-inventory"
+  sources="core/spec/v1/registry.md; core/crates/auths-registries; pinned registry manifest"
+  include="identifiers,configuration commitments,work ceilings,installed handlers"
+/>
+
+<GeneratedReference
+  kind="assurance-claims-and-implications"
+  sources="core/spec/v1/registry.md; core/crates/auths-assurance; core/crates/auths-registries"
+  include="claim parameters,roles,freshness,exact implication edges"
+/>
+
+## Integration checklist
+
+When you add or review an adapter, verify all of the following:
+
+1. Live acquisition is outside the offline kernel.
+2. The proof cannot choose its own trust roots or immutable adapter context.
+3. Inputs, output facts, byte limits, work limits, and errors are typed and
+   bounded.
+4. The adapter reports exactly the evidence it consumed.
+5. Signature verification remains in the separately selected suite unless the
+   method defines an explicit method-derived message.
+6. Assurance claims name exact participants, parameters, source, adapter, and
+   observation time.
+7. Unsupported required behavior is indeterminate rather than inferred.
+8. Invalid or contradictory evidence is denied.
+9. The implementation cannot construct a verified authority or executable
+   command.
+
+{/* Editorial provenance:
+
+- `auths-proof/core/spec/v1/protocol.md`, sections “Four planes,” “Evidence
+  and status,” and “Decisions.”
+- `auths-proof/core/spec/v1/registry.md` — initial V1 identifiers and exact
+  lookup behavior.
+- `auths-proof/core/crates/auths-ports/src/lib.rs` — effect-free adapter and
+  registry contracts.
+- `auths-proof/core/crates/auths-registries/src/lib.rs` — immutable executable
+  registries and configuration commitments.
+- `auths-proof/core/crates/auths-assurance/src/lib.rs` — role-indexed,
+  parameterized assurance evaluation.
+*/}
